@@ -16,4 +16,4 @@
 **Code and rebuild:**
 - `paper3_code/run_all.sh` and `paper4_code/run_all.sh` rebuild everything from cached raw data.
 - The raw data are not in the repo; see `data/SOURCES.md`.
-- GitHub: `npfluegel-star/ai-moats-research` (public, being prepared).
+- GitHub: https://github.com/npfluegel-star/ai-moats-research (public).

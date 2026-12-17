@@ -1,0 +1,154 @@
+{
+ "n_launches": 136,
+ "by_lab": {
+  "OpenAI": 46,
+  "Google": 33,
+  "Anthropic": 31,
+  "xAI": 14,
+  "Meta": 12
+ },
+ "by_category": {
+  "coding tools": 20,
+  "search/answers": 23,
+  "productivity/docs": 37,
+  "customer support": 2,
+  "sales/marketing content": 2,
+  "design/creative": 13,
+  "voice/telephony": 10,
+  "browser/RPA agents": 15,
+  "data/analytics": 8,
+  "education": 6
+ },
+ "first_entry": {
+  "coding tools": "2024-04-09",
+  "search/answers": "2023-03-21",
+  "productivity/docs": "2023-07-12",
+  "customer support": "2025-10-09",
+  "sales/marketing content": "2023-10-04",
+  "design/creative": "2023-10-19",
+  "voice/telephony": "2023-09-25",
+  "browser/RPA agents": "2024-10-22",
+  "data/analytics": "2023-07-06",
+  "education": "2024-05-30"
+ },
+ "first_entry_who": {
+  "coding tools": {
+   "lab": "Google",
+   "product": "Gemini Code Assist"
+  },
+  "search/answers": {
+   "lab": "Google",
+   "product": "Bard (predecessor of Gemini app)"
+  },
+  "productivity/docs": {
+   "lab": "Google",
+   "product": "NotebookLM (formerly Project Tailwind)"
+  },
+  "customer support": {
+   "lab": "Google",
+   "product": "Next-gen conversational customer engagement agents (Gemini Enterprise for CX)"
+  },
+  "sales/marketing content": {
+   "lab": "Meta",
+   "product": "Generative AI ad creative tools (background generation, image expansion, text variations)"
+  },
+  "design/creative": {
+   "lab": "OpenAI",
+   "product": "DALL-E 3 in ChatGPT Plus and Enterprise"
+  },
+  "voice/telephony": {
+   "lab": "OpenAI",
+   "product": "ChatGPT voice conversations (and image input)"
+  },
+  "browser/RPA agents": {
+   "lab": "Anthropic",
+   "product": "Computer use (API)"
+  },
+  "data/analytics": {
+   "lab": "OpenAI",
+   "product": "Code Interpreter (later Advanced Data Analysis) for all ChatGPT Plus"
+  },
+  "education": {
+   "lab": "OpenAI",
+   "product": "ChatGPT Edu"
+  }
+ },
+ "labs_per_category": {
+  "coding tools": 4,
+  "search/answers": 5,
+  "productivity/docs": 5,
+  "customer support": 2,
+  "sales/marketing content": 2,
+  "design/creative": 5,
+  "voice/telephony": 5,
+  "browser/RPA agents": 3,
+  "data/analytics": 2,
+  "education": 3
+ },
+ "by_year": {
+  "2023": {
+   "coding tools": 0,
+   "search/answers": 5,
+   "productivity/docs": 3,
+   "customer support": 0,
+   "sales/marketing content": 1,
+   "design/creative": 2,
+   "voice/telephony": 1,
+   "browser/RPA agents": 0,
+   "data/analytics": 1,
+   "education": 0
+  },
+  "2024": {
+   "coding tools": 2,
+   "search/answers": 5,
+   "productivity/docs": 10,
+   "customer support": 0,
+   "sales/marketing content": 0,
+   "design/creative": 4,
+   "voice/telephony": 4,
+   "browser/RPA agents": 2,
+   "data/analytics": 1,
+   "education": 1
+  },
+  "2025": {
+   "coding tools": 13,
+   "search/answers": 11,
+   "productivity/docs": 9,
+   "customer support": 1,
+   "sales/marketing content": 1,
+   "design/creative": 6,
+   "voice/telephony": 4,
+   "browser/RPA agents": 5,
+   "data/analytics": 2,
+   "education": 5
+  },
+  "2026": {
+   "coding tools": 5,
+   "search/answers": 2,
+   "productivity/docs": 15,
+   "customer support": 1,
+   "sales/marketing content": 0,
+   "design/creative": 1,
+   "voice/telephony": 1,
+   "browser/RPA agents": 8,
+   "data/analytics": 4,
+   "education": 0
+  }
+ },
+ "share_entered": {
+  "2023-06-01": 0.1,
+  "2023-12-01": 0.6,
+  "2024-06-01": 0.8,
+  "2024-12-01": 0.9,
+  "2025-06-01": 0.9,
+  "2025-12-01": 1.0,
+  "2026-06-01": 1.0,
+  "2026-11-01": 1.0
+ },
+ "launches_per_year": {
+  "2023": 13,
+  "2024": 29,
+  "2025": 57,
+  "2026": 37
+ }
+}

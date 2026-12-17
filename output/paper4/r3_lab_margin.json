@@ -1,0 +1,299 @@
+{
+ "m1_implied_margin": {
+  "FY2023": {
+   "revenue": 41.0,
+   "cor": 26.0,
+   "cor_over_rev": 0.6341463414634146,
+   "implied_gm": 0.36585365853658536
+  },
+  "FY2024": {
+   "revenue": 386.0,
+   "cor": 752.0,
+   "cor_over_rev": 1.9481865284974094,
+   "implied_gm": -0.9481865284974094
+  },
+  "FY2025": {
+   "revenue": 4585.0,
+   "cor": 2773.0,
+   "cor_over_rev": 0.6047982551799346,
+   "implied_gm": 0.3952017448200654
+  },
+  "9M2025": {
+   "revenue": 2545.0,
+   "cor": 1796.0,
+   "cor_over_rev": 0.7056974459724951,
+   "implied_gm": 0.29430255402750494
+  },
+  "9M2026": {
+   "revenue": 33242.0,
+   "cor": 4812.0,
+   "cor_over_rev": 0.14475663317489923,
+   "implied_gm": 0.8552433668251007
+  },
+  "Q4-2025": {
+   "revenue": 2040.0,
+   "cor": 977.0,
+   "cor_over_rev": 0.478921568627451,
+   "implied_gm": 0.521078431372549
+  }
+ },
+ "m4_quarterly_compute_intensity": {
+  "Q1-2025": {
+   "revenue": 376.0,
+   "compute_infra": 944.0,
+   "ratio": 2.5106382978723403
+  },
+  "Q2-2025": {
+   "revenue": 787.0,
+   "compute_infra": 1390.0,
+   "ratio": 1.7662007623888183
+  },
+  "Q3-2025": {
+   "revenue": 1382.0,
+   "compute_infra": 2047.0,
+   "ratio": 1.4811866859623735
+  },
+  "Q4-2025": {
+   "revenue": 2040.0,
+   "compute_infra": 2945.0,
+   "ratio": 1.4436274509803921
+  },
+  "Q1-2026": {
+   "revenue": 4731.0,
+   "compute_infra": 3387.0,
+   "ratio": 0.7159162967660114
+  },
+  "Q2-2026": {
+   "revenue": 11555.0,
+   "compute_infra": 5558.0,
+   "ratio": 0.48100389441800084
+  },
+  "Q3-2026": {
+   "revenue": 16956.0,
+   "compute_infra": 9863.0,
+   "ratio": 0.5816820004718094
+  }
+ },
+ "cost_per_task_quotes": [
+  {
+   "offset": 54608,
+   "quote": "Diffusion also accelerates as our models become more capable and efficient, allowing us to lower the cost per task for customers."
+  },
+  {
+   "offset": 884059,
+   "quote": "Diffusion also accelerates as we deliver value to our customers by unlocking new capabilities and by delivering existing capabilities at a lower cost per task."
+  },
+  {
+   "offset": 884219,
+   "quote": "Customers\u2019 cost per task can decrease for two reasons: newer, more capable model versions can complete tasks more efficiently, and we may reduce the prices we charge for our models."
+  },
+  {
+   "offset": 884656,
+   "quote": "5 that same month, we reduced customers\u2019 cost per task by approximately 40% compared to Opus 5."
+  },
+  {
+   "offset": 884997,
+   "quote": "In the past, when we have launched new model versions that deliver a significant increase in capability and a lower cost per task, we have generally seen customers expand their use of our intelligence service."
+  },
+  {
+   "offset": 885240,
+   "quote": "5 in November 2025 with greater capabilities and a lower price and cost per task than its predecessor, Opus 4."
+  }
+ ],
+ "flagship_by_month": {
+  "2023-09": {
+   "price": 16.435000000000002,
+   "model": "Claude 2"
+  },
+  "2023-10": {
+   "price": 16.435000000000002,
+   "model": "Claude 2"
+  },
+  "2023-11": {
+   "price": 12.0,
+   "model": "Claude 2"
+  },
+  "2023-12": {
+   "price": 12.0,
+   "model": "Claude 2"
+  },
+  "2024-01": {
+   "price": 12.0,
+   "model": "Claude 2"
+  },
+  "2024-02": {
+   "price": 12.0,
+   "model": "Claude 2"
+  },
+  "2024-03": {
+   "price": 29.999999999999996,
+   "model": "Claude 3 Opus"
+  },
+  "2024-04": {
+   "price": 29.999999999999996,
+   "model": "Claude 3 Opus"
+  },
+  "2024-05": {
+   "price": 29.999999999999996,
+   "model": "Claude 3 Opus"
+  },
+  "2024-06": {
+   "price": 6.0,
+   "model": "Claude 3.5 Sonnet"
+  },
+  "2024-07": {
+   "price": 6.0,
+   "model": "Claude 3.5 Sonnet"
+  },
+  "2024-08": {
+   "price": 6.0,
+   "model": "Claude 3.5 Sonnet"
+  },
+  "2024-09": {
+   "price": 6.0,
+   "model": "Claude 3.5 Sonnet"
+  },
+  "2024-10": {
+   "price": 6.0,
+   "model": "Claude 3.5 Sonnet (October 2024)"
+  },
+  "2024-11": {
+   "price": 6.0,
+   "model": "Claude 3.5 Sonnet (October 2024)"
+  },
+  "2024-12": {
+   "price": 6.0,
+   "model": "Claude 3.5 Sonnet (October 2024)"
+  },
+  "2025-01": {
+   "price": 6.0,
+   "model": "Claude 3.5 Sonnet (October 2024)"
+  },
+  "2025-02": {
+   "price": 6.0,
+   "model": "Claude 3.7 Sonnet"
+  },
+  "2025-03": {
+   "price": 6.0,
+   "model": "Claude 3.7 Sonnet"
+  },
+  "2025-04": {
+   "price": 6.0,
+   "model": "Claude 3.7 Sonnet"
+  },
+  "2025-05": {
+   "price": 29.999999999999996,
+   "model": "Claude Opus 4"
+  },
+  "2025-06": {
+   "price": 29.999999999999996,
+   "model": "Claude Opus 4"
+  },
+  "2025-07": {
+   "price": 29.999999999999996,
+   "model": "Claude Opus 4"
+  },
+  "2025-08": {
+   "price": 29.999999999999996,
+   "model": "Claude Opus 4.1"
+  },
+  "2025-09": {
+   "price": 6.0,
+   "model": "Claude Sonnet 4.5"
+  },
+  "2025-10": {
+   "price": 6.0,
+   "model": "Claude Sonnet 4.5"
+  },
+  "2025-11": {
+   "price": 10.0,
+   "model": "Claude Opus 4.5"
+  },
+  "2025-12": {
+   "price": 10.0,
+   "model": "Claude Opus 4.5"
+  },
+  "2026-01": {
+   "price": 10.0,
+   "model": "Claude Opus 4.5"
+  },
+  "2026-02": {
+   "price": 10.0,
+   "model": "Claude Opus 4.6"
+  },
+  "2026-03": {
+   "price": 10.0,
+   "model": "Claude Opus 4.6"
+  },
+  "2026-04": {
+   "price": 10.0,
+   "model": "Claude Opus 4.7"
+  },
+  "2026-05": {
+   "price": 10.0,
+   "model": "Claude Opus 4.8"
+  },
+  "2026-06": {
+   "price": 20.0,
+   "model": "Claude Fable 5"
+  },
+  "2026-07": {
+   "price": 10.0,
+   "model": "Claude Opus 5"
+  },
+  "2026-08": {
+   "price": 10.0,
+   "model": "Claude Opus 5"
+  },
+  "2026-09": {
+   "price": 8.000000000000002,
+   "model": "Claude Opus 5.5"
+  },
+  "2026-10": {
+   "price": 8.000000000000002,
+   "model": "Claude Opus 5.5"
+  },
+  "2026-11": {
+   "price": 16.000000000000004,
+   "model": "Claude Fable 5.2"
+  },
+  "2026-12": {
+   "price": 16.000000000000004,
+   "model": "Claude Fable 5.2"
+  }
+ },
+ "m3_decomposition": {
+  "primary_9M2025_to_9M2026": {
+   "dln_cor_over_rev": -1.5841326584140076,
+   "dln_price_flagship": -0.15225748962186048,
+   "dln_unit_cost_flagship": -1.736390148035868,
+   "dln_price_basket": 0.3725150905608583,
+   "dln_unit_cost_basket": -1.2116175678531493,
+   "dln_market_fixed": -1.0247156992177726,
+   "dln_market_frontier": 0.5636875890505042,
+   "verdict": "CONSISTENT WITH THE LAB KEEPING SAVINGS",
+   "verdict_basket": "CONSISTENT WITH THE LAB KEEPING SAVINGS"
+  },
+  "secondary_FY2024_to_FY2025": {
+   "dln_cor_over_rev": -1.1697592935597962,
+   "dln_price_flagship": 0.10373289990384915,
+   "dln_unit_cost_flagship": -1.066026393655947,
+   "dln_price_basket": -0.032685813154381904,
+   "dln_unit_cost_basket": -1.2024451067141781,
+   "dln_market_fixed": -2.1216519284880873,
+   "dln_market_frontier": -0.6846987489670402,
+   "verdict": "CONSISTENT WITH THE LAB KEEPING SAVINGS",
+   "verdict_basket": "CONSISTENT WITH THE LAB KEEPING SAVINGS"
+  }
+ },
+ "m3_sensitivity_primary": {
+  "flagship_log_of_mean": -0.42566781542568366,
+  "basket_constant_composition": -0.001377429329100063,
+  "n_constant_keys": 18,
+  "basket_dealiased": 0.3157566879201932,
+  "fixed_drop_2025_01": -0.7883497117548899,
+  "fixed_balanced_panel": -0.6045123293189396,
+  "n_balanced_tiers": 6,
+  "note": "Verdict rule: conditions 1 and 3 are algebraically identical (dln c < dln P  <=>  dln(CoR/Rev) < 0); the informative condition is 2."
+ }
+}

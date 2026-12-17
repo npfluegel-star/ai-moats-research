@@ -1,0 +1,911 @@
+{
+ "q3b": {
+  "n": 31,
+  "table": [
+   {
+    "benchmark": "aider_polyglot",
+    "family": "coding",
+    "n_commodity": 31,
+    "span_months": 13.994743758212877,
+    "ratio_last": 1.0,
+    "ratio_rise_12m": 0.6550387596899225,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "apex_agents",
+    "family": "agentic / long-horizon",
+    "n_commodity": 28,
+    "span_months": 13.994743758212877,
+    "ratio_last": 0.8470873786407765,
+    "ratio_rise_12m": -0.15291262135922346,
+    "frontier_rose_12m": true,
+    "cls": "converging"
+   },
+   {
+    "benchmark": "arc_agi",
+    "family": "reasoning",
+    "n_commodity": 104,
+    "span_months": 20.9592641261498,
+    "ratio_last": 1.0,
+    "ratio_rise_12m": 0.3209401709401709,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "arc_agi_2",
+    "family": "reasoning",
+    "n_commodity": 100,
+    "span_months": 20.9592641261498,
+    "ratio_last": 0.8216374269005848,
+    "ratio_rise_12m": 0.601779270872216,
+    "frontier_rose_12m": true,
+    "cls": "converging"
+   },
+   {
+    "benchmark": "arc_ai2",
+    "family": "knowledge QA",
+    "n_commodity": 49,
+    "span_months": 60.019710906701704,
+    "ratio_last": 1.0,
+    "ratio_rise_12m": 0.014874141876430214,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "balrog",
+    "family": "agentic / long-horizon",
+    "n_commodity": 17,
+    "span_months": 25.0,
+    "ratio_last": 0.7192429022082019,
+    "ratio_rise_12m": -0.08121581338812833,
+    "frontier_rose_12m": true,
+    "cls": "treadmill"
+   },
+   {
+    "benchmark": "bbh",
+    "family": "reasoning",
+    "n_commodity": 36,
+    "span_months": 21.057818659658345,
+    "ratio_last": 0.929372197309417,
+    "ratio_rise_12m": -0.02510064614106222,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "chess_puzzles",
+    "family": "reasoning",
+    "n_commodity": 68,
+    "span_months": 27.989487516425754,
+    "ratio_last": 0.6626506024096387,
+    "ratio_rise_12m": -0.2123493975903613,
+    "frontier_rose_12m": true,
+    "cls": "treadmill"
+   },
+   {
+    "benchmark": "dtbench",
+    "family": "knowledge QA",
+    "n_commodity": 109,
+    "span_months": 39.02759526938239,
+    "ratio_last": 0.9784696249873648,
+    "ratio_rise_12m": -0.021530375012635217,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "frontiermath_tier_4_v2",
+    "family": "math",
+    "n_commodity": 32,
+    "span_months": 14.98028909329829,
+    "ratio_last": 0.6585365853658537,
+    "ratio_rise_12m": 0.5474254742547426,
+    "frontier_rose_12m": true,
+    "cls": "converging"
+   },
+   {
+    "benchmark": "frontiermath_tiers_1_3_v2",
+    "family": "math",
+    "n_commodity": 56,
+    "span_months": 27.989487516425754,
+    "ratio_last": 0.9040590405904061,
+    "ratio_rise_12m": 0.5455684745526702,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "geobench",
+    "family": "reasoning",
+    "n_commodity": 10,
+    "span_months": 22.996057818659658,
+    "ratio_last": 0.8651685393258427,
+    "ratio_rise_12m": -0.03018029788345966,
+    "frontier_rose_12m": true,
+    "cls": "converging"
+   },
+   {
+    "benchmark": "gpqa_diamond",
+    "family": "knowledge QA",
+    "n_commodity": 172,
+    "span_months": 40.01314060446781,
+    "ratio_last": 0.9791395045632334,
+    "ratio_rise_12m": 0.06980071792383336,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "gsm8k",
+    "family": "math",
+    "n_commodity": 55,
+    "span_months": 29.040735873850196,
+    "ratio_last": 1.0,
+    "ratio_rise_12m": 0.24347826086956526,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "hella_swag",
+    "family": "knowledge QA",
+    "n_commodity": 43,
+    "span_months": 60.019710906701704,
+    "ratio_last": 0.9359916054564533,
+    "ratio_rise_12m": 0.0020986358866735833,
+    "frontier_rose_12m": false,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "lmca",
+    "family": "coding",
+    "n_commodity": 81,
+    "span_months": 27.003942181340342,
+    "ratio_last": 0.8439789041898622,
+    "ratio_rise_12m": -0.01123489926100052,
+    "frontier_rose_12m": true,
+    "cls": "converging"
+   },
+   {
+    "benchmark": "math_level_5",
+    "family": "math",
+    "n_commodity": 54,
+    "span_months": 26.018396846254927,
+    "ratio_last": 0.9847989224552627,
+    "ratio_rise_12m": 0.27645676704556554,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "metr_time_horizons",
+    "family": "agentic / long-horizon",
+    "n_commodity": 9,
+    "span_months": 75.9855453350854,
+    "ratio_last": 0.7505832796546984,
+    "ratio_rise_12m": -0.11529541251663933,
+    "frontier_rose_12m": true,
+    "cls": "converging"
+   },
+   {
+    "benchmark": "mmlu",
+    "family": "knowledge QA",
+    "n_commodity": 78,
+    "span_months": 38.99474375821288,
+    "ratio_last": 0.9682179341657208,
+    "ratio_rise_12m": 0.08511608231386891,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "mystery_game_puzzles",
+    "family": "reasoning",
+    "n_commodity": 55,
+    "span_months": 15.99868593955322,
+    "ratio_last": 0.5157894736842106,
+    "ratio_rise_12m": 0.170961887477314,
+    "frontier_rose_12m": true,
+    "cls": "converging"
+   },
+   {
+    "benchmark": "open_book_qa",
+    "family": "knowledge QA",
+    "n_commodity": 29,
+    "span_months": 52.00394218134034,
+    "ratio_last": 0.9976744186046511,
+    "ratio_rise_12m": 0.11238030095759244,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "otis_mock_aime_2024_2025",
+    "family": "math",
+    "n_commodity": 136,
+    "span_months": 40.01314060446781,
+    "ratio_last": 1.0,
+    "ratio_rise_12m": 0.027355623100303816,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "piqa",
+    "family": "knowledge QA",
+    "n_commodity": 39,
+    "span_months": 60.019710906701704,
+    "ratio_last": 0.9988726042841037,
+    "ratio_rise_12m": -0.0011273957158962622,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "simplebench",
+    "family": "reasoning",
+    "n_commodity": 42,
+    "span_months": 27.003942181340342,
+    "ratio_last": 0.8985823336968376,
+    "ratio_rise_12m": 0.24473617985068374,
+    "frontier_rose_12m": true,
+    "cls": "converging"
+   },
+   {
+    "benchmark": "simpleqa_verified",
+    "family": "knowledge QA",
+    "n_commodity": 37,
+    "span_months": 27.989487516425754,
+    "ratio_last": 0.6617021276595745,
+    "ratio_rise_12m": -0.1454922923092966,
+    "frontier_rose_12m": true,
+    "cls": "treadmill"
+   },
+   {
+    "benchmark": "surface_evolver_bench",
+    "family": "reasoning",
+    "n_commodity": 17,
+    "span_months": 12.976346911957949,
+    "ratio_last": 1.0,
+    "ratio_rise_12m": 0.0,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "the_agent_company",
+    "family": "agentic / long-horizon",
+    "n_commodity": 6,
+    "span_months": 14.027595269382392,
+    "ratio_last": 0.34441087613293053,
+    "ratio_rise_12m": -0.6555891238670695,
+    "frontier_rose_12m": true,
+    "cls": "treadmill"
+   },
+   {
+    "benchmark": "trivia_qa",
+    "family": "knowledge QA",
+    "n_commodity": 24,
+    "span_months": 21.057818659658345,
+    "ratio_last": 1.0,
+    "ratio_rise_12m": 0.0,
+    "frontier_rose_12m": false,
+    "cls": "fixed-bar"
+   },
+   {
+    "benchmark": "vpct",
+    "family": "reasoning",
+    "n_commodity": 5,
+    "span_months": 15.99868593955322,
+    "ratio_last": 0.5274725274725275,
+    "ratio_rise_12m": -0.3225274725274725,
+    "frontier_rose_12m": true,
+    "cls": "treadmill"
+   },
+   {
+    "benchmark": "weirdml",
+    "family": "coding",
+    "n_commodity": 79,
+    "span_months": 29.00788436268068,
+    "ratio_last": 0.888805166846071,
+    "ratio_rise_12m": -0.11119483315392897,
+    "frontier_rose_12m": true,
+    "cls": "converging"
+   },
+   {
+    "benchmark": "wino_grande",
+    "family": "knowledge QA",
+    "n_commodity": 49,
+    "span_months": 60.019710906701704,
+    "ratio_last": 1.0,
+    "ratio_rise_12m": 0.00457142857142856,
+    "frontier_rose_12m": true,
+    "cls": "fixed-bar"
+   }
+  ],
+  "families": [
+   {
+    "family": "agentic / long-horizon",
+    "converging": 2,
+    "fixed-bar": 0,
+    "treadmill": 2,
+    "n": 4,
+    "share_fixed": 0.0,
+    "share_treadmill": 0.5,
+    "median_ratio": 0.7349130909314501
+   },
+   {
+    "family": "coding",
+    "converging": 2,
+    "fixed-bar": 1,
+    "treadmill": 0,
+    "n": 3,
+    "share_fixed": 0.3333333333333333,
+    "share_treadmill": 0.0,
+    "median_ratio": 0.888805166846071
+   },
+   {
+    "family": "knowledge QA",
+    "converging": 0,
+    "fixed-bar": 9,
+    "treadmill": 1,
+    "n": 10,
+    "share_fixed": 0.9,
+    "share_treadmill": 0.1,
+    "median_ratio": 0.9884069615839423
+   },
+   {
+    "family": "math",
+    "converging": 1,
+    "fixed-bar": 4,
+    "treadmill": 0,
+    "n": 5,
+    "share_fixed": 0.8,
+    "share_treadmill": 0.0,
+    "median_ratio": 0.9847989224552627
+   },
+   {
+    "family": "reasoning",
+    "converging": 4,
+    "fixed-bar": 3,
+    "treadmill": 2,
+    "n": 9,
+    "share_fixed": 0.3333333333333333,
+    "share_treadmill": 0.2222222222222222,
+    "median_ratio": 0.8651685393258427
+   }
+  ],
+  "verdict": "NOT SUPPORTED",
+  "stop": false
+ },
+ "q4": {
+  "n": 109,
+  "closed": 71,
+  "km": [
+   {
+    "family": "agentic / long-horizon",
+    "level": 0.5,
+    "n": 7,
+    "closed": 3,
+    "median_days": 162.0
+   },
+   {
+    "family": "agentic / long-horizon",
+    "level": 0.75,
+    "n": 3,
+    "closed": 0,
+    "median_days": NaN
+   },
+   {
+    "family": "agentic / long-horizon",
+    "level": 0.9,
+    "n": 1,
+    "closed": 0,
+    "median_days": NaN
+   },
+   {
+    "family": "coding",
+    "level": 0.5,
+    "n": 12,
+    "closed": 6,
+    "median_days": 104.0
+   },
+   {
+    "family": "coding",
+    "level": 0.75,
+    "n": 7,
+    "closed": 3,
+    "median_days": 161.0
+   },
+   {
+    "family": "coding",
+    "level": 0.9,
+    "n": 3,
+    "closed": 0,
+    "median_days": NaN
+   },
+   {
+    "family": "knowledge QA",
+    "level": 0.5,
+    "n": 12,
+    "closed": 12,
+    "median_days": 343.0
+   },
+   {
+    "family": "knowledge QA",
+    "level": 0.75,
+    "n": 11,
+    "closed": 10,
+    "median_days": 233.0
+   },
+   {
+    "family": "knowledge QA",
+    "level": 0.9,
+    "n": 5,
+    "closed": 3,
+    "median_days": 75.0
+   },
+   {
+    "family": "math",
+    "level": 0.5,
+    "n": 6,
+    "closed": 6,
+    "median_days": 126.0
+   },
+   {
+    "family": "math",
+    "level": 0.75,
+    "n": 6,
+    "closed": 5,
+    "median_days": 84.0
+   },
+   {
+    "family": "math",
+    "level": 0.9,
+    "n": 6,
+    "closed": 5,
+    "median_days": 136.0
+   },
+   {
+    "family": "reasoning",
+    "level": 0.5,
+    "n": 10,
+    "closed": 7,
+    "median_days": 210.0
+   },
+   {
+    "family": "reasoning",
+    "level": 0.75,
+    "n": 10,
+    "closed": 6,
+    "median_days": 247.0
+   },
+   {
+    "family": "reasoning",
+    "level": 0.9,
+    "n": 7,
+    "closed": 2,
+    "median_days": 217.0
+   },
+   {
+    "family": "writing / long-context",
+    "level": 0.5,
+    "n": 1,
+    "closed": 1,
+    "median_days": 34.0
+   },
+   {
+    "family": "writing / long-context",
+    "level": 0.75,
+    "n": 1,
+    "closed": 1,
+    "median_days": 78.0
+   },
+   {
+    "family": "writing / long-context",
+    "level": 0.9,
+    "n": 1,
+    "closed": 1,
+    "median_days": 63.0
+   }
+  ],
+  "overall": {
+   "0.5": {
+    "n": 48,
+    "events": 35,
+    "median_days": 162.0,
+    "rate_per_year": 1.6568919707083145
+   },
+   "0.75": {
+    "n": 38,
+    "events": 25,
+    "median_days": 203.0,
+    "rate_per_year": 1.5894255874673628
+   },
+   "0.9": {
+    "n": 23,
+    "events": 11,
+    "median_days": 136.0,
+    "rate_per_year": 1.5864758144126356
+   }
+  },
+  "hr_cross_year": 1.325999055323696,
+  "hr_ci": [
+   0.5674955202299983,
+   3.0983037434493403
+  ],
+  "p_cross_year": 0.5146363962700695,
+  "n_cox": 109,
+  "n_benchmarks": 48,
+  "sens_since_2024": {
+   "n": 85,
+   "closed": 48,
+   "hr": 0.2482104114841483,
+   "lo": 0.018071282613322952,
+   "hi": 3.4091884725276644,
+   "p": 0.2972034735610578
+  },
+  "verdict": "NOT SUPPORTED",
+  "stop": false
+ },
+ "q4b": {
+  "primary": {
+   "n": 764,
+   "tiers": 85,
+   "slope": -1.6080383841226071,
+   "se": 0.22377763136092357,
+   "slope_pre": -1.1564490339640736,
+   "post_diff": -0.34291706096013264,
+   "post_diff_se": 0.3537537412817966,
+   "post_diff_p": 0.33236231135879624
+  },
+  "carry_to_2026": {
+   "n": 1685,
+   "tiers": 96,
+   "slope": -0.552560307194294,
+   "se": 0.09123666795780343,
+   "slope_pre": -0.5387449895213059,
+   "post_diff": -0.010623515078680264,
+   "post_diff_se": 0.17497514802878655,
+   "post_diff_p": 0.9515866453128303
+  },
+  "changes_only": {
+   "n": 217,
+   "tiers": 65,
+   "slope": -3.1791828291602,
+   "se": 0.40989811053810893,
+   "slope_pre": -2.0304690480294707,
+   "post_diff": -0.9816615962638008,
+   "post_diff_se": 0.2458510170537364,
+   "post_diff_p": 6.526666062294367e-05
+  }
+ },
+ "coverage": [
+  {
+   "benchmark": "adversarial_nli",
+   "n_models": 11,
+   "n_priced": 1,
+   "n_commodity": 8
+  },
+  {
+   "benchmark": "aider_polyglot",
+   "n_models": 71,
+   "n_priced": 40,
+   "n_commodity": 31
+  },
+  {
+   "benchmark": "apex_agents",
+   "n_models": 72,
+   "n_priced": 40,
+   "n_commodity": 28
+  },
+  {
+   "benchmark": "arc_agi",
+   "n_models": 305,
+   "n_priced": 245,
+   "n_commodity": 104
+  },
+  {
+   "benchmark": "arc_agi_2",
+   "n_models": 293,
+   "n_priced": 234,
+   "n_commodity": 100
+  },
+  {
+   "benchmark": "arc_ai2",
+   "n_models": 76,
+   "n_priced": 2,
+   "n_commodity": 49
+  },
+  {
+   "benchmark": "balrog",
+   "n_models": 40,
+   "n_priced": 24,
+   "n_commodity": 17
+  },
+  {
+   "benchmark": "bbh",
+   "n_models": 50,
+   "n_priced": 1,
+   "n_commodity": 36
+  },
+  {
+   "benchmark": "cad_eval",
+   "n_models": 14,
+   "n_priced": 14,
+   "n_commodity": 2
+  },
+  {
+   "benchmark": "chess_puzzles",
+   "n_models": 176,
+   "n_priced": 124,
+   "n_commodity": 68
+  },
+  {
+   "benchmark": "cl_bench",
+   "n_models": 22,
+   "n_priced": 10,
+   "n_commodity": 8
+  },
+  {
+   "benchmark": "cl_bench_life",
+   "n_models": 16,
+   "n_priced": 8,
+   "n_commodity": 6
+  },
+  {
+   "benchmark": "cybench",
+   "n_models": 22,
+   "n_priced": 16,
+   "n_commodity": 0
+  },
+  {
+   "benchmark": "deepresearchbench",
+   "n_models": 41,
+   "n_priced": 38,
+   "n_commodity": 0
+  },
+  {
+   "benchmark": "dtbench",
+   "n_models": 256,
+   "n_priced": 156,
+   "n_commodity": 109
+  },
+  {
+   "benchmark": "ebr_bench",
+   "n_models": 38,
+   "n_priced": 30,
+   "n_commodity": 1
+  },
+  {
+   "benchmark": "exploitbench",
+   "n_models": 9,
+   "n_priced": 5,
+   "n_commodity": 0
+  },
+  {
+   "benchmark": "fictionlivebench",
+   "n_models": 61,
+   "n_priced": 27,
+   "n_commodity": 36
+  },
+  {
+   "benchmark": "frontiercode",
+   "n_models": 46,
+   "n_priced": 27,
+   "n_commodity": 19
+  },
+  {
+   "benchmark": "frontiermath_tier_4_v2",
+   "n_models": 90,
+   "n_priced": 59,
+   "n_commodity": 32
+  },
+  {
+   "benchmark": "frontiermath_tiers_1_3_v2",
+   "n_models": 134,
+   "n_priced": 82,
+   "n_commodity": 56
+  },
+  {
+   "benchmark": "frontierswe",
+   "n_models": 27,
+   "n_priced": 17,
+   "n_commodity": 7
+  },
+  {
+   "benchmark": "furniture_assembly",
+   "n_models": 48,
+   "n_priced": 35,
+   "n_commodity": 12
+  },
+  {
+   "benchmark": "gdpval",
+   "n_models": 11,
+   "n_priced": 11,
+   "n_commodity": 0
+  },
+  {
+   "benchmark": "geobench",
+   "n_models": 49,
+   "n_priced": 39,
+   "n_commodity": 10
+  },
+  {
+   "benchmark": "gpqa_diamond",
+   "n_models": 349,
+   "n_priced": 170,
+   "n_commodity": 172
+  },
+  {
+   "benchmark": "gsm8k",
+   "n_models": 85,
+   "n_priced": 3,
+   "n_commodity": 55
+  },
+  {
+   "benchmark": "gso",
+   "n_models": 42,
+   "n_priced": 39,
+   "n_commodity": 0
+  },
+  {
+   "benchmark": "hella_swag",
+   "n_models": 70,
+   "n_priced": 0,
+   "n_commodity": 43
+  },
+  {
+   "benchmark": "lambada",
+   "n_models": 26,
+   "n_priced": 0,
+   "n_commodity": 16
+  },
+  {
+   "benchmark": "lmca",
+   "n_models": 218,
+   "n_priced": 140,
+   "n_commodity": 81
+  },
+  {
+   "benchmark": "math_level_5",
+   "n_models": 108,
+   "n_priced": 56,
+   "n_commodity": 54
+  },
+  {
+   "benchmark": "metr_time_horizons",
+   "n_models": 45,
+   "n_priced": 33,
+   "n_commodity": 9
+  },
+  {
+   "benchmark": "mirrorcode",
+   "n_models": 53,
+   "n_priced": 41,
+   "n_commodity": 9
+  },
+  {
+   "benchmark": "mmlu",
+   "n_models": 135,
+   "n_priced": 20,
+   "n_commodity": 78
+  },
+  {
+   "benchmark": "mystery_game_puzzles",
+   "n_models": 157,
+   "n_priced": 101,
+   "n_commodity": 55
+  },
+  {
+   "benchmark": "open_book_qa",
+   "n_models": 42,
+   "n_priced": 1,
+   "n_commodity": 29
+  },
+  {
+   "benchmark": "os_world",
+   "n_models": 9,
+   "n_priced": 6,
+   "n_commodity": 0
+  },
+  {
+   "benchmark": "osworld_2",
+   "n_models": 14,
+   "n_priced": 11,
+   "n_commodity": 0
+  },
+  {
+   "benchmark": "otis_mock_aime_2024_2025",
+   "n_models": 327,
+   "n_priced": 169,
+   "n_commodity": 136
+  },
+  {
+   "benchmark": "piqa",
+   "n_models": 59,
+   "n_priced": 2,
+   "n_commodity": 39
+  },
+  {
+   "benchmark": "posttrainbench",
+   "n_models": 25,
+   "n_priced": 19,
+   "n_commodity": 0
+  },
+  {
+   "benchmark": "proofbench",
+   "n_models": 83,
+   "n_priced": 44,
+   "n_commodity": 34
+  },
+  {
+   "benchmark": "rli",
+   "n_models": 21,
+   "n_priced": 20,
+   "n_commodity": 2
+  },
+  {
+   "benchmark": "simplebench",
+   "n_models": 130,
+   "n_priced": 83,
+   "n_commodity": 42
+  },
+  {
+   "benchmark": "simpleqa_verified",
+   "n_models": 115,
+   "n_priced": 68,
+   "n_commodity": 37
+  },
+  {
+   "benchmark": "spireclimb",
+   "n_models": 18,
+   "n_priced": 15,
+   "n_commodity": 1
+  },
+  {
+   "benchmark": "superglue",
+   "n_models": 1,
+   "n_priced": 0,
+   "n_commodity": 0
+  },
+  {
+   "benchmark": "surface_evolver_bench",
+   "n_models": 29,
+   "n_priced": 12,
+   "n_commodity": 17
+  },
+  {
+   "benchmark": "terminalbench",
+   "n_models": 59,
+   "n_priced": 40,
+   "n_commodity": 22
+  },
+  {
+   "benchmark": "the_agent_company",
+   "n_models": 14,
+   "n_priced": 8,
+   "n_commodity": 6
+  },
+  {
+   "benchmark": "trivia_qa",
+   "n_models": 38,
+   "n_priced": 2,
+   "n_commodity": 24
+  },
+  {
+   "benchmark": "vpct",
+   "n_models": 38,
+   "n_priced": 37,
+   "n_commodity": 5
+  },
+  {
+   "benchmark": "weirdml",
+   "n_models": 170,
+   "n_priced": 104,
+   "n_commodity": 79
+  },
+  {
+   "benchmark": "weirdml_v3",
+   "n_models": 27,
+   "n_priced": 19,
+   "n_commodity": 10
+  },
+  {
+   "benchmark": "wino_grande",
+   "n_models": 80,
+   "n_priced": 4,
+   "n_commodity": 49
+  }
+ ]
+}

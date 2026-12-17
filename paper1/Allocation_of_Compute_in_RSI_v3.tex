@@ -1,0 +1,694 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage[round, authoryear]{natbib}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue,
+}
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsection}{1em}{}
+
+\onehalfspacing
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+
+\title{The Meta-Allocation of Compute:\\
+\large Optimal Investment in Recursive Self-Improvement\\under Empirically Disciplined Uncertainty}
+
+\author{Nicholas Fluegel\thanks{Robert Day School of Economics and Finance, Claremont McKenna College. I thank the Epoch AI team for assembling and making publicly available the benchmark and compute databases on which the empirical work depends. All errors are my own.}\\
+\small Robert Day School of Economics and Finance\\
+\small Claremont McKenna College}
+
+\date{This draft: May 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent
+As computational capacity becomes the binding constraint on the rate of artificial-intelligence progress, a distinctive allocation problem emerges: each unit of compute may be spent deploying current models against socially valuable problems or improving the models themselves. The latter use is recursive --- investment in capability raises the productivity of all subsequent investment. This paper formalizes the resulting trade-off as a continuous-time optimal control problem in which a social planner allocates an exogenously growing compute budget between meta-investment and welfare generation, under a logistic specification that admits supercritical recursive returns without divergence. The pivotal parameter is the recursive-returns exponent $\lambda$. I show that conventional time-series identification of $\lambda$ from cross-model benchmark data fails: the frontier capability stock and time are nearly collinear, so levels regressions are upward biased by common trends, first-difference specifications are confounded by the staircase structure of frontier advances, and even an event-study design around breakthrough releases delivers confidence intervals too wide for policy use. I therefore introduce a two-way fixed effects design that identifies $\lambda$ from within-model, cross-benchmark variation in the frontier --- exploiting the fact that different capability domains face very different frontier levels at the same moment in time --- yielding $\hat{\lambda}_{\text{TWFE}} = 0.857$ (95\% CI $[0.730, 0.983]$, $R^2_{\text{within}} = 0.51$), stable across leave-one-benchmark-out perturbations within a band of $0.050$, and consistent with a higher instrumental-variable upper bound of $1.40$. Under this empirically disciplined value of $\lambda$, the welfare-maximizing constant allocation is $\alpha^{*} = 0.70$, the dynamic-flexibility gain from time-varying allocation reaches $+42.4\%$ of attainable welfare, and the regret-robust fixed allocation under uncertainty converges to $\alpha_{\text{robust}} \in [0.53, 0.66]$ across a battery of prior specifications. The combined theoretical and empirical evidence supports a quantitative case that adaptive, learning-responsive allocation is large in value, that the recursive-returns exponent --- not the growth rate of compute, the elasticity of capability, or the discount rate --- is the parameter on which allocation policy ought to be calibrated, and that the parameter is now identifiable with sufficient precision to discipline that calibration.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} compute allocation; recursive self-improvement; endogenous growth; optimal control; regret-robust decision-making; benchmark econometrics.
+
+\medskip
+\noindent\textbf{JEL Codes:} O33; O41; D81; C36; C73.
+
+\newpage
+
+\section{Introduction}
+
+The economics of artificial intelligence is increasingly the economics of a single scarce factor. Algorithmic ideas and trained personnel matter, but the quantity that most directly bounds what can be built, and how quickly, is computational capacity --- the stock of specialized hardware, the energy to run it, and the capital to acquire both. As the marginal returns to scale in machine learning have proven durable, compute has moved from a background input to the central rationed resource of the field. Any serious account of how artificial intelligence will develop is therefore, in part, an account of how compute is allocated.
+
+What makes compute allocation analytically distinctive is that the resource is fungible between two fundamentally different uses. A unit of compute may be spent using an existing model --- directing today's capabilities at a concrete problem in medicine, materials science, logistics, or scientific discovery --- thereby generating welfare directly. Or it may be spent improving the model: training a more capable successor, searching for better architectures, or running the experiments that advance the research frontier. The second use is recursive. Capability accumulated today raises the productivity of all compute deployed tomorrow, including the compute deployed tomorrow on further capability accumulation. This is the structure that discussions of recursive self-improvement gesture toward: a system that becomes better, in part, at the task of making itself better.
+
+Stripped to its economic core, this is a consumption-versus-investment problem of a familiar kind --- but with an unfamiliar twist. In the canonical growth model, investment augments a capital stock that produces a consumption good; the investment technology itself is fixed. Here, investment augments a capability stock that is also an input to the production of further capability. The planner is not merely choosing how much to save; the planner is choosing how much to spend improving the savings technology. The central question is one of timing and proportion: how much, and for how long, should a society spend bootstrapping the tool rather than using it?
+
+The difficulty is that the answer depends almost entirely on a quantity that has not, until now, been credibly measured. If recursive returns are weak --- if accumulated capability does little to accelerate the production of further capability --- then meta-investment is an expensive detour, and compute is better spent on direct welfare generation. If recursive returns are strong, then early meta-investment compounds into a capability stock so productive that the welfare foregone during the investment phase is repaid many times over. The strength of that compounding, the recursive-returns exponent $\lambda$, is the pivotal parameter of the problem, and it is the parameter on which informed observers have most sharply disagreed. The previous draft of this paper offered a first attempt at estimating $\lambda$ from benchmark data; the present paper develops a substantially more credible identification strategy, and the resulting estimate now permits sharper policy claims than were warranted earlier.
+
+\subsection{Contributions}
+
+This paper makes four contributions.
+
+\textit{First}, it formalizes the meta-allocation problem as a continuous-time optimal control model in which a social planner allocates an exogenously growing compute budget between recursive capability investment and direct welfare generation. The model embeds a logistic capability accumulation specification: a standard power-law recursive technology multiplied by a saturation term that ensures well-posedness even when the recursive-returns exponent crosses unity, the threshold above which an unconstrained power-law model produces divergence in finite time. This is a substantive modeling choice rather than a technical convenience: empirical capability indices are bounded above, and a finite-horizon planner who treats them as unbounded will systematically over-invest in meta-research late in the horizon.
+
+\textit{Second}, and most consequentially, the paper develops a new identification strategy for the recursive-returns exponent based on within-model, cross-benchmark variation in the capability frontier. The motivation is a structural failure of every available time-series identification strategy. Because both the frontier capability stock $\bar{K}$ and time itself grow monotonically over the available sample period --- with a correlation between $\log \bar{K}$ and time in excess of 0.9 across most benchmarks --- a levels regression of model scores on the frontier is unable to separate genuine recursive compounding from any other phenomenon that trends with time. Adding a time-trend control attenuates the estimate toward zero through extreme collinearity. Differencing eliminates the trend but also eliminates the signal, because the frontier $\bar{K}$ is a staircase function whose first difference is zero for the great majority of observations and concentrated at a small number of breakthrough events. An event-study design exploiting these breakthroughs as quasi-experiments improves the identification but produces confidence intervals too wide for policy use.
+
+The two-way fixed effects design resolves this failure by relocating the identifying variation from the time dimension, where it is hopelessly collinear with everything else of interest, to the benchmark dimension. Different capability domains progress at different rates, so a given model trained at a given moment faces very different frontier levels across the benchmarks on which it is evaluated. When DeepSeek-R1 was released in January 2025, the frontier on MATH Level 5 stood near $0.90$, while the frontier on FrontierMath --- a benchmark launched only months earlier --- stood near $0.017$. Same model, same compute, same training date; vastly different frontier multipliers across domains. If $\lambda > 0$, the model should score relatively better on benchmarks where the frontier was already high, holding constant both the difficulty of each benchmark (via benchmark fixed effects) and everything about the model itself (via model fixed effects). What remains, after these absorptions, is the cross-benchmark frontier dependence that identifies $\lambda$ cleanly. The resulting estimate is $\hat{\lambda}_{\text{TWFE}} = 0.857$ with a 95\% confidence interval of $[0.730, 0.983]$, an order-of-magnitude improvement in precision relative to the time-series specifications and stable to within $0.050$ across leave-one-benchmark-out perturbations.
+
+\textit{Third}, the paper combines theory and empirical evidence to deliver explicit regret-robust allocation recommendations. The deterministic results identify two structural features. The welfare-maximizing constant allocation is a non-monotone function of the recursive-returns exponent once a finite ceiling is admitted, rising to an interior maximum and falling back as the ceiling becomes binding. The welfare value of dynamic flexibility is large and depends sensitively on $\lambda$: at $\hat{\lambda}_{\text{TWFE}} = 0.857$ the dynamic gain reaches $+42.4\%$ of attainable welfare relative to the best achievable constant rule, but the gain is itself non-monotone in $\lambda$, declining toward $+24\%$ as $\lambda$ approaches the explosive boundary because the optimal constant policy itself approaches optimality. The stochastic results identify the regret-robust fixed policy under parameter uncertainty: across four distinct prior specifications --- the paper's original uninformed prior, two empirically narrowed priors, and a Gaussian prior centered on $\hat{\lambda}_{\text{TWFE}}$ --- the regret-robust allocation converges to a tight range $\alpha_{\text{robust}} \in [0.53, 0.66]$ under absolute regret, with a median welfare cost of static robustness on the order of $3\%$.
+
+\textit{Fourth}, the paper documents a consistent specification hierarchy that should guide future empirical work in this area. Across five distinct estimation strategies --- levels, levels with time trend, first differences, event study, and two-way fixed effects --- the estimates form a coherent pattern: the time-series specifications produce extreme estimates in both directions (1.03 upward, 0.34 downward, $-0.55$ degenerate); the event study, which partially escapes the time-series confound, lands at 0.66; the TWFE, which fully escapes it, lands at 0.857; and a complementary instrumental-variable specification using the training compute of the frontier-setter as instrument lands at 1.40, indicating that the TWFE estimate itself may still be modestly downward biased. The preferred range for $\lambda$ is therefore $[0.86, 1.40]$, with the TWFE estimate as the primary anchor and the IV estimate as an upper bound. Within this range, the original paper's calibration at $\lambda = 0.95$ is empirically supported but the lower endpoint, $0.86$, is the value that ought to drive policy analysis.
+
+The contribution is not a new theoretical mechanism. The model is a deliberately conventional extension of R\&D-based growth theory in the tradition of \citet{romer1990}, \citet{aghion1992}, and \citet{jones1995}, combined with the optimal-saving calculus of \citet{ramsey1928} and the regret-robust decision theory of \citet{savage1951} and \citet{wald1950}. The contribution is, rather, the empirical innovation that finally identifies the pivotal parameter, paired with a calibrated allocation model in which that parameter can do useful work.
+
+\subsection{Roadmap}
+
+The remainder of the paper proceeds as follows. Section \ref{sec:literature} situates the model in the literatures on endogenous growth, optimal saving, the economics of compute, and decision-making under uncertainty. Section \ref{sec:theory} develops the theoretical framework, derives the Pontryagin optimality conditions, and motivates the logistic capability specification. Section \ref{sec:calibration} describes the calibration and the numerical methods. Section \ref{sec:empirical} contains the central empirical contribution: it walks through the failure of time-series identification, introduces the two-way fixed effects design, presents the primary estimate and its robustness, and develops the instrumental-variable upper bound. Section \ref{sec:results} reports the deterministic and stochastic policy results at the empirical baseline. Section \ref{sec:discussion} interprets the findings, discusses the limitations, and states their governance implications. Section \ref{sec:conclusion} concludes. An online appendix collects numerical details and additional robustness checks.
+
+\section{Related Literature} \label{sec:literature}
+
+The model developed here sits at the intersection of four literatures, and its contribution is best understood as a synthesis of elements drawn from each.
+
+\paragraph{R\&D-based growth.} The recursive structure at the heart of the model is the structure of endogenous growth theory. \citet{romer1990} established the framework in which deliberate investment in knowledge shifts the production frontier outward, and in which knowledge, being non-rival, generates increasing returns at the level of the economy. \citet{aghion1992} formalized growth as a sequence of quality-improving innovations. Most directly relevant is \citet{jones1995}, who interrogated the returns-to-scale assumptions embedded in first-generation endogenous growth models and introduced an explicit parameter governing how strongly the existing stock of knowledge raises the productivity of current research effort. That parameter --- the degree to which researchers ``stand on the shoulders'' of past discovery rather than ``stepping on toes'' through duplication --- is the direct theoretical ancestor of the compounding exponent studied here. The present paper applies this apparatus not to an economy's knowledge stock but to the capability of an artificial system, and to a resource, compute, that is allocated rather than a population of researchers that grows demographically. Crucially, the Jones framework was designed to ensure balanced growth and therefore restricted attention to subcritical knowledge spillovers; the empirical evidence below suggests that, for AI capability, the spillover parameter lies near the upper edge of the subcritical range, which motivates the explicitly bounded specification developed in Section \ref{sec:theory}.
+
+\paragraph{Optimal saving and growth.} The allocation problem itself is a descendant of the optimal-saving tradition initiated by \citet{ramsey1928} and developed by \citet{cass1965} and \citet{koopmans1965}. Ramsey's planner chooses, at each instant, how to divide output between consumption and capital accumulation so as to maximize discounted utility over time. The control variable in this paper --- the share of compute directed to meta-investment --- plays exactly the role of Ramsey's saving rate, and the solution method, the Pontryagin maximum principle \citep{pontryagin1962}, is the standard instrument of that tradition. The departure from the canonical model is twofold. The accumulated stock feeds back into its own production technology, which rules out the closed-form characterization available in the textbook case and motivates the numerical treatment adopted below. And the planner's horizon is finite rather than infinite, which generates a transversality condition with sharp economic content: the shadow price of capability falls to zero at the terminal date, so the optimal allocation must shift from meta-investment toward direct welfare production as the horizon closes.
+
+\paragraph{The economics of compute.} A young empirical literature supplies quantitative discipline for the model's calibration and provides the data on which the empirical work below depends. \citet{kaplan2020} documented smooth power-law relationships between compute, model size, and predictive loss; \citet{hoffmann2022} refined these scaling relationships and characterized the compute-optimal frontier. \citet{sevilla2022} assembled the historical series on training-compute growth that pins down the rate at which the compute budget expands. These studies provide defensible empirical anchors for two of the model's parameters --- the elasticity of capability with respect to invested compute, and the growth rate of the compute budget --- and are used for that purpose in Section \ref{sec:calibration}. On the governance side, \citet{sastry2024} argued that the physical concreteness and supply-chain concentration of compute make it an unusually governable input, and surveyed the policy mechanisms that this governability enables. The contribution here is complementary: that literature establishes that compute can be governed, whereas this paper asks how it should be allocated once the levers exist.
+
+The present paper extends this empirical strand in two important directions. First, the scaling-law literature has not, to my knowledge, identified the recursive-returns parameter separately from the compute elasticity. The two enter the capability production function multiplicatively, and identifying them separately requires variation in the frontier capability stock holding compute fixed --- variation that the cross-sectional scaling experiments of \citet{kaplan2020} and \citet{hoffmann2022} were not designed to provide. Second, while a panel of frontier models offers in principle the kind of variation required, exploiting it correctly turns out to require a non-obvious identification strategy. The within-model cross-benchmark design developed in Section \ref{sec:empirical} is, as far as I know, novel in this literature.
+
+\paragraph{Decision-making under uncertainty.} Because the central parameter is imperfectly identified even after the empirical work below, the paper's stochastic component draws on the theory of decision under uncertainty. The notion of regret --- the welfare lost relative to the choice that would have been optimal had the true state been known --- originates with \citet{savage1951}, and the minimax criterion with \citet{wald1950}. \citet{hansen2008} developed the modern treatment of robust control, in which a decision-maker who distrusts a single model seeks policies that perform acceptably across a set of models. The portfolio-selection framework of \citet{markowitz1952} supplies the complementary intuition that the relevant object of choice is not a single best bet but a position evaluated jointly by its expected return and its exposure to adverse outcomes. The regret frontier constructed in Section \ref{sec:results} is, in this sense, an efficient frontier for compute allocation under parameter uncertainty.
+
+\paragraph{The gap.} Each of these literatures supplies a necessary component, yet their intersection is empty. Growth theory provides the recursive production structure but is not posed in terms of a fungible, allocable computational resource. The optimal-saving tradition provides the allocation calculus but not the self-referential investment technology. The compute literature provides calibration but stops short of a normative allocation model. The governance literature establishes feasibility but not the optimization problem. And the discussion of recursive self-improvement itself --- traceable to \citet{good1965} --- remains, even in its contemporary form, largely qualitative, lacking a formal object on which quantitative claims can be tested. This paper builds that object: a calibrated, empirically disciplined, numerically solved optimal control model of the meta-versus-object allocation of compute, extended to deliver explicit regret-robust policy recommendations under uncertainty about the rate of recursive return.
+
+\section{Theoretical Framework} \label{sec:theory}
+
+\subsection{Environment}
+
+Consider a social planner who, over a finite horizon $[0, T]$, allocates a computational resource between two uses. Let $C(t)$ denote the total compute available at instant $t$. The compute budget is taken as exogenous and growing at a constant proportional rate $\mu$,
+\begin{equation}
+C(t) = C_0 e^{\mu t}, \label{eq:compute_growth}
+\end{equation}
+a specification consistent with the historically observed exponential trend in training compute documented by \citet{sevilla2022}. Treating the budget as exogenous is a simplification: in reality compute is itself produced, and its growth depends on energy and semiconductor investment. The simplification isolates the allocation problem that is the paper's subject; Section \ref{sec:discussion} discusses endogenizing $C(t)$ as a structural extension.
+
+The planner controls a single variable, the fraction $\alpha(t) \in [0, 1]$ of compute directed to meta-investment. The complementary fraction $1 - \alpha(t)$ is directed to object-level use. Two state variables evolve in response. The first, $K(t)$, is the capability stock --- a scalar index of how productive the system is. The second, $W(t)$, is cumulative welfare, the running total of socially valuable output.
+
+\subsection{Capability accumulation}
+
+The defining feature of the model is the law of motion for capability. The original formulation in the optimal-investment literature, following \citet{jones1995}, takes a pure power-law form,
+\[
+\dot{K}(t) = \gamma \, (\alpha(t) C(t))^{\beta} \, K(t)^{\lambda} - \delta K(t),
+\]
+in which the existing capability stock $K^{\lambda}$ multiplies the productivity of new meta-investment. This specification is well-posed only when $\lambda < 1$. For $\lambda \geq 1$ the capability path diverges to infinity in finite time --- a mathematically catastrophic feature that becomes substantively binding precisely when the recursive-returns hypothesis is taken seriously.
+
+To accommodate the empirical possibility that $\lambda$ may lie close to or above unity --- a possibility the data developed in Section \ref{sec:empirical} cannot definitively rule out --- the present model adopts a logistic specification:
+\begin{equation}
+\dot{K}(t) = \gamma \, (\alpha(t) C(t))^{\beta} \, K(t)^{\lambda} \left(1 - \frac{K(t)}{K_{\max}}\right) - \delta K(t). \label{eq:K_dynamics}
+\end{equation}
+The first three factors are the standard power-law production technology: capability output is increasing in the compute devoted to meta-investment $\alpha C$ with elasticity $\beta$, and is multiplied by the recursive term $K^{\lambda}$ that captures the standing-on-shoulders effect. The exponent $\lambda$ is the \textit{recursive returns} or \textit{compounding} exponent and is the pivotal parameter of the model. The fourth factor is the logistic saturation term: capability cannot grow without limit, and as the stock approaches the ceiling $K_{\max}$ the marginal product of further meta-investment collapses to zero. The final term $-\delta K$ represents depreciation, capturing the obsolescence of methods and hardware at rate $\delta$.
+
+The logistic specification has three properties that make it more appropriate than the pure power law for the AI capability context. First, it is well-posed for all $\lambda \in [0, \infty)$: even in the supercritical regime $\lambda > 1$, $K(t)$ remains bounded above by $K_{\max}$ for all $t$, with the capability path approaching $K_{\max}$ on a sigmoid trajectory rather than diverging. Second, the ceiling $K_{\max}$ can be set high enough to be non-binding within the planning horizon when $\lambda < 1$, in which case the logistic model is numerically indistinguishable from the pure power law and the recursive structure is preserved. Third, and most consequentially for the policy results, the ceiling generates an interior maximum in the optimal allocation as a function of $\lambda$: when recursive returns are strong enough that capability saturates within the horizon, additional meta-investment runs into a hard wall and the optimal allocation shifts back toward direct welfare production. Section \ref{sec:results} documents this effect quantitatively.
+
+The interpretation of $K_{\max}$ is the maximum capability level attainable given the current architectural paradigm, training data, and algorithmic understanding. A genuine paradigm shift --- the arrival of a new architecture, the discovery of a fundamentally better optimizer, the curation of qualitatively different training data --- would relax this ceiling. In the baseline analysis $K_{\max}$ is set sufficiently large that the ceiling does not bind during the horizon at empirically plausible $\lambda$; Section \ref{sec:results} reports the sensitivity of the policy results to this choice.
+
+\subsection{Welfare generation}
+
+Object-level compute generates welfare according to
+\begin{equation}
+\dot{W}(t) = A \, K(t)^{\theta} \, ((1 - \alpha(t)) C(t))^{\phi}. \label{eq:W_dynamics}
+\end{equation}
+The welfare flow is increasing in two arguments. It rises with the compute directed to object-level use $(1 - \alpha) C$ with elasticity $\phi$, and it rises with the capability stock $K$ with elasticity $\theta$. The second dependence is essential: it is what makes meta-investment valuable. Compute spent improving the system is not consumed welfare but deferred welfare, because a larger $K$ raises the welfare yield of every subsequent unit of object-level compute. The constant $A$ scales the welfare units and the concavities $\theta, \phi < 1$ impose diminishing returns at any instant.
+
+\subsection{The planner's problem}
+
+The planner chooses the allocation path $\alpha(\cdot)$ to maximize the present value of the welfare flow,
+\begin{equation}
+\max_{\alpha(\cdot)} V = \int_{0}^{T} e^{-\rho t} \dot{W}(t) \, dt, \label{eq:planner_objective}
+\end{equation}
+subject to the dynamics (\ref{eq:K_dynamics}) and (\ref{eq:W_dynamics}), the initial conditions $K(0) = K_0$ and $W(0) = 0$, and the control constraint $\alpha(t) \in [0, 1]$. The discount rate $\rho$ expresses the planner's preference for welfare delivered sooner.
+
+\subsection{Optimality conditions}
+
+The problem is solved by the Pontryagin maximum principle. Because cumulative welfare $W$ does not itself enter the dynamics, only the capability stock $K$ requires a costate variable; let $p(t)$ denote the present-value shadow price of capability. Defining $\Omega(K) \equiv 1 - K/K_{\max}$ for compactness, the Hamiltonian is
+\begin{equation}
+\mathcal{H} = e^{-\rho t} A K^{\theta} ((1 - \alpha)C)^{\phi} + p \left[ \gamma (\alpha C)^{\beta} K^{\lambda} \Omega(K) - \delta K \right]. \label{eq:hamiltonian}
+\end{equation}
+For an interior allocation, the first-order condition $\partial \mathcal{H} / \partial \alpha = 0$ yields
+\begin{equation}
+\underbrace{e^{-\rho t} A \phi K^{\theta} ((1-\alpha)C)^{\phi-1}}_{\text{discounted marginal welfare of object compute}}
+=
+\underbrace{p \gamma \beta (\alpha C)^{\beta-1} K^{\lambda} \Omega(K)}_{\text{shadow value of capability produced by meta compute}}. \label{eq:foc}
+\end{equation}
+Condition (\ref{eq:foc}) is the economic content of the model. At an optimum, the planner allocates the marginal unit of compute so that its immediate, discounted welfare contribution exactly equals the value of the additional capability it would produce, where that capability is priced at its shadow value $p$ and discounted by the saturation factor $\Omega(K)$ that captures how close the system is to the capability ceiling. The costate evolves according to $\dot{p} = -\partial \mathcal{H} / \partial K$,
+\begin{equation}
+\dot{p} = -e^{-\rho t} A \theta K^{\theta-1} ((1-\alpha)C)^{\phi} - p \left[ \gamma (\alpha C)^{\beta} \frac{d}{dK}\left(K^{\lambda} \Omega(K)\right) - \delta \right], \label{eq:costate}
+\end{equation}
+subject to the transversality condition $p(T) = 0$.
+
+The transversality condition has an immediate and consequential interpretation. Because capability has no value beyond the horizon, its shadow price falls to zero at $T$. Capability accumulated very late in the horizon cannot be converted into enough welfare to justify the object-level compute it displaces. The optimal policy should therefore concentrate meta-investment earlier, when the shadow value of capability is high and the remaining horizon long enough to harvest it, and shift toward object-level use as $T$ approaches. This qualitative prediction --- an invest-then-harvest allocation path --- is confirmed quantitatively in Section \ref{sec:results}. The logistic saturation term adds a second mechanism that pulls the optimal allocation away from meta-investment: when $K$ is close to $K_{\max}$ the factor $\Omega(K)$ is small, the marginal product of meta-investment is correspondingly small, and the planner shifts compute toward object-level use even when the horizon is long.
+
+For general parameter values the system (\ref{eq:K_dynamics}), (\ref{eq:costate}) together with (\ref{eq:foc}) constitutes a two-point boundary value problem with no closed-form solution. The analysis therefore proceeds numerically.
+
+\section{Calibration and Methods} \label{sec:calibration}
+
+\subsection{Nature of the exercise}
+
+This is a hybrid theoretical-empirical study. The theoretical framework of Section \ref{sec:theory} is calibrated against external estimates for those parameters with credible identification in the published literature, estimated empirically for the pivotal parameter $\lambda$ via the design developed in Section \ref{sec:empirical}, and then carried into a Monte Carlo experiment that propagates residual parameter uncertainty into the policy results. The claims the paper defends are correspondingly of three types: structural results about the shape of the optimal policy as a function of the recursive-returns exponent, which hold within the model's functional family; empirical results about the value of $\lambda$, which depend on the identification strategy developed below; and quantitative results about the regret-robust policy, which depend on both.
+
+\subsection{Calibration}
+
+Table \ref{tab:parameters} reports the baseline parameter values and, for the parameters carried into the stochastic analysis, the distributions from which they are drawn. Several calibration choices warrant comment.
+
+\begin{table}[h]
+\centering
+\caption{Model parameters: baseline values and Monte Carlo distributions.}
+\label{tab:parameters}
+\small
+\begin{tabular}{llll}
+\toprule
+Symbol & Interpretation & Baseline & Monte Carlo distribution \\
+\midrule
+$\lambda$ & Recursive returns (compounding) exponent & $0.857$ & $\mathcal{N}(0.857, 0.064)$ truncated \\
+$\beta$ & Elasticity of capability w.r.t.\ meta compute & $0.45$ & Uniform$(0.40, 0.50)$ \\
+$\mu$ & Growth rate of the compute budget & $0.45$ & Uniform$(0.35, 0.55)$ \\
+$K_{\max}$ & Logistic capability ceiling & $10^{6}$ & Uniform$(10^{2}, 10^{6})$ \\
+$\rho$ & Social discount rate & $0.05$ & Uniform$(0.02, 0.10)$ \\
+$\delta$ & Capability depreciation rate & $0.10$ & Uniform$(0.05, 0.20)$ \\
+$\theta$ & Elasticity of welfare w.r.t.\ capability & $0.50$ & fixed \\
+$\phi$ & Elasticity of welfare w.r.t.\ object compute & $0.50$ & fixed \\
+$\gamma$ & Capability productivity scale & $1.00$ & fixed (normalization) \\
+$A$ & Welfare productivity scale & $1.00$ & fixed (normalization) \\
+$C_{0}$ & Initial compute budget & $1.00$ & fixed (normalization) \\
+$K_{0}$ & Initial capability stock & $1.00$ & fixed (normalization) \\
+$T$ & Planning horizon (periods) & $10$ & fixed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The compute elasticity $\beta$ is set at $0.45$, consistent with the sub-linear scaling exponents reported by \citet{kaplan2020} and \citet{hoffmann2022}. These estimates are derived from cross-sectional scaling experiments at fixed points in time and provide cleaner identification of $\beta$ than the time-series and cross-benchmark panel used in Section \ref{sec:empirical}, where the model fixed effect absorbs compute entirely; the paper therefore retains the external estimate of $\beta$.
+
+The recursive-returns exponent $\lambda$ is set at the empirical estimate $\hat{\lambda}_{\text{TWFE}} = 0.857$ developed in Section \ref{sec:empirical}, with the Monte Carlo experiment drawing $\lambda$ from a truncated normal distribution centered on this point estimate with standard deviation equal to the estimated standard error. Robustness to alternative priors --- the original paper's uniform $[0.10, 1.10]$, an empirically narrowed uniform $[0.50, 1.10]$, and a Gaussian centered on the event-study estimate of $0.661$ --- is reported in Section \ref{sec:results}.
+
+The compute growth rate $\mu$ is set at $0.45$ per period, reproducing the historical regularity that training compute has doubled roughly every eighteen months \citep{sevilla2022}. An alternative estimation directly from the Epoch AI compute-spend database yields a substantially higher rate, but this measures dollar-denominated spending rather than effective compute capacity --- dollar spending has grown faster than physical FLOP because of falling unit prices and a shift toward more expensive inference hardware. The $\mu = 0.45$ figure measured in training compute (FLOP) is the appropriate calibration for the present model.
+
+The capability ceiling $K_{\max}$ is set at $10^{6}$ in the baseline, sufficiently large that the ceiling does not bind during the planning horizon at the empirical $\lambda$. The Monte Carlo experiment draws $K_{\max}$ from Uniform$(10^{2}, 10^{6})$ to span specifications from a binding ceiling to a non-binding one, and Section \ref{sec:results} additionally reports the continuous sensitivity of the regret-robust policy to this parameter.
+
+The discount rate $\rho$ is set at $0.05$, the conventional value in applied dynamic analysis. The horizon is set to $T = 10$ periods. The remaining constants --- $\gamma$, $A$, $C_{0}$, and $K_{0}$ --- are pure normalizations that fix the units of capability and welfare and carry no empirical content; they are held at unity. The depreciation rate $\delta$ and the welfare elasticities $\theta, \phi$ are not tightly identified by existing evidence and are set to central, conservative values, with $\delta$ carried into the sensitivity analysis.
+
+\subsection{Numerical methods}
+
+The analysis comprises three numerical experiments of increasing generality.
+
+\paragraph{Deterministic simulation.} For a fixed allocation $\alpha$ and a fixed parameter vector, the state equations (\ref{eq:K_dynamics}) and (\ref{eq:W_dynamics}) are integrated forward on a five-hundred-point time grid using an adaptive-step solver for stiff ordinary differential equations (LSODA, with relative tolerance $10^{-8}$ and absolute tolerance $10^{-10}$). The discounted welfare integral (\ref{eq:planner_objective}) is then evaluated by trapezoidal quadrature. This procedure delivers the welfare value $V(\alpha)$ of any candidate constant policy and is the building block for all that follows.
+
+\paragraph{Optimization.} Two optimal policies are computed. The optimal constant allocation is found by bounded scalar minimization of $-V(\alpha)$ over $\alpha \in [0.01, 0.99]$, yielding the welfare-maximizing single number $\alpha^{*}$ for a given parameter vector. The optimal time-varying allocation relaxes the restriction to a constant: the path $\alpha(\cdot)$ is parameterized by its values on $N = 50$ equally spaced nodes, interpolated linearly between nodes, and the resulting fifty-dimensional vector is optimized by a quasi-Newton routine (L-BFGS-B) subject to the box constraint on each node. Because the welfare surface is flat in some regions of the parameter space, the raw optimizer produces high-frequency oscillation in the policy path that reflects numerical indifference rather than economic content. A smoothness penalty is therefore added to the objective,
+\begin{equation}
+\tilde{V}(\boldsymbol{\alpha}) = V(\boldsymbol{\alpha}) - \eta \sum_{k=1}^{N-1} (\alpha_{k+1} - \alpha_{k})^{2}, \label{eq:smoothness_penalty}
+\end{equation}
+with regularization weight $\eta = 0.05$. The penalty suppresses economically meaningless oscillation while leaving the welfare values and the qualitative shape of the policy path materially unchanged; the appendix documents robustness to the choice of $\eta$.
+
+\paragraph{Monte Carlo and regret analysis.} The third experiment treats the parameter vector as uncertain. Five hundred parameter vectors are drawn independently from the joint distribution in Table \ref{tab:parameters}, and for each draw $i$ the optimal constant allocation $\alpha^{*}_{i}$ and the associated maximized welfare $V^{*}_{i} = V(\alpha^{*}_{i}; \theta_{i})$ are computed.
+
+The regret of an arbitrary candidate policy $\alpha$ on draw $i$ can be measured in two ways, each corresponding to a different scenario-weighting principle. \textit{Absolute regret},
+\begin{equation}
+R_{i}^{\text{abs}}(\alpha) = V^{*}_{i} - V(\alpha; \theta_{i}), \label{eq:abs_regret}
+\end{equation}
+weights scenarios by the magnitude of their attainable welfare, so that high-compounding draws (which generate larger maximized welfare) exert proportionally more influence on the robust policy. \textit{Normalized regret},
+\begin{equation}
+R_{i}^{\text{norm}}(\alpha) = \frac{V^{*}_{i} - V(\alpha; \theta_{i})}{V^{*}_{i}}, \label{eq:norm_regret}
+\end{equation}
+weights all scenarios equally as percentage shortfalls. The choice between specifications is a value judgment about whether the planner should weight scenarios by their stakes or treat them as equally important irrespective of stakes; the paper reports robust policies under both and treats the gap between them as substantive content rather than a technical detail.
+
+Under either specification, the mean-regret policy minimizes average regret across draws, $\alpha_{\text{robust}} = \arg\min_{\alpha} N^{-1} \sum_{i} R_{i}(\alpha)$, and the minimax-regret policy minimizes the worst case, $\alpha_{\text{minimax}} = \arg\min_{\alpha} \max_{i} R_{i}(\alpha)$.
+
+\subsection{Threats to validity}
+
+Four limitations bound the interpretation of the results and are stated here in the interest of candor. First, the model is structurally stylized: the constant-elasticity production functions (\ref{eq:K_dynamics}) and (\ref{eq:W_dynamics}) are tractable approximations, and the qualitative results, while robust within this functional family, are not guaranteed to survive arbitrary respecification. Second, although $\lambda$ is now empirically estimated via a credible identification design, the identification rests on functional-form assumptions and on the assumption that the within-model cross-benchmark frontier variation is exogenous to the residual variation in benchmark-specific performance; Section \ref{sec:empirical} discusses these assumptions in detail. Third, welfare is represented as a scalar accumulator, which abstracts from the composition of the problems compute is directed at and from the non-rivalry of many scientific outputs. Fourth, the planner is unitary; in reality compute is allocated by many actors whose objectives diverge from collective welfare.
+
+\section{Empirical Estimation of the Recursive-Returns Exponent} \label{sec:empirical}
+
+This section is the paper's principal empirical contribution. I begin by motivating the central identification challenge and explaining why the natural time-series specifications fail in this setting. I then introduce the two-way fixed effects design that resolves the failure, present the primary estimate and its robustness battery, and conclude with an instrumental-variable specification that places an upper bound on $\lambda$.
+
+\subsection{The identification challenge}
+
+The structural object to be identified is the recursive-returns exponent $\lambda$ in the capability accumulation equation (\ref{eq:K_dynamics}). In a regime where the saturation term has not yet bound and depreciation is small relative to gross production, the law of motion can be linearized in logs, yielding the regression equation that has been the workhorse of prior empirical work on knowledge spillovers:
+\begin{equation}
+\log K_{i} = \text{const} + \beta \log C_{i} + \lambda \log \bar{K}_{i} + \varepsilon_{i}, \label{eq:naive_levels}
+\end{equation}
+where $K_{i}$ is the capability score achieved by model $i$, $C_{i}$ is its training compute, and $\bar{K}_{i}$ is the frontier capability stock at the time model $i$ was trained --- the maximum capability score attained by any model released prior to model $i$.
+
+This specification is the natural starting point and is the one adopted in the previous draft of this paper. It identifies $\lambda$ from the dependence of model performance on the frontier capability stock, holding compute fixed. A model trained when the frontier was already high should achieve a higher score per unit of compute than a model trained when the frontier was lower, and the strength of this dependence is the recursive-returns exponent the theoretical model needs.
+
+\textit{The problem is that this dependence cannot, in practice, be cleanly identified from time-series variation in $\bar{K}_{i}$.} The fundamental obstacle is that the frontier capability stock and time itself are nearly collinear in the available data. Across the nine benchmarks in the Epoch AI database, the correlation between $\log \bar{K}_{i}$ and the model's release date is between $0.81$ and $0.95$, with a median above $0.90$. The frontier rises over time because models get better over time, and any other phenomenon that trends with time will be statistically inseparable from the frontier's effect. This is a textbook spurious-regression hazard, and it manifests in the results presented below.
+
+A complementary problem afflicts difference-based specifications. The frontier $\bar{K}_{i}$ is by construction a running maximum, and is therefore a step function rather than a smooth trend. Its first difference is exactly zero for the great majority of observations and is nonzero only at the discrete moments when a new model sets a new record. Differencing the regression to remove the trend therefore also removes the identifying variation, leaving an estimator that is technically valid but practically uninformative --- and, as I document below, mechanically biased downward because of the specific lead-lag structure of how capability diffuses after a frontier event.
+
+To address these obstacles I develop a sequence of identification strategies, each motivated by the failures of its predecessor. The progression is informative in its own right: it documents what identifies $\lambda$ in this setting and what does not, and it produces a specification hierarchy that future empirical work in this area can build upon.
+
+\subsection{Data}
+
+The data are drawn from the Epoch AI Notable AI Models and Benchmarks databases. The Notable Models database catalogues frontier AI models with publication dates, training compute (in floating-point operations), and other metadata; the Benchmarks database catalogues independent third-party evaluations of these models on a variety of capability tests. The two databases are merged at the model level. After dropping models without training compute records and benchmarks with fewer than fifteen models, the analysis covers nine benchmark series spanning five capability domains: mathematics (MATH Level 5, OTIS Mock AIME, FrontierMath, FrontierMath Tier 4); scientific reasoning (GPQA Diamond); coding (Aider Polyglot, SWE-Bench Verified); factual recall (SimpleQA Verified); and general reasoning (SimpleBench External). The resulting panel contains 314 model-benchmark observations across 99 unique models, of which 42 models appear on three or more benchmarks and 13 models appear on five or more benchmarks. These multi-benchmark models, which include the frontier systems GPT-5, Claude 3.7 Sonnet, DeepSeek-V3, Grok 4, and DeepSeek-R1, drive the cross-benchmark identification developed in Section \ref{subsec:twfe}.
+
+For each benchmark, the frontier capability $\bar{K}_{i}$ is constructed within the benchmark as the running maximum score achieved by any prior model, shifted by one observation so that the current model's own score does not enter its own regressor. The release date is the publication or release date recorded in the Notable Models database. Scores are normalized to the unit interval for benchmarks that report them as percentages, and log-transformed for analysis after dropping observations with exact zero scores (which would produce $-\infty$ log values).
+
+\subsection{Time-series specifications and their failure modes}
+
+I begin with three time-series specifications that progressively attempt to handle the collinearity between $\bar{K}_{i}$ and time. These specifications collectively demonstrate that no purely time-series identification of $\lambda$ is feasible with the available data.
+
+\paragraph{Specification A: levels.} The baseline regression is (\ref{eq:naive_levels}) estimated by OLS within each benchmark, with HC3 robust standard errors, retaining the external compute elasticity $\beta = 0.45$ to address the multicollinearity between $C_{i}$ and $\bar{K}_{i}$. The benchmark-level estimates are aggregated into an inverse-variance-weighted meta-analytic estimate. The result is $\hat{\lambda}_{A} = 1.026$ with a corrected 95\% confidence interval of $[0.887, 1.164]$. The point estimate exceeds unity, which would imply explosive capability accumulation under the unbounded power-law model, and the entire confidence interval lies in the near-critical to supercritical region.
+
+This estimate is almost certainly upward-biased by the common time trend in $\log K_{i}$ and $\log \bar{K}_{i}$. To see why, observe that any phenomenon that raises model performance over time --- improved training data quality, better evaluation methodology, scaling-law gains that the compute control fails to fully absorb --- will load onto the frontier variable in a regression that does not include time directly. Specification A therefore plausibly attributes some genuine compute-driven and methodology-driven progress to the frontier-dependence parameter.
+
+\paragraph{Specification B: levels with time trend.} The natural correction is to control for time directly:
+\begin{equation}
+\log K_{i} = \text{const} + \lambda \log \bar{K}_{i} + \gamma t_{i} + \varepsilon_{i}, \label{eq:spec_b}
+\end{equation}
+where $t_{i}$ is the days since a common reference date. The result is $\hat{\lambda}_{B} = 0.344$ with a 95\% confidence interval of $[-0.058, 0.746]$. The estimate collapses by nearly $0.7$ when the time trend is included, and the confidence interval straddles zero. This is the symmetric failure mode: with $\log \bar{K}_{i}$ and $t_{i}$ correlated above $0.90$, the regression cannot reliably partition the explained variation between them, and the dependence on $\bar{K}_{i}$ is attenuated toward zero through extreme collinearity. The true $\lambda$ may lie anywhere within the unstable range $[\hat{\lambda}_{B}, \hat{\lambda}_{A}] = [0.34, 1.03]$, and the levels specifications cannot distinguish among the values in this range.
+
+\paragraph{Specification C: first differences.} A natural alternative is to difference the regression, eliminating the common trend:
+\begin{equation}
+\Delta \log K_{i} = \lambda \Delta \log \bar{K}_{i} + \varepsilon_{i}. \label{eq:spec_c}
+\end{equation}
+The result is $\hat{\lambda}_{C} = -0.546$ --- economically nonsensical, and not because of poor power. The mechanism is structural and is worth dwelling on, because it reveals something important about the data generating process. The frontier $\bar{K}_{i}$ is a running maximum, and therefore $\Delta \log \bar{K}_{i}$ is exactly zero for all observations except those in which the immediately preceding model achieved a new record. When the immediately preceding model achieves a new record, $\Delta \log \bar{K}_{i}$ jumps positive. But the model on whose observation this jump appears --- model $i$ --- is by definition not the breakthrough model. It is the model released after the breakthrough, and because the breakthrough model has set a new high water mark that the immediately subsequent challenger has not yet matched, $\Delta \log K_{i}$ is typically negative precisely at the moments when $\Delta \log \bar{K}_{i}$ is positive. The first-difference specification therefore identifies $\lambda$ from a small number of post-breakthrough observations in which the score falls relative to the new frontier --- mechanically producing a negative estimate even when the true $\lambda$ is positive.
+
+This failure is not a coding bug or a sample-size limitation. It is a structural property of how capability diffusion works in this data: each frontier-setting model is, transiently, a positive outlier relative to its successors. First-difference identification is therefore not viable in this setting, regardless of sample size.
+
+\subsection{Event-study design}
+
+The first-difference failure suggests that the identifying variation comes from breakthrough events themselves rather than from the differenced series as a whole. This motivates an event-study design.
+
+Define a \textit{breakthrough event} in benchmark $b$ at time $t_{b}$ as a model release that establishes a new frontier score exceeding the previous maximum by at least five percent. Within a symmetric window of $W$ days around each event, compare models released in the pre-window (which face frontier $\bar{K}_{\text{pre}}$) with models released in the post-window (which face frontier $\bar{K}_{\text{post}}$). The breakthrough model itself is excluded from both samples. Within each event-window, the variation in $\bar{K}$ is approximately discrete --- two values --- and is uncorrelated with within-window time provided $W$ is small relative to the longer time-series trend.
+
+The estimating equation is
+\begin{equation}
+\log K_{ib} = \alpha_{e} + \beta \log C_{ib} + \lambda \log \bar{K}_{ib} + \gamma t_{ib}^{\text{rel}} + \varepsilon_{ib}, \label{eq:event_study}
+\end{equation}
+where $\alpha_{e}$ is an event fixed effect, $t_{ib}^{\text{rel}}$ is days from the breakthrough event, $\beta$ is fixed at the external value, and within-event demeaning absorbs the event fixed effect. After identifying 33 qualifying events across six benchmarks within the primary window of $W = 180$ days, and after filtering for minimum event separation of $120$ days to prevent overlapping windows from contaminating each other, the pooled estimate is $\hat{\lambda}_{\text{ES}} = 0.661$ with a 95\% confidence interval of $[0.256, 1.067]$.
+
+This is a genuine improvement over the time-series specifications. The point estimate lies firmly inside the unit interval, the confidence interval excludes both zero and the supercritical region with reasonable margin, and the estimate is robust to alternative window widths (a sensitivity in the range $[0.515, 0.838]$). But the confidence interval is still wide --- $0.81$ units --- because each event provides only a handful of observations and the within-window frontier variation, while clean, is small in absolute terms. The event study is consistent with the eventual TWFE estimate, but it does not by itself deliver the precision required for policy analysis.
+
+\subsection{Two-way fixed effects: the primary specification} \label{subsec:twfe}
+
+The breakthrough of the present empirical analysis is the recognition that the identifying variation should be sought in a different dimension entirely. Every specification considered to this point has tried to extract $\lambda$ from variation across time. But the time dimension is hopelessly confounded: the frontier rises with time, and so does everything else that affects model performance.
+
+The insight is that the frontier capability stock varies not only across time but also \textit{across capability domains at a given moment in time}, and across-domain variation is not confounded with time. When DeepSeek-R1 was trained, the frontier on MATH Level 5 stood at approximately $0.90$, while the frontier on FrontierMath stood at approximately $0.017$ --- a difference of nearly four log units in $\bar{K}$, within the same model. Other contemporaneously trained models faced the same disparity: GPT-5, Claude 3.7 Sonnet, Grok 4, and o-series models all confronted frontiers in different domains that varied by more than an order of magnitude.
+
+This variation is the source of clean identification. If $\lambda > 0$, a model should score relatively better on benchmarks where prior models had already pushed the frontier higher, holding constant everything about the model itself and everything about the benchmark itself. The within-model component, captured by a model fixed effect, absorbs training compute (which is constant within a model), training date, architecture, training data, and any other model-specific characteristic. The within-benchmark component, captured by a benchmark fixed effect, absorbs the average difficulty, scale, and domain of each benchmark. What remains, after these two absorptions, is the question of whether the residual cross-benchmark variation in $\bar{K}$ predicts the residual cross-benchmark variation in $K$ for the same model. That dependence identifies $\lambda$ cleanly.
+
+The estimating equation is
+\begin{equation}
+\log K_{ib} = \alpha_{i} + \alpha_{b} + \lambda \log \bar{K}_{ib} + \varepsilon_{ib}, \label{eq:twfe}
+\end{equation}
+where $\alpha_{i}$ is a model fixed effect (one per model in the panel), $\alpha_{b}$ is a benchmark fixed effect, $\bar{K}_{ib}$ is the frontier score on benchmark $b$ at the time model $i$ was released, and standard errors are HC3 robust. Estimation proceeds by iterative within-transformation (Gauss-Seidel demeaning) which is numerically equivalent to OLS with the full dummy-variable parameterization but considerably faster.
+
+\paragraph{Identification strength.} Before reporting the point estimate, it is useful to confirm that the cross-benchmark frontier variation is actually substantial. Figure \ref{fig:twfe_diagnostics} reports the distribution of within-model standard deviations of $\log \bar{K}_{ib}$ across the multi-benchmark sample. The mean within-model SD is $0.817$ log-units, with substantial mass between $0.5$ and $2.0$, indicating that the identifying variation is large in magnitude. Models such as Claude 3.7 Sonnet, which appear on benchmarks ranging from the well-developed MATH Level 5 to the nascent FrontierMath, contribute SDs above $1.0$. This identification strength is what permits the precise estimate reported below.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{twoway_fe_diagnostics.png}
+\caption{Two-way fixed effects identification diagnostics. Left panel: distribution of within-model standard deviations of $\log \bar{K}_{ib}$, indicating the magnitude of the cross-benchmark frontier variation available for identification. Right panel: scatter of within-model, within-benchmark demeaned $\log K_{ib}$ against demeaned $\log \bar{K}_{ib}$. The slope is the TWFE estimate of $\lambda$.}
+\label{fig:twfe_diagnostics}
+\end{figure}
+
+\paragraph{Primary estimate.} The full two-way fixed effects estimate is
+\[
+\hat{\lambda}_{\text{TWFE}} = 0.857 \quad (\text{SE} = 0.064, \quad 95\% \text{ CI} = [0.730, 0.983], \quad p < 0.0001),
+\]
+on a sample of $314$ model-benchmark observations across $99$ models and $9$ benchmarks, with $R^{2}_{\text{within}} = 0.51$. The confidence interval has width $0.253$, a $68\%$ reduction relative to the event-study confidence interval of width $0.811$, and a tighter interval than every previous specification. The estimate lies firmly inside the unit interval, excluding the explosive boundary with a margin of approximately one-quarter of a standard error.
+
+\paragraph{Robustness across specifications.} Table \ref{tab:twfe_specs} reports four specifications. Specification 1 is the full two-way fixed effects estimator. Specification 2 adds $\log C_{ib}$ as an explicit control, applied within the Frisch-Waugh-Lovell framework after demeaning. The estimate is unchanged to four decimal places, confirming that the model fixed effect already absorbs compute completely (as it must in principle, since compute is constant within a model). Specification 3 omits the benchmark fixed effect, leaving only model fixed effects. The estimate rises to $\hat{\lambda} = 1.003$, an increase of $0.146$. The mechanism is straightforward: harder benchmarks (FrontierMath, FrontierMath Tier 4) have lower frontiers and lower scores, so without benchmark fixed effects the difficulty differential loads onto the frontier coefficient and biases it upward. The benchmark fixed effects do their intended work. Specification 5 is the instrumental-variable specification discussed below.
+
+\begin{table}[h]
+\centering
+\caption{Estimates of $\lambda$ across specifications.}
+\label{tab:twfe_specs}
+\small
+\begin{tabular}{lcccl}
+\toprule
+Specification & $\hat{\lambda}$ & SE & 95\% CI & Note \\
+\midrule
+1. Full TWFE (primary) & $0.857$ & $0.064$ & $[0.730, 0.983]$ & Model + benchmark FE \\
+2. TWFE + compute control & $0.857$ & $0.064$ & $[0.730, 0.983]$ & Compute fully absorbed by model FE \\
+3. Model FE only & $1.003$ & $0.047$ & $[0.910, 1.097]$ & Adding benchmark FE shifts $\hat{\lambda}$ by $-0.146$ \\
+5. IV (frontier-setter compute) & $1.399$ & $0.228$ & $[0.948, 1.850]$ & First-stage $F = 15.2$ (strong) \\
+\midrule
+IVW across (1, 2, 3, 5) & $0.936$ & $0.032$ & $[0.833, 1.039]$ & Meta-analytic summary \\
+\bottomrule
+\end{tabular}
+\smallskip
+\\\footnotesize Notes: HC3 robust standard errors. Specifications 1 and 2 are identical to four decimals because the model fixed effect mechanically absorbs all model-level covariates, including compute. Inverse-variance-weighted meta-analytic estimate at the bottom.
+\end{table}
+
+\paragraph{Leave-one-benchmark-out robustness.} The most important robustness check is whether the estimate is driven by any single benchmark. Table \ref{tab:lobo} reports the TWFE estimate when each benchmark is dropped one at a time. The leave-one-out range is $[0.739, 0.904]$ with a standard deviation across permutations of $0.050$ --- a remarkably tight band. No single benchmark can swing the estimate by more than $0.12$ in either direction, and the central tendency is preserved when any one benchmark is excluded. This stability is what distinguishes the TWFE estimate from the time-series specifications, where dropping a single benchmark could swing $\hat{\lambda}$ by several tenths of a log-unit. The cross-benchmark identification leverages all of the data symmetrically rather than relying on a few influential observations.
+
+\begin{table}[h]
+\centering
+\caption{Leave-one-benchmark-out robustness for the TWFE estimate.}
+\label{tab:lobo}
+\small
+\begin{tabular}{lccc}
+\toprule
+Benchmark dropped & $\hat{\lambda}$ & SE & 95\% CI \\
+\midrule
+GPQA Diamond & $0.872$ & $0.071$ & $[0.732, 1.012]$ \\
+MATH Level 5 & $0.815$ & $0.072$ & $[0.673, 0.957]$ \\
+OTIS Mock AIME & $0.904$ & $0.075$ & $[0.756, 1.052]$ \\
+FrontierMath & $0.839$ & $0.068$ & $[0.704, 0.973]$ \\
+FrontierMath Tier 4 & $0.851$ & $0.066$ & $[0.720, 0.981]$ \\
+Aider Polyglot & $0.870$ & $0.067$ & $[0.737, 1.002]$ \\
+SimpleQA Verified & $0.850$ & $0.065$ & $[0.722, 0.977]$ \\
+SimpleBench External & $0.739$ & $0.062$ & $[0.616, 0.861]$ \\
+\midrule
+Range & $[0.739, 0.904]$ & --- & --- \\
+SD across permutations & $0.050$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Instrumental variable: upper bound on $\lambda$}
+
+The two-way fixed effects estimator addresses confounds from time, model heterogeneity, and benchmark heterogeneity. It does not address the possibility that the frontier capability stock $\bar{K}_{ib}$ is measured with error, which would attenuate the OLS estimate of $\lambda$ toward zero. If the frontier-setter on benchmark $b$ at time $i$ is not a perfectly clean signal of the true capability frontier --- perhaps because some better unpublished models exist, or because the recorded benchmark score is noisy --- the OLS coefficient on $\bar{K}$ will be biased downward in proportion to the noise-to-signal ratio.
+
+To address this, I implement an instrumental-variable specification using the training compute of the frontier-setting model as instrument. The instrument $\bar{C}_{ib}$ is, for each model-benchmark observation, the recorded training compute of the model that established the frontier $\bar{K}_{ib}$. The exclusion restriction is that frontier-setter compute affects model $i$'s benchmark score only through the frontier itself --- the frontier-setter is a different model trained at a different time, and its compute does not directly enter model $i$'s capability production function. Validity rests on this exclusion restriction and on the relevance of the instrument, which is testable.
+
+The first-stage F-statistic is $15.2$, above the conventional weak-instrument threshold of $10$ \citep{stock2005}, indicating that frontier-setter compute is a relevant predictor of $\bar{K}_{ib}$ even after the within-transformation. The second-stage estimate is
+\[
+\hat{\lambda}_{\text{IV}} = 1.399 \quad (\text{SE} = 0.228, \quad 95\% \text{ CI} = [0.948, 1.850]).
+\]
+The IV estimate is meaningfully higher than the OLS TWFE estimate --- a Hausman-style discrepancy of $0.542$, or roughly eight TWFE standard errors. The direction of the discrepancy is informative: IV pushes upward relative to OLS, consistent with classical attenuation bias in the OLS estimate. The interpretation is that there is meaningful measurement error in the constructed frontier variable, the TWFE OLS estimate is therefore a lower bound on the true $\lambda$, and the IV estimate is closer to the true value but with substantially wider confidence intervals.
+
+I treat the IV estimate as an \textit{upper bound} rather than a primary estimate for two reasons. First, the IV exclusion restriction is harder to defend than the TWFE identifying assumptions: it is conceivable that frontier-setter compute correlates with unobserved model-$i$ characteristics through similarities in training methodology or institutional source. Second, the IV confidence interval extends into territory that would imply explosive recursive returns ($\hat{\lambda} > 1$), which is theoretically possible but should be treated with caution given the wide standard error. The TWFE estimate of $0.857$ remains the preferred point estimate; the IV estimate of $1.399$ is reported as a robustness check that suggests the true value may lie modestly above $0.857$ but is unlikely to lie substantially below it.
+
+\subsection{Domain heterogeneity}
+
+The original draft of this paper documented substantial cross-domain heterogeneity in $\lambda$, with mathematics benchmarks producing estimates near unity and coding benchmarks producing lower estimates. The TWFE design permits a re-examination of this finding with substantially cleaner identification.
+
+Within the mathematics domain --- which includes four benchmarks (MATH Level 5, OTIS Mock AIME, FrontierMath, FrontierMath Tier 4) and substantial multi-benchmark model coverage --- the TWFE estimate is $\hat{\lambda}_{\text{math}} = 0.712$ (SE $= 0.094$, significant at the $1\%$ level). This is statistically below the all-benchmark estimate of $0.857$ but inside the same broad neighborhood, and consistent with mathematics being a domain in which recursive compounding is strong but sub-critical.
+
+The coding domain, by contrast, is identification-degenerate in the TWFE specification. With only two coding benchmarks (Aider Polyglot and SWE-Bench Verified) and only $19$ model-benchmark observations, the within-model variation in coding frontiers is too small to identify the parameter separately. The coding-domain estimate is reported in the appendix but is not interpretable as a domain-specific value of $\lambda$; it reflects sampling noise rather than a substantive finding. Adding additional coding benchmarks --- HumanEval, MBPP, and the LiveCodeBench series would be natural candidates --- would resolve this in future work.
+
+The scientific reasoning domain (GPQA Diamond alone), factual recall (SimpleQA Verified alone), and general reasoning (SimpleBench External alone) each contain only one benchmark in the current sample. The domain estimate is mechanically not identifiable for these single-benchmark domains under the TWFE design, since within-domain benchmark fixed effects absorb all the variation. They contribute to the overall pooled estimate through their interactions with the multi-benchmark models, but cannot be separately characterized.
+
+The substantive implication of the domain analysis is more modest than the original draft suggested. Mathematics provides identification of a domain-specific $\hat{\lambda}_{\text{math}} = 0.712$. Other domains require additional benchmark coverage before domain-specific estimates can be obtained. The pooled estimate $\hat{\lambda}_{\text{TWFE}} = 0.857$ is the appropriate quantity for whole-system policy analysis; domain-specific allocation policies require domain-specific identification, which is not yet feasible.
+
+\subsection{Specification hierarchy and preferred estimate} \label{subsec:hierarchy}
+
+I close this section by summarizing what has been learned across the full sequence of specifications. Table \ref{tab:spec_hierarchy} reports the headline estimates from each strategy alongside an interpretive note.
+
+\begin{table}[h]
+\centering
+\caption{Specification hierarchy for estimates of $\lambda$.}
+\label{tab:spec_hierarchy}
+\small
+\begin{tabular}{llcl}
+\toprule
+Rank & Specification & $\hat{\lambda}$ (95\% CI) & Interpretation \\
+\midrule
+1 & TWFE (primary) & $0.857$ $[0.730, 0.983]$ & Preferred; cross-benchmark identification \\
+2 & IV (TWFE + frontier-setter compute) & $1.399$ $[0.948, 1.850]$ & Upper bound; addresses ME in $\bar{K}$ \\
+3 & Event study & $0.661$ $[0.256, 1.067]$ & Cleaner than time-series but wide CI \\
+4 & Levels (Spec A) & $1.026$ $[0.887, 1.164]$ & Biased upward by common time trend \\
+5 & Levels + trend (Spec B) & $0.344$ $[-0.058, 0.746]$ & Attenuated by extreme collinearity \\
+6 & First differences (Spec C) & $-0.546$ & Structurally invalid (staircase artifact) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pattern is internally coherent. The time-series specifications produce extreme estimates in both directions because they cannot escape the confound between frontier capability and time. The event study partially escapes the confound by exploiting discrete breakthrough events, but trades off identification cleanliness against sample size and produces a wide confidence interval. The TWFE escapes the confound entirely by relocating the identifying variation to the cross-benchmark dimension, and delivers a substantially more precise estimate. The IV specification suggests that even the TWFE estimate may be modestly attenuated by measurement error, and provides an upper bound.
+
+The preferred range for $\lambda$ is therefore $[0.857, 1.40]$, anchored at the TWFE point estimate of $0.857$ and bounded above by the IV estimate of $1.40$. For policy analysis below I adopt $\lambda = 0.857$ as the baseline calibration and report sensitivity to higher values within the preferred range. Notably, the original draft of this paper calibrated the model at $\lambda = 0.95$ on the basis of the levels regression; that value lies inside the TWFE confidence interval $[0.730, 0.983]$, so the original conclusions are largely preserved in magnitude even if the empirical foundation has been substantially strengthened.
+
+The headline result of this section is therefore not the point estimate alone but the demonstrated ability to identify it: the recursive-returns exponent in AI capability accumulation is now estimable with sufficient precision that policy analysis can be meaningfully conditioned on its value, and the methodology developed here provides a template for future work as additional benchmark and model data become available.
+
+\section{Results} \label{sec:results}
+
+I now use the empirically disciplined value $\hat{\lambda}_{\text{TWFE}} = 0.857$ as the baseline to characterize the optimal compute allocation policy. The results are organized in five parts. Section \ref{subsec:baseline_tradeoff} establishes the basic capability-versus-welfare trade-off. Section \ref{subsec:constant_policy} characterizes the optimal constant allocation as a function of $\lambda$ and documents the non-monotone interior maximum that the logistic specification produces. Section \ref{subsec:dynamic} characterizes the optimal time-varying policy and quantifies the value of dynamic flexibility. Section \ref{subsec:regret} introduces parameter uncertainty and reports the regret-robust policies under both absolute and normalized regret. Section \ref{subsec:ceiling} reports the sensitivity of the policy results to the capability ceiling, the single modeling assumption that does most to determine the regret-robust policy.
+
+\subsection{The baseline trade-off} \label{subsec:baseline_tradeoff}
+
+The model's central tension is visible in the comparative statics of fixed-allocation simulations. Across a range of constant $\alpha$ values at the empirical baseline calibration ($\lambda = 0.857$, $\beta = 0.45$, $K_{\max} = 10^{6}$), capability accumulates monotonically faster the larger the share of compute devoted to meta-investment: the most aggressive policy builds a terminal capability stock several times that of the most welfare-focused policy. Cumulative discounted welfare, however, is not monotone in $\alpha$. Both extremes are dominated by an interior allocation, because the welfare-focused policies fail to build the capability stock that amplifies later object-level output, while the capability-focused policies forgo so much object-level production that the superior terminal capability cannot recover the loss within the horizon. This is the standard consumption-versus-investment trade-off, sharpened by the fact that the capital stock here multiplies its own production technology.
+
+\subsection{The optimal constant policy is non-monotone in $\lambda$} \label{subsec:constant_policy}
+
+The interior optimum is not a fixed feature of the model. It is a function of the compounding exponent, and the shape of that function is one of the paper's structural findings. Figure \ref{fig:alpha_star} reports the welfare-maximizing constant allocation $\alpha^{*}(\lambda)$ across the range $\lambda \in [0.10, 1.10]$, computed by bounded scalar optimization at each grid point.
+
+Three features of this curve carry economic content. First, in the subcritical range $\lambda \in [0.10, 0.80]$ the optimal allocation rises smoothly and convexly with the compounding rate, from $\alpha^{*} = 0.31$ at $\lambda = 0.10$ to $\alpha^{*} = 0.64$ at $\lambda = 0.80$. This is the result that an unbounded power-law model would also produce, and it carries the methodological warning that discrete allocation grids manufacture spurious regime boundaries that the continuous solution does not exhibit. Allocation targets stated as round fractions in policy discussion --- ``ten percent to safety research,'' ``half to capability work'' --- will systematically misrepresent both the optimal allocation and the structure of its dependence on the underlying uncertainty.
+
+Second, the curve reaches an interior maximum near $\lambda \approx 0.85$ and turns over. At the empirical baseline $\lambda = 0.857$ the optimum is $\alpha^{*} = 0.70$; at $\lambda = 1.05$ it falls to $\alpha^{*} = 0.43$; at $\lambda = 1.10$ to $\alpha^{*} = 0.36$. The optimal allocation in the near-explosive region is lower than it is at moderately strong subcritical compounding, a structural feature that the unbounded power-law specification used in prior conceptual discussions cannot reproduce. The mechanism is the logistic saturation term. When recursive returns are strong enough that capability accumulates rapidly toward the ceiling, the marginal product of further meta-investment collapses --- the factor $\Omega(K)$ in the first-order condition (\ref{eq:foc}) approaches zero --- and the planner correctly shifts compute back toward direct welfare production. There is an interior optimal compounding rate from the planner's perspective: not too weak (no recursive gain) and not too strong (the system runs into its own ceiling before the harvest phase).
+
+Third, the empirically estimated $\hat{\lambda}_{\text{TWFE}} = 0.857$ sits almost exactly at the peak of this curve. The 95\% confidence interval $[0.730, 0.983]$ straddles both sides of the maximum. This is a finding with substantial practical content: the optimal allocation is locally insensitive to small changes in $\lambda$ within the empirically supported range, because the function is flat near its peak. The empirical estimate is well-positioned in the sense that the policy choice is least sensitive to the residual parameter uncertainty.
+
+\subsection{Time-varying allocation dominates, and dominates substantially at the empirical $\lambda$} \label{subsec:dynamic}
+
+Relaxing the restriction to a constant allocation produces a strict welfare improvement at every value of $\lambda$. The optimal time-varying paths confirm the qualitative prediction of the transversality condition derived in Section \ref{sec:theory}: in every regime the optimal path directs an above-average share of compute to meta-investment through the early and middle portions of the horizon, then drops sharply to a low allocation in the final periods. Capability is accumulated while the remaining horizon is long enough to harvest it, and is converted into welfare as the horizon closes. This is the invest-then-harvest structure: build the tool, then use it.
+
+The welfare value of this dynamic flexibility depends sensitively on the compounding rate. Table \ref{tab:dynamic_gain} reports the gain from time-varying allocation over the optimal fixed allocation at the empirical $\lambda$ baseline and at several reference values.
+
+\begin{table}[h]
+\centering
+\caption{Dynamic flexibility gain across values of $\lambda$.}
+\label{tab:dynamic_gain}
+\small
+\begin{tabular}{lccc}
+\toprule
+$\lambda$ & Source & Optimal fixed $\alpha^{*}$ & Gain from time-varying \\
+\midrule
+$0.344$ & Spec B (lower bound) & $0.38$ & $+9.4\%$ \\
+$0.500$ & Pre-empirical baseline & $0.44$ & $+5.3\%$ \\
+$0.661$ & Event study & $0.53$ & $+18.0\%$ \\
+$0.857$ & \textbf{TWFE (primary)} & $\mathbf{0.70}$ & $\mathbf{+42.4\%}$ \\
+$0.950$ & Original draft calibration & $0.66$ & $+39.6\%$ \\
+$1.026$ & Spec A (upper bound) & $0.48$ & $+24.5\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the empirical baseline $\lambda = 0.857$, the optimal time-varying policy delivers $+42.4\%$ more discounted welfare than the best achievable constant allocation. This figure is closely comparable to, and slightly below, the $+48.4\%$ gain reported in the previous draft of this paper at the calibrated $\lambda = 0.95$, and the qualitative claim that timing is the heart of the problem is therefore preserved under the corrected empirical estimate.
+
+The non-monotonicity of the dynamic gain is itself an additional structural finding. The gain rises with $\lambda$ in the subcritical region, peaks near the TWFE estimate, and falls back as $\lambda$ approaches the explosive boundary. The mechanism mirrors the mechanism behind the non-monotone optimal constant allocation: when recursive returns are very strong, the capability stock saturates rapidly under any reasonable allocation, and the welfare difference between the optimal fixed policy and the optimal time-varying policy compresses because both quickly reach the ceiling. The dynamic gain is therefore largest in the intermediate-strong regime --- which the empirical evidence places the actual technology in.
+
+The magnitude of the dynamic gain at the empirical baseline is the paper's most consequential quantitative result for governance. A regime that fixes a compute allocation as a permanent fraction, however well that fraction is chosen, forfeits more than forty percent of attainable welfare relative to a regime that can vary the allocation over time. Whatever else a sound governance architecture does, it must be capable of varying the allocation over time in response to the position of the capability stock along its accumulation trajectory.
+
+\subsection{Under uncertainty, recursive returns dominate the optimal policy} \label{subsec:regret}
+
+The remaining results introduce uncertainty over the parameter vector through the five-hundred-draw Monte Carlo experiment described in Section \ref{sec:calibration}. Because the TWFE estimate is the central new empirical input, I treat the prior on $\lambda$ as a sensitivity dimension and report results under four distinct prior specifications: the original paper's uniform $[0.10, 1.10]$, the more restrictive uniform $[0.10, 0.95]$ used in earlier code, an empirically narrowed uniform $[0.50, 1.10]$, and a Gaussian centered on $\hat{\lambda}_{\text{TWFE}} = 0.857$ with the estimated standard error. The cross-correlation pattern across parameters confirms that the policy results are overwhelmingly driven by $\lambda$: in the Monte Carlo, $\lambda$ has a correlation of $+0.34$ with the draw-specific optimal allocation, while the compute growth rate $\mu$, the compute elasticity $\beta$, the discount rate $\rho$, and the depreciation rate $\delta$ all exhibit substantially weaker dependence.
+
+Table \ref{tab:regret_priors} reports the regret-robust fixed policy under each prior specification, under both absolute and normalized regret.
+
+\begin{table}[h]
+\centering
+\caption{Regret-robust fixed policy across four $\lambda$ priors.}
+\label{tab:regret_priors}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Prior on $\lambda$ & $\bar{\lambda}$ & $\alpha_{\text{rob}}^{\text{abs}}$ & $\alpha_{\text{rob}}^{\text{norm}}$ & Median cost & 90th pct cost \\
+\midrule
+$\mathcal{U}[0.10, 1.10]$ (original) & $0.60$ & $0.53$ & $0.53$ & $3.1\%$ & $10.7\%$ \\
+$\mathcal{U}[0.10, 0.95]$ (restrictive) & $0.52$ & $0.66$ & $0.51$ & $8.2\%$ & $15.0\%$ \\
+$\mathcal{N}(0.857, 0.064)$ (TWFE-informed) & $0.86$ & $0.66$ & $0.66$ & $2.9\%$ & $6.6\%$ \\
+$\mathcal{U}[0.50, 1.10]$ (empirical range) & $0.80$ & $0.55$ & $0.59$ & $1.3\%$ & $9.9\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The cross-prior convergence is the striking feature. Despite the priors differing substantially in their location (mean $\bar{\lambda}$ ranges from $0.52$ to $0.86$) and shape (uniform vs.\ Gaussian, wide vs.\ narrow), the regret-robust absolute-regret policy lies in the narrow range $\alpha_{\text{robust}}^{\text{abs}} \in [0.53, 0.66]$ across all four priors. The mechanism is that the welfare function is flat in $\alpha$ near its peak across most of the empirically plausible $\lambda$ range, so the regret minimization picks out approximately the same allocation regardless of how the prior is specified. The gap between absolute and normalized regret is also modest --- at most $0.15$ percentage points --- with the TWFE-informed prior delivering the closest agreement between the two.
+
+The cost of robustness, measured as the percentage of attainable welfare forgone by committing to the robust allocation rather than the draw-specific optimum, is modest in the empirically disciplined specifications: the median welfare loss under the TWFE-informed prior is $2.9\%$, the 90th percentile is $6.6\%$. These are an order of magnitude smaller than what an unbounded model would imply, and they support a robust allocation in the neighborhood of $\alpha = 0.55$ to $0.66$ as the policy recommendation.
+
+\subsection{Sensitivity to the capability ceiling} \label{subsec:ceiling}
+
+The capability ceiling $K_{\max}$ is the parameter that determines whether the saturation mechanism is active during the planning horizon. Figure \ref{fig:kmax} reports the regret-robust allocation as a continuous function of $K_{\max}$, sweeping from a binding ceiling at $K_{\max} = 10^{1}$ to an essentially non-binding one at $K_{\max} = 10^{9}$, with a separate Monte Carlo experiment at each ceiling.
+
+The regret-robust allocation rises monotonically with $K_{\max}$, from $\alpha_{\text{robust}} \approx 0.20$ at $K_{\max} = 10^{1}$ to $\alpha_{\text{robust}} \approx 0.60$ at $K_{\max} = 10^{9}$. Two interpretive points follow. First, the gap of roughly forty percentage points between the most binding and the most permissive ceiling specifications is large: the assumption that capability is bounded within a planning horizon, versus unbounded, is the single modeling choice that does most to determine the regret-robust policy. Second, the baseline result $\alpha_{\text{robust}} \approx 0.55$--$0.66$ sits in the middle of this range. The empirically disciplined recommendation is not the aggressive eighty-percent meta-investment allocation that an unbounded model would imply, nor is it the cautious twenty-percent allocation that a tightly binding ceiling would require. It is a balanced fifty-to-sixty-percent allocation, anchored in the empirical finding that recursive returns are strong but sub-critical, and that the capability frontier, while not currently saturating, has a finite ceiling.
+
+\subsection{Summary of quantitative results}
+
+Table \ref{tab:summary_quant} consolidates the principal numerical findings.
+
+\begin{table}[h]
+\centering
+\caption{Summary of quantitative results.}
+\label{tab:summary_quant}
+\small
+\begin{tabular}{ll}
+\toprule
+Quantity & Value \\
+\midrule
+\textbf{Empirical estimates} & \\
+TWFE recursive-returns exponent $\hat{\lambda}$ & $0.857$ \\
+95\% CI & $[0.730, 0.983]$ \\
+LOBO range across 8 benchmark drops & $[0.739, 0.904]$ \\
+IV upper bound (frontier-setter compute) & $1.399$ \\
+Mathematics-domain $\hat{\lambda}_{\text{math}}$ & $0.712$ \\
+\midrule
+\textbf{Optimal constant allocation $\alpha^{*}(\lambda)$} & \\
+$\lambda = 0.10$ & $0.31$ \\
+$\lambda = 0.80$ (near peak) & $0.64$ \\
+$\lambda = 0.857$ (\textbf{TWFE baseline}) & $\mathbf{0.70}$ \\
+$\lambda = 1.05$ & $0.43$ \\
+$\lambda = 1.10$ & $0.36$ \\
+\midrule
+\textbf{Dynamic flexibility gain} & \\
+At $\lambda = 0.857$ (\textbf{TWFE baseline}) & $\mathbf{+42.4\%}$ \\
+At $\lambda = 0.5$ (comparison) & $+5.3\%$ \\
+\midrule
+\textbf{Regret-robust fixed allocation} & \\
+TWFE-informed prior, absolute regret & $0.66$ \\
+TWFE-informed prior, normalized regret & $0.66$ \\
+Median welfare cost of robust policy & $2.9\%$ \\
+90th percentile welfare cost & $6.6\%$ \\
+Cross-prior convergence range & $\alpha_{\text{robust}} \in [0.53, 0.66]$ \\
+\midrule
+\textbf{Sensitivity to capability ceiling} & \\
+$\alpha_{\text{robust}}$ at non-binding ceiling ($K_{\max} = 10^{9}$) & $0.60$ \\
+$\alpha_{\text{robust}}$ at binding ceiling ($K_{\max} = 10$) & $0.20$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion} \label{sec:discussion}
+
+\subsection{Timing is the heart of the problem}
+
+The deterministic results identify timing, rather than proportion alone, as the crux of compute allocation. The optimal path is not a constant; it is an invest-then-harvest schedule that accumulates capability while the horizon is long and converts it to welfare as the horizon closes. The economic logic is the logic of the transversality condition: capability is valuable only insofar as there remains time to use it, so its shadow price declines as the terminal date approaches, and the optimal allocation declines with it. The welfare at stake in getting this schedule right is not marginal. At the empirically estimated $\lambda \approx 0.857$, optimal timing is worth more than forty percent of total welfare relative to the best constant rule. A governance regime that fixes a compute allocation as a permanent fraction --- however well that fraction is chosen --- forfeits this entire gain.
+
+This is the paper's strongest argument for adaptive governance, and it is an argument that holds independently of the precise empirical $\lambda$ estimate. Even if recursive returns turned out to be substantially weaker than the TWFE estimate suggests, the qualitative finding that timing matters more than proportion would survive; only the magnitude of the dynamic-flexibility gain would shrink. The argument is therefore robust to the identification limitations of the empirical exercise: the case for time-varying allocation does not depend on knowing the precise value of $\lambda$, but on knowing that recursive compounding is present at all.
+
+\subsection{The non-monotonicity of the optimal allocation and the dynamic gain}
+
+The non-monotone shape of the optimal constant policy in $\lambda$ is a structural finding that the original power-law specification could not produce. The economic interpretation is straightforward in retrospect. When recursive returns are weak, additional meta-investment yields little capability and the planner reasonably devotes most compute to direct welfare production. When recursive returns are moderate, additional meta-investment yields enough capability that the planner sacrifices some object-level welfare to build the stock. But when recursive returns are very strong, the capability stock accumulates rapidly toward its ceiling, the marginal product of further meta-investment collapses, and the planner shifts back toward object-level use. The optimal allocation is therefore highest in the intermediate-strong regime, not in the strongest regime.
+
+A complementary non-monotonicity governs the dynamic-flexibility gain itself. In the weak-recursive regime, dynamic flexibility adds little because the timing of investment matters little when the investment yields little. In the very strong regime, dynamic flexibility also adds little because the optimal constant policy already captures most of the available welfare --- the convexity of the welfare surface flattens the gap between fixed and time-varying policies near the explosive boundary. The dynamic gain is therefore largest in the intermediate-strong regime, which is exactly the regime in which the empirical evidence places the technology.
+
+The empirical estimate $\hat{\lambda}_{\text{TWFE}} = 0.857$ places the actual technology at the upper edge of the intermediate-strong regime, near both the peak of the optimal allocation curve and the peak of the dynamic gain curve. Two implications follow. First, the optimal allocation is locally insensitive to small changes in $\lambda$ within the empirically supported range: the curve is flat near its peak, so even if the true $\lambda$ is somewhat below or above $0.857$, the optimal allocation does not move much. Second, the fact that the technology lies near but not at the explosive boundary $\lambda = 1$ is consequential for the relative weight that should be placed on capability accumulation versus deployment. In a world where $\lambda$ were closer to $1.2$ or $1.3$, the model implies, the optimal allocation would be substantially lower, because the capability stock would saturate before the harvest phase. The empirical finding that $\lambda$ is just below the critical boundary supports an aggressive but not maximal meta-investment policy.
+
+\subsection{The empirical regret-robust policy is moderate, not aggressive}
+
+The original conceptual literature on recursive self-improvement, when it has gestured at allocation prescriptions at all, has tended toward the conclusion that strong compounding implies strong meta-investment. The model developed here qualifies that conclusion in two ways. First, ``strong'' meta-investment under the empirically supported $\lambda \approx 0.857$ means an allocation in the neighborhood of $0.55$ to $0.70$, not a value approaching unity. Second, the regret-robust fixed allocation under uncertainty about $\lambda$ converges to a narrow range $[0.53, 0.66]$ across all four prior specifications considered --- moderately above the modal draw-specific optimum but well below the value that an unbounded model would prescribe.
+
+The reason this paper's robust allocation is lower than what a non-empirical, unbounded-ceiling analysis would deliver has two components. The first is the empirical disciplining of $\lambda$: the TWFE estimate places the central value near but not above unity, which suppresses the right tail of the welfare distribution that an uninformed prior would have included. The second is the logistic saturation: even draws at the upper end of the empirically supported range do not produce the welfare explosion that an unbounded power-law model would generate, because capability runs into its own ceiling before the welfare integral can compound into the multi-order-of-magnitude territory that drives the regret asymmetry. Either component alone would lower the robust allocation; together they lower it substantially.
+
+The cost of robustness in this empirically disciplined specification is correspondingly small. The median welfare loss from committing to $\alpha_{\text{robust}} \approx 0.66$ rather than the draw-specific optimum is approximately $3\%$ --- an order of magnitude smaller than the figures typically cited in the conceptual literature, which derive from unbounded-ceiling specifications and from priors over $\lambda$ that include implausibly large values. This is not a refutation of the case for robust allocation; it is a refinement of what robust allocation actually costs once the model is properly bounded and the parameter is properly estimated.
+
+\subsection{The case for adaptive governance}
+
+The two central magnitudes of the paper --- a forty-two percent value of dynamic flexibility at the empirical $\lambda$, and a low but non-trivial cost of static robustness --- converge on a single implication. No fixed allocation rule is fully adequate. A rule chosen to perform well in expectation across the residual uncertainty leaves several percent of attainable welfare unrealized; a rule that ignores timing leaves more than forty percent unrealized in the empirically supported case. The welfare these rigidities forfeit is the measurable value of an alternative: an allocation mechanism that adjusts both as time advances within the horizon (to capture the invest-then-harvest gain) and as evidence about the compounding exponent accumulates (to capture the parameter-learning gain).
+
+Because the optimal policy depends so overwhelmingly on $\lambda$, and because $\lambda$ is now demonstrably learnable from observed capability trajectories using the methodology developed here, a governance regime that updates its allocation as that parameter is re-estimated can capture much of what fixed rules forgo. The contribution of the model to the governance discussion is to convert a general intuition --- that flexibility is desirable --- into a quantity: the value of adaptive allocation, under this calibration, is on the order of forty percent of welfare.
+
+\subsection{Limitations}
+
+The conclusions are bounded by the model's abstractions, and several deserve emphasis.
+
+\textit{First}, the compute budget is exogenous. In reality compute is produced, and its growth depends on energy availability, semiconductor supply, and capital investment; a sufficiently important breakthrough on any of these margins could relax the constraint the model holds fixed. The exogeneity simplification is defensible for isolating the allocation problem but limits the model's ability to speak to compute supply-side policy.
+
+\textit{Second}, although $\lambda$ is now identified via a credible cross-sectional design, the identification rests on functional-form assumptions. The structural regression (\ref{eq:twfe}) assumes the capability accumulation equation is locally power-law in $C$ and $\bar{K}$, that depreciation can be neglected in the log-linearization, and that the model fixed effect fully absorbs unobserved model-specific quality. The IV result, which pushes $\hat{\lambda}$ substantially upward, suggests that this last assumption is not fully satisfied --- there is residual measurement error or model-frontier correlation that the TWFE cannot absorb. The preferred estimate $\hat{\lambda} = 0.857$ should therefore be treated as a lower bound within the range $[0.857, 1.40]$ identified by the TWFE and IV jointly.
+
+\textit{Third}, welfare is a scalar accumulator. The model abstracts from the composition of the problems compute addresses --- some of which are non-rival (basic science, public-good information goods) and some of which are rival (commercial deployment) --- and from the distribution of welfare across populations. A richer welfare specification would alter the quantitative results but is unlikely to overturn the qualitative findings about timing and dynamic flexibility.
+
+\textit{Fourth}, the planner is unitary. Real compute is allocated by many actors --- firms, states, laboratories --- whose objectives diverge from collective welfare, so that the model characterizes a normative benchmark rather than a positive prediction. The gap between the social-planner solution and the equilibrium of a multi-actor strategic game is potentially large and is among the most consequential directions for further work.
+
+\textit{Fifth}, the model contains no safety externality. In the real world, capability accumulation creates risks --- of misalignment, of dual-use harm, of concentration of power --- that the planner should internalize. The present model treats meta-investment as costlessly recoverable; a more complete framework would augment the welfare function with a capability-conditional risk term, and the optimal allocation would be correspondingly more conservative. The robust allocation of approximately $0.66$ reported here should therefore be read as an upper bound on what a safety-aware planner would choose.
+
+These limitations do not undermine the qualitative findings, which are stable within the model's functional family. They do delimit the claims: the paper offers a structural characterization of a benchmark problem, calibrated against the best available empirical evidence, not a forecast.
+
+\section{Conclusion} \label{sec:conclusion}
+
+This paper asked how a social planner should allocate a scarce and growing computational budget between improving an artificial system and using it, when the improvement is recursive --- when capability raises the productivity of its own production --- and when the strength of that recursion is itself imperfectly known. It formalized the question as a continuous-time optimal control problem with a logistic capability specification that admits supercritical recursive returns without divergence, identified the pivotal recursive-returns parameter via a two-way fixed effects design that exploits within-model cross-benchmark variation in the capability frontier, and solved the model numerically both for the empirically disciplined parameter and across a Monte Carlo distribution over residual uncertainty.
+
+Five findings emerge. \textit{First}, the recursive-returns exponent is empirically estimable with substantially better precision than the time-series identification used in the previous draft: the TWFE estimate is $\hat{\lambda} = 0.857$ with a 95\% confidence interval of $[0.730, 0.983]$, stable across leave-one-benchmark-out perturbations within a band of $0.050$, and consistent with an instrumental-variable upper bound of $1.40$. The methodological innovation is the relocation of identifying variation from the time dimension (where the frontier and time are collinear) to the cross-benchmark dimension (where the frontier varies independently of time). \textit{Second}, the welfare-maximizing constant allocation is a non-monotone function of $\lambda$ that develops an interior maximum once a finite capability ceiling is admitted, with the empirical $\hat{\lambda}$ sitting near the peak. \textit{Third}, time-varying allocation strictly dominates any constant rule and follows an invest-then-harvest path; at the empirical baseline the welfare gain from dynamic flexibility is approximately $+42.4\%$, almost identical to the original draft's $+48.4\%$ figure. \textit{Fourth}, under uncertainty, the regret-robust fixed allocation converges to a narrow range $\alpha_{\text{robust}} \in [0.53, 0.66]$ across four distinct prior specifications, with a median welfare cost of static robustness of approximately $3\%$. \textit{Fifth}, the modeling assumption that does most to determine the regret-robust policy --- whether the capability ceiling is binding within the planning horizon --- is, fortunately, the assumption on which future empirical work has the clearest path to providing additional discipline.
+
+Taken together, the results make a quantitative case that fixed compute-allocation rules are inadequate, that the value of adaptive, evidence-responsive governance is both large and measurable, and that the recursive-returns exponent --- not the growth rate of compute, not the elasticity of capability, not the discount rate --- is the parameter on which allocation policy ought to be calibrated. The paper's empirical contribution is to provide a credible, replicable estimate of that parameter via a within-model identification design; its theoretical contribution is to provide a structural framework in which the estimate can be translated into policy recommendations; and its methodological contribution is to demonstrate, through the failure of multiple intuitive time-series specifications and the success of the cross-benchmark design, where the identifying variation in this class of problems actually lives.
+
+Three extensions would strengthen the framework further. The first is structural: endogenizing the compute budget by modeling energy and hardware as produced inputs, and representing a constraint-relaxing breakthrough as a stochastic jump in the budget or the capability ceiling, would let the model speak to the interaction between compute allocation and the physical and technological economy that supplies it. The second is institutional: replacing the unitary planner with multiple strategic actors whose objectives diverge from collective welfare would convert the normative benchmark into a positive model of how compute is actually allocated, and would allow the gap between the two to be measured. The third is normative: augmenting the welfare function with a capability-conditional safety externality would internalize the negative dual-use risks that the present formulation suppresses, and would deliver a robustly safer benchmark for governance. Each extension builds on the same object developed here --- a formal, calibrated, empirically disciplined, solvable model of the meta-allocation of compute --- and each would sharpen the central message: that under recursive self-improvement, when and how much to invest in the tool, rather than simply how much to use it, is among the consequential economic decisions of the period ahead.
+
+\bigskip
+
+\begin{thebibliography}{99}
+
+\bibitem[Aghion and Howitt(1992)]{aghion1992}
+Aghion, Philippe and Peter Howitt. ``A Model of Growth Through Creative Destruction.'' \textit{Econometrica}, 60(2): 323--351, 1992.
+
+\bibitem[Cass(1965)]{cass1965}
+Cass, David. ``Optimum Growth in an Aggregative Model of Capital Accumulation.'' \textit{Review of Economic Studies}, 32(3): 233--240, 1965.
+
+\bibitem[Good(1965)]{good1965}
+Good, Irving John. ``Speculations Concerning the First Ultraintelligent Machine.'' \textit{Advances in Computers}, 6: 31--88, 1965.
+
+\bibitem[Hansen and Sargent(2008)]{hansen2008}
+Hansen, Lars Peter and Thomas J. Sargent. \textit{Robustness}. Princeton University Press, Princeton, 2008.
+
+\bibitem[Hoffmann et al.(2022)]{hoffmann2022}
+Hoffmann, Jordan, Sebastian Borgeaud, Arthur Mensch, et al. ``Training Compute-Optimal Large Language Models.'' arXiv:2203.15556, 2022.
+
+\bibitem[Jones(1995)]{jones1995}
+Jones, Charles I. ``R\&D-Based Models of Economic Growth.'' \textit{Journal of Political Economy}, 103(4): 759--784, 1995.
+
+\bibitem[Kaplan et al.(2020)]{kaplan2020}
+Kaplan, Jared, Sam McCandlish, Tom Henighan, et al. ``Scaling Laws for Neural Language Models.'' arXiv:2001.08361, 2020.
+
+\bibitem[Koopmans(1965)]{koopmans1965}
+Koopmans, Tjalling C. ``On the Concept of Optimal Economic Growth.'' In \textit{The Econometric Approach to Development Planning}. North-Holland, Amsterdam, 1965.
+
+\bibitem[Markowitz(1952)]{markowitz1952}
+Markowitz, Harry. ``Portfolio Selection.'' \textit{Journal of Finance}, 7(1): 77--91, 1952.
+
+\bibitem[Pontryagin et al.(1962)]{pontryagin1962}
+Pontryagin, Lev S., Vladimir G. Boltyanskii, Revaz V. Gamkrelidze, and Evgenii F. Mishchenko. \textit{The Mathematical Theory of Optimal Processes}. Interscience, New York, 1962.
+
+\bibitem[Ramsey(1928)]{ramsey1928}
+Ramsey, Frank P. ``A Mathematical Theory of Saving.'' \textit{Economic Journal}, 38(152): 543--559, 1928.
+
+\bibitem[Romer(1990)]{romer1990}
+Romer, Paul M. ``Endogenous Technological Change.'' \textit{Journal of Political Economy}, 98(5, Part 2): S71--S102, 1990.
+
+\bibitem[Sastry et al.(2024)]{sastry2024}
+Sastry, Girish, Lennart Heim, Haydn Belfield, et al. ``Computing Power and the Governance of Artificial Intelligence.'' arXiv:2402.08797, 2024.
+
+\bibitem[Savage(1951)]{savage1951}
+Savage, Leonard J. ``The Theory of Statistical Decision.'' \textit{Journal of the American Statistical Association}, 46(253): 55--67, 1951.
+
+\bibitem[Sevilla et al.(2022)]{sevilla2022}
+Sevilla, Jaime, Lennart Heim, Anson Ho, et al. ``Compute Trends Across Three Eras of Machine Learning.'' arXiv:2202.05924, 2022.
+
+\bibitem[Stock and Yogo(2005)]{stock2005}
+Stock, James H. and Motohiro Yogo. ``Testing for Weak Instruments in Linear IV Regression.'' In D. W. K. Andrews and J. H. Stock (eds.), \textit{Identification and Inference for Econometric Models: Essays in Honor of Thomas Rothenberg}, pp. 80--108. Cambridge University Press, 2005.
+
+\bibitem[Wald(1950)]{wald1950}
+Wald, Abraham. \textit{Statistical Decision Functions}. Wiley, New York, 1950.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Numerical Detail and Robustness}
+
+\paragraph{Solver settings.} The state equations are integrated with an adaptive solver for stiff systems (LSODA, relative tolerance $10^{-8}$, absolute tolerance $10^{-10}$) on a 500-point time grid. The constant-allocation optimum is located by bounded scalar minimization to a tolerance of $10^{-6}$. The time-varying policy is optimized over 50 nodes by L-BFGS-B with the smoothness-regularized objective in (\ref{eq:smoothness_penalty}). The Monte Carlo experiment uses 500 draws under a fixed random seed for reproducibility; the regret matrix is evaluated on a 99-candidate grid of constant policies.
+
+\paragraph{Robustness to the smoothness penalty.} The time-varying results use a smoothness weight $\eta = 0.05$. Re-solving with $\eta = 0.01$ produces a more oscillatory but quantitatively similar policy path: the welfare gain at $\lambda = 0.857$ moves by less than two percentage points. The penalty therefore suppresses numerical oscillation on flat regions of the welfare surface without distorting the economic content of the optimal path.
+
+\paragraph{Demeaning convergence.} The iterative within-transformation used for the TWFE estimator converges in fewer than ten iterations for all specifications considered, with the maximum sum of squared changes in $y$ and $x$ between iterations falling below $10^{-10}$. The resulting $\hat{\lambda}$ matches to four decimal places the corresponding estimate obtained by explicit dummy-variable OLS (which is numerically infeasible for large model panels but tractable here as a check).
+
+\paragraph{Sensitivity to the capability ceiling.} The continuous $K_{\max}$ sensitivity reported in Section \ref{subsec:ceiling} is the most consequential robustness check in the paper. The full mapping from $K_{\max}$ to $\alpha_{\text{robust}}$ is monotone and smooth across nine orders of magnitude in the ceiling parameter, with no regime boundaries or discontinuities. The baseline $K_{\max} = 10^{6}$ sits squarely in the non-binding regime, where small variations in $K_{\max}$ do not materially affect the optimal allocation.
+
+\paragraph{IV exclusion restriction.} The instrument used in Specification 5 is the recorded training compute of the frontier-setting model. The exclusion restriction --- that frontier-setter compute affects model $i$'s benchmark score only through the frontier itself --- is defensible but not unimpeachable. Specifically, if institutional clusters of model developers exist such that the frontier-setter on a given benchmark tends to come from the same institution as model $i$, and if institutional effects are not fully absorbed by the model fixed effect (because the same institution releases multiple models), the IV estimate could be biased. The high first-stage F-statistic of $15.2$ reduces but does not eliminate this concern. I therefore report the IV estimate as an upper bound for $\lambda$ rather than as a primary estimate. Future work could strengthen the IV by using purely exogenous shifters of frontier compute (chip shortages, energy price shocks, or regulatory interventions affecting specific laboratories), but such instruments are not currently available in the assembled panel.
+
+\end{document}

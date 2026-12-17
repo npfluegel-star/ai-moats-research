@@ -1,0 +1,54 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.65in,top=0.5in,bottom=0.5in]{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlist{leftmargin=1.2em, itemsep=0pt, topsep=1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\input{../paper2/generated/numbers}
+\input{generated/numbers}
+\pagestyle{empty}
+\begin{document}
+{\large\textbf{BRIEF --- Where value sits in AI, and what to do about it (two-minute read)}}\\[2pt]
+\textbf{From:} Nicholas Fluegel \quad \textbf{Date:} 17 December 2026 \quad \textbf{Basis:} \emph{The Harvest Window} (labs) and \emph{Head Start, Not Moat?} with its pre-registered follow-ups (applications). Public data only; analysis, not investment advice.\\[-6pt]
+\rule{\linewidth}{0.4pt}
+
+\textbf{Bottom line.} Capability gives a short head start, not a moat. A model's lead fades within months, and a capability reached by the frontier becomes cheap in a median of about \winFifty{} months (95\% interval \winFiftyCILo{}--\winFiftyCIHi{}). Public software firms more exposed to AI show no detectable margin gain when models get cheaper (a weak null). The only margin widening we found is at one laboratory, Anthropic: an implied margin from one S-1, and a hypothesis, not a finding. Underwrite what a company \emph{converts} its head start into, not the head start.
+
+\textbf{1. Frontier labs: leads are short; the business is monetisation and cost.}
+\begin{itemize}
+\item A frontier model's lead is short: its share of OpenRouter tokens halves every \usageHalf{} days after its peak (a router sample dominated by open-weight models; Paper 2, not independently retested), and a lab's next models offset only about 15--30\% of the decay in its frontier position (measured on benchmark frontier positions, not market share; overtakes are not filtered for benchmark noise).
+\item Capability appears to spill across labs: the point estimate for building on the best \emph{rival} model (\lamRival) exceeds that for the lab's own (\lamOwnBC). The gap is significant only before bias correction ($p \approx 0.11$ after), so this is suggestive, not established.
+\item \textbf{Action:} value labs on release cadence, share of time at the frontier and cost per capability, not on any single model.
+\end{itemize}
+
+\textbf{2. Applications: a capability lead is a head start, not a moat.}
+\begin{itemize}
+\item The frontier lists at a median \premNineNoPro{}$\times$ the price of the cheapest model within nine capability points (excluding premium tiers, exploratory; \premNine{}$\times$ with them, fragile). That is a list-price ratio, not a margin, and cheap models catch up in months.
+\item A typical third-party harness beats the lab's own by about \harnTyp{} months of progress (exploratory). There is no sign that better models absorb it, but whether it lasts is not identified.
+\item Laboratories had at least announced products in all ten application categories we track by December 2025.
+\item \textbf{Action:} ask what share of revenue needs the newest model (the \emph{premium share}). If a price assumes that premium lasts, \varPerPiLo{}--\varPerPiHi{} of the premium share's value is at risk if nothing is retained (an identity on the measured decay, with illustrative inputs).
+\end{itemize}
+
+\textbf{3. Cheaper models: open to everyone; applications show no detectable gain.}
+\begin{itemize}
+\item A fixed capability level gets about \decCalX{}-fold cheaper a year, while the frontier price shows no significant decline.
+\item Across \fuFirmsB{} software firms, those more exposed to AI show no detectable margin gain when capability gets cheaper. This is a weak null: only gains above about \fuPassMDE{} points per log-unit price fall are detectable.
+\item Anthropic's implied serving margin rose from \fuGMlo{} to \fuGMhi{} while its flagship list price fell only \fuPriceFlagPct{}--\fuPriceFlagAltPct{}. That is consistent with the laboratory keeping falling unit costs, but it is a hypothesis. It rests on one S-1/A and a near-identity rule; list prices changed only through new launches; and five confounds were stated, including channel-partner fees and free-tier compute booked outside cost of revenue.
+\item \textbf{Action:} ask what happened to gross margin at the last model switch. Treat ``our margins improve as models commoditise'' as a claim to verify.
+\end{itemize}
+
+\textbf{4. No sign of strong lock-in to a model vendor (not established).} At least \fuOverlap{}\% of US businesses on Ramp pay both Anthropic and OpenAI. On OpenRouter, \fuRecency{} of tokens on models with known release dates (at least \fuRecencyFloor{} of all ranked tokens) go to models under 90 days old; this is an upper bound, because router users switch more than most. Anthropic's reported net revenue retention of about 900\% points the other way. \textbf{Action:} do not price a startup as if access to its model supplier is a moat. Ask whether it has actually switched or dual-sourced models: public data show multi-homing is common, but do not measure any one company's switching cost.
+
+\textbf{5. The five diligence questions, in order.}
+\begin{enumerate}[nosep,leftmargin=1.4em]
+\item What share of revenue needs the newest model? \emph{Red flag:} high, and priced as if it lasts.
+\item What did the company lock in while it was ahead (contracts, retention, data)? \emph{Red flag:} a short lead with nothing locked in.
+\item Did gross margin rise at the last model switch? \emph{Red flag:} it cannot show any kept savings.
+\item Has a frontier lab launched or announced a product in the category? \emph{Red flag:} ``labs won't build this'' is the moat.
+\item Did its harness edge survive the last model upgrade? \emph{Note:} a harness pitched as the moat needs that evidence, and public data cannot supply it.
+\end{enumerate}
+
+\textbf{Caveats.} All of this is public data: list prices, benchmarks and filings, not startup financials. Several results are weak nulls or hypotheses, as marked. Premium share, retention and contract terms need company data.
+\end{document}

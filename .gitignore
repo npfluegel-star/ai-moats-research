@@ -1,0 +1,26 @@
+# Raw downloaded caches (~2.5 GB; re-download per data/SOURCES.md). Includes SEC filings, LiteLLM snapshots,
+# Epoch/OpenRouter exports and the Ramp AI Index (FRED; citation required, not redistributed here).
+data/raw/
+# Build / OS / tooling noise
+__pycache__/
+*.pyc
+.DS_Store
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.pkl
+.ipynb_checkpoints/
+.env
+.env.*
+.claude/
+# Redundant bundle (same sources as paper2/)
+paper2_overleaf.zip
+
+# Local tool state (private; never publish)
+.cub/
+.impeccable/
+.*/
+!.gitignore
+outputs/*.zip

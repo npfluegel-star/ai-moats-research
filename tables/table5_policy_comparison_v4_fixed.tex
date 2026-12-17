@@ -1,0 +1,15 @@
+\begin{table}[h]
+\caption{Policy comparison v4: TV post-bt correction + bootstrap CIs (N=1000, lf=0.18, xi=0.25, dmu=0.08)}
+\label{tab:policy_v4}
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+Policy & Mean $V$ & SD & Rel.\% & 95\% CI lo & 95\% CI hi & SE \\
+\midrule
+P1: Det. const ($\alpha^*=0.691$) & 1458.8889 & 536.6835 & — & — & — & — \\
+P2: Bellman+TV post-bt & 1612.9801 & 423.2997 & +10.56\% & +9.85\% & +11.31\% & 0.372\% \\
+P3: Const+TV ($\alpha^{**}=0.877$) & 1496.9586 & 559.1164 & +2.61\% & +2.25\% & +2.97\% & 0.185\% \\
+P\_v3: Bellman+const (v3) & 1612.9724 & 423.2920 & +10.56\% & +9.85\% & +11.31\% & 0.369\% \\
+\bottomrule
+\end{tabular}
+\end{table}

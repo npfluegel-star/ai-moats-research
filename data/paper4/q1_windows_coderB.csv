@@ -1,0 +1,36 @@
+benchmark,family,level,t_frontier,cross_year,window_days,closed,category
+aider_polyglot,,0.5,2024-10-22,2024.807665982204,90.0,1,coding tools
+aider_polyglot,,0.75,2025-04-16,2025.2874743326488,113.0,1,coding tools
+apex_agents,,0.5,2026-03-05,2026.1724845995893,162.0,1,productivity/docs
+apex_agents,,0.75,2026-09-28,2026.7392197125257,53.0,0,productivity/docs
+blueprint_bench_2,,0.5,2026-09-22,2026.7227926078028,56.0,0,design/creative
+cad_eval,,0.5,2024-12-17,2024.9609856262834,45.0,1,design/creative
+cursorbench,,0.5,2026-09-22,2026.7227926078028,57.0,0,coding tools
+deepresearchbench,,0.5,2025-09-29,2025.7419575633128,241.0,0,search/answers
+deepswe,,0.5,2026-03-05,2026.1724845995893,126.0,1,coding tools
+frontiercode,,0.5,2026-06-09,2026.435318275154,126.0,0,coding tools
+frontierswe,,0.5,2026-07-24,2026.558521560575,117.0,0,coding tools
+gdp_pdf,,0.5,2026-09-02,2026.6680355920603,77.0,0,productivity/docs
+gso,,0.5,2026-06-09,2026.435318275154,86.0,0,coding tools
+gso,,0.75,2026-06-09,2026.435318275154,86.0,0,coding tools
+metr_time_horizons,,0.5,2024-12-17,2024.9609856262834,34.0,1,coding tools
+metr_time_horizons,,0.75,2025-12-11,2025.9418206707735,117.0,0,coding tools
+mirrorcode,,0.5,2026-05-28,2026.4024640657085,104.0,1,coding tools
+mirrorcode,,0.75,2026-07-24,2026.558521560575,75.0,1,coding tools
+mirrorcode,,0.9,2026-09-01,2026.6652977412732,78.0,0,coding tools
+os_world,,0.5,2025-09-29,2025.7419575633128,120.0,1,browser/RPA agents
+scicode,,0.5,2026-02-19,2026.1341546885694,27.0,1,coding tools
+science_qa,,0.5,2022-01-27,2022.0711841204654,375.0,1,education
+science_qa,,0.75,2024-01-04,2024.0082135523614,225.0,0,education
+science_qa,,0.9,2024-08-16,2024.624229979466,0.5,0,education
+simpleqa_verified,,0.5,2025-08-07,2025.5968514715948,343.0,1,search/answers
+simpleqa_verified,,0.75,2026-09-03,2026.6707734428473,89.0,0,search/answers
+simpleqa_verified,,0.9,2026-11-09,2026.8542094455852,22.0,0,search/answers
+swe_bench_verified,,0.5,2025-02-24,2025.1478439425052,164.0,1,coding tools
+swe_bench_verified,,0.75,2025-11-24,2025.8952772073922,147.0,1,coding tools
+terminalbench,,0.5,2025-11-12,2025.8624229979466,91.0,1,coding tools
+terminalbench,,0.75,2026-02-05,2026.0958247775495,77.0,0,coding tools
+weirdml,,0.5,2025-04-16,2025.2874743326488,0.5,1,coding tools
+weirdml,,0.75,2026-02-05,2026.0958247775495,161.0,1,coding tools
+weirdml,,0.9,2026-06-09,2026.435318275154,86.0,0,coding tools
+weirdml_v3,,0.5,2026-09-03,2026.6707734428473,67.0,0,coding tools

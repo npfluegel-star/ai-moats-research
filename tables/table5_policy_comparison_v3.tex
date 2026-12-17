@@ -1,0 +1,15 @@
+\begin{table}[h]
+\caption{Policy comparison: stochastic welfare (N=1000 draws, $\lambda_f=0.18$, $\xi=0.25$, $\Delta\mu=0.08$)}
+\label{tab:policy_comparison_v3}
+\centering
+\begin{tabular}{lcccccccc}
+\toprule
+Policy & Mean $V$ & SD & $P_5$ & $P_{95}$ & Rel.\% & Mean $W_{\text{pre}}$ & Mean $W_{\text{post}}$ \\
+\midrule
+P1: Det. const ($\alpha^*=0.691$) & 1459.8435 & 535.6579 & 684.4143 & 2267.7515 & +0.00\% & 151.0563 & 1308.7872 \\
+P2: Stoch. const ($\alpha^{**}=0.877$) & 1498.2287 & 558.0660 & 562.1551 & 2274.0749 & +2.63\% & 123.0365 & 1375.1922 \\
+P3: Stoch. time-varying (Bellman) & 1614.0779 & 421.9919 & 1040.7180 & 2277.4991 & +10.57\% & 209.4735 & 1404.6043 \\
+P4: Naive (det.\ $\alpha^*$ post-bt) & 1437.6360 & 553.6181 & 684.4143 & 2267.7457 & -1.52\% & 151.0563 & 1286.5797 \\
+\bottomrule
+\end{tabular}
+\end{table}

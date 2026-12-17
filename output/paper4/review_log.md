@@ -1,0 +1,38 @@
+# Paper 4 review log
+- **2026-12-12, Q1 + Q2 independent re-derivation** (separate agent, own code, no study imports).
+  - **Q1:** reproduced exactly. All 22 coding window rows match; KM median 3.42 months; bootstrap CI 2.96–5.39; the STOP verdict is structural. The row-shuffle test passes.
+  - **Q2:** reproduced the reported numbers, and found an ECI-mapping bug. Four GPT-5-family models were dropped by a suffix mismatch. Fixing it flipped the pre-registered verdict from PERSISTENCE (p = 0.02, n = 15) to NOT IDENTIFIED (p = 0.11, n = 19). The code is fixed; the withdrawal is logged in `deviations.md`. The other 7 unmapped models have no ECI entry, so dropping them is correct.
+- **2026-12-12, Q4 independent re-derivation** (own code, offline, no study imports).
+  - **Reproduced exactly:** c = −0.00929, s.e. 0.01387, wild p ≈ 0.50; 171 firms, 1,793 observations. Continuous c also matches. The row-shuffle and price ×10 tests pass.
+  - **Defects found:**
+    - exposure section extraction (table-of-contents bug);
+    - continuous exposure driven by one firm;
+    - fiscal-quarter misalignment for 28 firms;
+    - mixed filing vintages in derived Q4;
+    - heavy tails in ΔGM;
+    - a composition jump in the price index at Jan 2025.
+  - **Verdict NO DIFFERENTIAL is unchanged under every variant** (high-exposure c from −0.017 to −0.002, p from 0.23 to 0.95). All defects are logged in `deviations.md`; robustness is now computed in code.
+- **2026-12-12, fresh critic on round1_results.md and agenda.md:** FAIL, 9 issues, all fixed.
+  - The pre-registered raw-points secondary scale for Q2 had been omitted; it shows growth (p = 0.016). It is now reported.
+  - Coding's 3.4 had been compared misleadingly with the pooled 5.1.
+  - The "every number re-derived" claim had been premature.
+  - The S-1 baseline had been misquoted.
+  - Cost bases were unstated, and the Terminal-Bench 5-trials cost had been missing.
+  - Coder agreement, κ and the sensitivity maps had been missing.
+  - MDE units were missing.
+  - A stale correlation had been cited.
+- **2026-12-17, Round 2 independent re-derivation** (own code, offline).
+  - **Reproduced:** C1, C2, all 22 S-1 quotes (verbatim at their offsets), and F exactly (sample of 333, 227 exposure passes, c = −0.010973, 224 firms).
+  - **Found:** the C2 release-date regex bug (`:free`/`:batch`), the residual `other` row, the ambiguous C1 event rule, fragmentary D quotes and the missing gross-margin item, the crude F section rule, and F's limited identifying variation.
+  - **Outcome:** no verdict changed. All fixes are applied in code and logged in `deviations.md`. Verifier scripts are in `output/paper4/r2_verification/`.
+- **2026-12-17, fresh critic on round2_results.md and agenda.md:** FAIL, 11 issues, all fixed.
+  - **Implied-margin confound:** channel-partner fees on gross-booked marketplace revenue and free-tier compute sit outside cost of revenue.
+  - **Wrong denominator:** the 9-points-a-year trend was attributed to the wrong denominator.
+  - **Overclaims:** "weak lock-in", "almost entirely", "no exposure-linked gain" without the MDE, and "falling compute costs" stated as fact.
+  - **FY2024 margin:** the −95% implied margin was not flagged.
+  - **Provenance and stale text:** the heading-aware F robustness figures were copied by hand without saying so; the model count and the source of the Note 8 figures were stale.
+  - **Verified as correct:** every number, every quote, the freeze order and the verdicts. The verifier's f6.py reproduces.
+- **2026-12-17, Round 3 independent re-derivation.**
+  - **Reproduced:** every number (M1–M4, both windows, both indices, verdicts).
+  - **Found:** no code bugs. Interpretive issues: the near-identity rule, the basket composition artifact, the flagship's sensitivity to averaging, the thin early panel in the fixed index, and the frontier comparator including Anthropic's own models.
+  - **Outcome:** all are now generated sensitivities and stated in Paper 3 §10.

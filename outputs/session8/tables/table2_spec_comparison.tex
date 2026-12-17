@@ -1,0 +1,19 @@
+\begin{table}[h]
+\caption{Specification comparison: estimates of $\hat{\lambda}$ across identification strategies}
+\label{tab:spec_comparison}
+\centering
+\begin{tabular}{llcccc}
+\toprule
+ & Specification & $\hat{\lambda}$ & SE & 95\% CI & Note \\
+\midrule
+(A) & Levels OLS (IVW meta) & 0.6494 & 0.0588 & [0.516,\ 0.782] & Per-benchmark; time-trend confound \\
+(B) & Levels + time trend (IVW) & -0.0731 & 0.1415 & [-0.388,\ 0.242] & Attenuated by collinearity \\
+(C) & First differences (IVW) & 0.0719 & 0.0292 & [0.003,\ 0.141] & Staircase artifact; excluded \\
+(D) & Event study (W=180, sep=120) & 0.7736 & 0.2002 & [0.379,\ 1.168] & Event FE; overlap corrected \\
+\textbf{(E)} & \textbf{TWFE (primary, this paper)} & \textbf{0.8494} & \textbf{0.0590} & \textbf{[0.733,\ 0.965]} & Model + benchmark FE; HC3 SE \\
+(IV) & 2SLS (frontier compute) & 7.0688 & 6.8506 & [-6.399,\ 20.536] & F-stat=1.2 \\
+\midrule
+\multicolumn{6}{l}{\textit{Notes: HC3 heteroskedasticity-robust standard errors throughout.}} \\
+\bottomrule
+\end{tabular}
+\end{table}

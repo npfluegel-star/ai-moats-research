@@ -1,0 +1,31 @@
+cik,name,pricing,n_seat,n_usage,n_outcome,pricing_strict
+1173489,CEVA INC  (CEVA)  (CIK 0001173489),unknown,0,0,0,mixed/unclear
+1261333,"DOCUSIGN, INC.  (DOCU)  (CIK 0001261333)",seat/subscription,26,0,0,seat/subscription
+1422930,"PubMatic, Inc.  (PUBM)  (CIK 0001422930)",outcome/transaction,0,0,3,outcome/transaction
+1441683,APPIAN CORP  (APPN)  (CIK 0001441683),seat/subscription,8,1,0,seat/subscription
+1462056,"Backblaze, Inc.  (BLZE)  (CIK 0001462056)",usage/consumption,6,14,0,usage/consumption
+1505952,"DOMO, INC.  (DOMO)  (CIK 0001505952)",usage/consumption,23,35,0,usage/consumption
+1516513,"Doximity, Inc.  (DOCS)  (CIK 0001516513)",seat/subscription,15,0,0,seat/subscription
+1569345,"Sprinklr, Inc.  (CXM)  (CIK 0001569345)",seat/subscription,27,0,0,seat/subscription
+1577526,"C3.ai, Inc.  (AI)  (CIK 0001577526)",seat/subscription,29,28,0,mixed/unclear
+1579878,"Figma, Inc.  (FIG)  (CIK 0001579878)",seat/subscription,14,13,4,mixed/unclear
+1601830,"RECURSION PHARMACEUTICALS, INC.  (RXRX)  (CIK 0001601830)",usage/consumption,0,2,0,mixed/unclear
+1611115,"Omada Health, Inc.  (OMDA)  (CIK 0001611115)",outcome/transaction,0,0,1,mixed/unclear
+1615165,"Veritone, Inc.  (VERI)  (CIK 0001615165)",usage/consumption,9,20,0,usage/consumption
+1638826,"ServiceTitan, Inc.  (TTAN)  (CIK 0001638826)",usage/consumption,5,17,5,usage/consumption
+1640147,Snowflake Inc.  (SNOW)  (CIK 0001640147),usage/consumption,0,6,0,usage/consumption
+1650372,Atlassian Corp  (TEAM)  (CIK 0001650372),seat/subscription,20,0,0,seat/subscription
+1708055,Ribbon Communications Inc.  (RBBN)  (CIK 0001708055),outcome/transaction,0,0,2,mixed/unclear
+1758009,Quantum Computing Inc.  (QUBT)  (CIK 0001758009),unknown,0,0,0,mixed/unclear
+1795586,"Chime Financial, Inc.  (CHYM)  (CIK 0001795586)",outcome/transaction,0,0,7,outcome/transaction
+1803901,"Talkspace, Inc.  (TALK, TALKW)  (CIK 0001803901)",seat/subscription,1,0,0,mixed/unclear
+1842566,"Airship AI Holdings, Inc.  (AISP, AISPW)  (CIK 0001842566)",seat/subscription,2,0,0,mixed/unclear
+1845022,"Couchbase, Inc.  (BASE)  (CIK 0001845022)",seat/subscription,32,5,0,seat/subscription
+1866692,"Amplitude, Inc.  (AMPL)  (CIK 0001866692)",seat/subscription,10,0,0,seat/subscription
+1879001,Verses AI Inc.  (VRSSF)  (CIK 0001879001),outcome/transaction,0,0,2,mixed/unclear
+1907982,D-Wave Quantum Inc.  (QBTS)  (CIK 0001907982),seat/subscription,1,0,0,mixed/unclear
+1973062,VIDA Global Inc.  (CIK 0001973062),usage/consumption,4,14,1,usage/consumption
+1997859,WEBTOON Entertainment Inc.  (WBTN)  (CIK 0001997859),unknown,0,0,0,mixed/unclear
+2026353,"Aether Holdings, Inc.  (ATHR)  (CIK 0002026353)",seat/subscription,7,0,2,seat/subscription
+746838,UNISYS CORP  (UIS)  (CIK 0000746838),usage/consumption,0,1,1,mixed/unclear
+789019,MICROSOFT CORP  (MSFT)  (CIK 0000789019),seat/subscription,8,5,0,seat/subscription

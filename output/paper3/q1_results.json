@@ -1,0 +1,138 @@
+{
+ "n_raw": 204,
+ "duplicates_averaged": 115,
+ "main": {
+  "r2_full": 0.984554628666046,
+  "r2_model": 0.9504076022090207,
+  "r2_agent": 0.6521918034540635,
+  "share_model": 0.6514470553853391,
+  "share_agent": 0.34855294461466096,
+  "spread_model": 0.4469895283279585,
+  "spread_agent": 0.14754534535005592,
+  "n": 138,
+  "n_models": 40,
+  "n_agents": 37
+ },
+ "logit": {
+  "r2_full": 0.9803888738339324,
+  "r2_model": 0.9464179458558996,
+  "r2_agent": 0.595225418732245,
+  "share_model": 0.6791087886127638,
+  "share_agent": 0.32089121138723625,
+  "spread_model": 2.059961339721509,
+  "spread_agent": 0.7017910186772629,
+  "n": 138,
+  "n_models": 40,
+  "n_agents": 37
+ },
+ "drop_biggest": {
+  "agent": "terminus2",
+  "r2_full": 0.989297429410783,
+  "r2_model": 0.9554117893102485,
+  "r2_agent": 0.7246577349101888,
+  "share_model": 0.6166252168154802,
+  "share_agent": 0.38337478318451973,
+  "spread_model": 0.4600740618302367,
+  "spread_agent": 0.15282340645094417,
+  "n": 104,
+  "n_models": 32,
+  "n_agents": 35
+ },
+ "strong": {
+  "r2_full": 0.9772094538902699,
+  "r2_model": 0.8640825642814202,
+  "r2_agent": 0.7355478103496668,
+  "share_model": 0.5657662251526817,
+  "share_agent": 0.43423377484731823,
+  "spread_model": 0.2450049736941794,
+  "spread_agent": 0.14810280538849468,
+  "n": 78,
+  "n_models": 20,
+  "n_agents": 34
+ },
+ "weak": {
+  "r2_full": 0.9289524112367102,
+  "r2_model": 0.8395316488199236,
+  "r2_agent": 0.3648523746141076,
+  "share_model": 0.7554917068215999,
+  "share_agent": 0.24450829317839995,
+  "spread_model": 0.20765011074891848,
+  "spread_agent": 0.12411746232478235,
+  "n": 60,
+  "n_models": 20,
+  "n_agents": 12
+ },
+ "native": {
+  "coef": -0.016582898656939325,
+  "se": 0.014406941958506137,
+  "n_native": 20
+ },
+ "osworld": [
+  {
+   "model": "Qwen2.5-VL-72B-Instruct",
+   "lo": 15.0,
+   "hi": 100.0,
+   "gain": 0.5999999999999996
+  },
+  {
+   "model": "claude-3-7-sonnet-20250219",
+   "lo": 15.0,
+   "hi": 100.0,
+   "gain": 8.5
+  },
+  {
+   "model": "claude-sonnet-4-20250514",
+   "lo": 15.0,
+   "hi": 100.0,
+   "gain": 10.2
+  },
+  {
+   "model": "claude-sonnet-4-5-20250929",
+   "lo": 15.0,
+   "hi": 100.0,
+   "gain": 20.0
+  },
+  {
+   "model": "computer-use-preview-2025-03-11",
+   "lo": 15.0,
+   "hi": 100.0,
+   "gain": 4.5
+  },
+  {
+   "model": "o3-2025-04-16_medium",
+   "lo": 15.0,
+   "hi": 100.0,
+   "gain": 13.9
+  }
+ ],
+ "verdict": "SUPPORTED",
+ "crit_share": true,
+ "crit_spread": false,
+ "unique_agent_r2": 0.03414702645702539,
+ "spread_n3": 0.10994287876000687,
+ "spread_eb": 0.12164546930764178,
+ "n_single_agents": 16,
+ "absorb_diff_ci": [
+  -0.03802706699564893,
+  0.09359161444316827
+ ],
+ "robust_to_drop": true,
+ "stop": false,
+ "top_agents": {
+  "hookele": 0.187,
+  "ante": 0.092,
+  "forgecode": 0.092,
+  "metaharness": 0.077,
+  "tongagents": 0.061,
+  "juniecli": 0.055,
+  "sageagent": 0.055,
+  "capy": 0.049
+ },
+ "bottom_agents": {
+  "clnkr": -0.138,
+  "geminicli": -0.098,
+  "opencode": -0.087,
+  "claudecode": -0.084,
+  "openhands": -0.078
+ }
+}

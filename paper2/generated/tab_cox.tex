@@ -1,0 +1,15 @@
+\begin{table}[htbp]\centering\small
+\caption{Cox model: time until a rival beats the laboratory's running best}\label{tab:cox}
+\begin{tabular}{lccc}
+\toprule
+Covariate & Hazard ratio & 95\% CI & $p$ \\
+\midrule
+Release year & 1.27 & [1.02, 1.58] & 0.035 \\
+Log advance over prior frontier & 0.46 & [0.28, 0.76] & 0.003 \\
+OpenAI & 0.28 & [0.17, 0.46] & 0.000 \\
+Anthropic & 0.44 & [0.26, 0.74] & 0.002 \\
+Google DeepMind & 0.60 & [0.36, 1.00] & 0.050 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Stratified by benchmark; 463 frontier events. Laboratory indicators are relative to all other laboratories.}
+\end{table}

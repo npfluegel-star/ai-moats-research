@@ -1,0 +1,4 @@
+spec,n_benchmarks,benchmarks_used,lambda_meta,se_uncorrected,se_corrected,ci_lo_uncorrected,ci_hi_uncorrected,ci_lo_corrected,ci_hi_corrected,n_valid_boot
+A,6,aider_polyglot;frontiermath;gpqa_diamond;math_level_5;otis_mock_aime;simplebench_external,1.025953751533959,0.05224884163685276,0.053872427501176066,0.891643828289227,1.160263674778691,0.8874702679578015,1.1644372351101164,485
+B,6,aider_polyglot;frontiermath;gpqa_diamond;math_level_5;otis_mock_aime;simplebench_external,0.3437653832258629,0.14648520883090327,0.15647736019344716,-0.03278683378424929,0.7203176002359751,-0.058472476575733234,0.746003243027459,481
+C,6,aider_polyglot;frontiermath;gpqa_diamond;math_level_5;otis_mock_aime;simplebench_external,-0.5460570878348234,0.1570089695927194,0.4588986367610324,-0.9496614931018423,-0.14245268256780447,-1.7256935878910005,0.6335794122213536,485

@@ -1,0 +1,21 @@
+\begin{table}[htbp]\centering\small
+\caption{Continuation offset $1-\delta_{lab}/\delta_{model}$ by estimator and laboratory}\label{tab:contin}
+\begin{tabular}{lc}
+\toprule
+Estimator & Offset \\
+\midrule
+Constant-hazard rates (headline) & 29\% \\
+Follow-up capped at 90 days & 14\% \\
+Capped at 180 days & 24\% \\
+Capped at 365 days & 27\% \\
+Capped at 730 days & 29\% \\
+Kaplan--Meier medians & 15\% \\
+Restricted mean survival to 365 days & 22\% \\
+\midrule By laboratory (constant hazard) &  \\
+OpenAI & 34\% \\
+Anthropic & 36\% \\
+Google DeepMind & 5\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize All 56 benchmarks. Benchmark-cluster bootstrap 95\% CI for the headline: [20\%, 37\%]. Hazards are not constant over spell length, so the estimator matters; the defensible range is about 15--30\%.}
+\end{table}

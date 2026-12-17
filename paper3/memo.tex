@@ -1,0 +1,54 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.65in,top=0.5in,bottom=0.5in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlist{leftmargin=1.2em, itemsep=0pt, topsep=1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\input{generated/numbers}
+\pagestyle{empty}
+
+\begin{document}
+{\large\textbf{MEMO --- What is a moat in an AI application? Implications for investors}}\\[2pt]
+\textbf{From:} Nicholas Fluegel \quad \textbf{Date:} 17 December 2026 \quad \textbf{Basis:} \emph{Head Start, Not Moat?} (working paper, with follow-ups); Epoch AI; LiteLLM prices; SEC filings; Ramp AI Index. Public data; confirmatory tests pre-registered; headline numbers independently re-derived.\\[-6pt]
+\rule{\linewidth}{0.4pt}
+
+\textbf{Bottom line.} A model-capability lead is a head start, not a moat. Cheap models (open weights, or priced at or below a tenth of the frontier) match a newly reached capability level in a median of about \winFifty{} months (95\% interval \winFiftyCILo{}--\winFiftyCIHi{}). Harness edges are small, and whether they last cannot be seen in public data. The laboratories have at least announced products in every application category we track. Nothing durable is shown here: the candidates are what a company locks in while it is ahead (customers, contracts, data) and a harness edge that survives model upgrades. Public data cannot test either, so diligence has to.
+
+\textbf{1. Underwrite a capability lead as a depreciating asset, measured in months.}
+\begin{itemize}
+\item The lead lasts a median \winFifty{} months (\winFifty{}--\winFiftyPo{} across pre-specified definitions of ``cheap''; \robSinceFifty{} for levels reached since September 2023, exploratory). After a year, \survFiftyMtwelve{} of leads are still exclusive.
+\item While it lasts, the frontier lists at a median \premNineNoPro{}$\times$ (excluding premium serving tiers, exploratory) to \premNine{}$\times$ (all tiers, fragile) the price of the cheapest model within about seven months of progress (2025--26). That is a list-price premium, not a margin.
+\item \textbf{Action:} ask for the \emph{premium share}: the share of revenue that depends on features only the newest model can do. If a round price assumes that premium lasts, \varPerPiLo{}--\varPerPiHi{} of the premium share's value is at risk on the measured decay if nothing is retained (an identity with illustrative inputs). Example: a tool earning 60\% of revenue from newest-model accuracy has \exVarLo{}--\exVarHi{} of its value at risk; if contracts keep 80\% of that revenue, \exVarRhoLo{}--\exVarRhoHi{}. The gap is what it has locked in.
+\end{itemize}
+
+\textbf{2. Cheaper models are open to every competitor, and the frontier price shows no significant decline.}
+\begin{itemize}
+\item A fixed capability level gets about \decCalX{}-fold cheaper a year (from \decCarryX{}-fold, a lower bound, to \decPreX{}-fold under the pre-registered new-lows specification, which overstates it); buying the same capability seven months later costs about \rbSave{} less. The same saving is open to every rival at the same moment.
+\item The price of the frontier itself shows no significant decline (\idxTrend{} log points a year; 95\% CI \idxCILo{} to \idxCIHi{}). Products that need the newest model keep paying frontier prices.
+\item Software firms more exposed to AI show no detectable margin gain when capability gets cheaper (\fuFirmsB{} firms, $p=\fuPassPB$; only gains above about \fuPassMDE{} points of quarterly margin per log-unit price fall are detectable). Anthropic's implied serving margin rose from \fuGMlo{} to \fuGMhi{} while its flagship list price fell only \fuPriceFlagPct{}--\fuPriceFlagAltPct{}, and only through new model launches. This is consistent with the laboratory, not the application, keeping the savings; it is a hypothesis with five stated confounds.
+\item \textbf{Action:} ask what happened to gross margin at the last model switch. Treat ``our margins improve as models commoditize'' as a claim to verify, not a given.
+\end{itemize}
+
+\textbf{3. Harness edges over the laboratory's own harness are real but small (exploratory).}
+\begin{itemize}
+\item A typical third-party harness beats the laboratory's own by about \harnTyp{} months of model progress; the best of roughly three, about \harnBest{} months (exploratory). Outside one benchmark, public evaluations almost never test a model in several harnesses, so durability is unknown. A follow-up test on the one multi-harness panel finds no sign that better models absorb harness edges, but cannot say whether they last ($p=\fuHarnP$).
+\item \textbf{Action:} ask whether the edge survived the last model upgrade. A harness pitched as the moat needs that evidence; public data cannot supply it.
+\end{itemize}
+
+\textbf{4. ``Labs won't build this'' is not a moat.}
+\begin{itemize}
+\item All ten tracked categories had at least an announced frontier-lab product by December 2025 (customer support only as a waitlist). Lab coding-tool launches went from \codeTwentyFour{} in 2024 to \codeTwentyFive{} in 2025.
+\item \textbf{Action:} do not assume labs will stay out (category coding is coarse). Underwrite on what the company holds that a lab's product would not: distribution, workflow position, contracts, proprietary data.
+\end{itemize}
+
+\textbf{5. What changes from the 10 December memo.}
+\begin{itemize}
+\item \emph{``Treat raw capability as non-proprietary''}: supported, with a lag of months (imprecisely estimated). \emph{``This favors the application layer and fast followers''}: not supported by public data---labs have entered every category we track.
+\item \emph{Treat ``we have access to the best model'' as a weak claim}: weak support at most. \emph{``Favor businesses whose margins improve as models commoditize''}: not supported at the application layer: a scaled test across \fuFirmsB{} software firms finds no detectable margin gain, though it can detect only large effects; it is not refuted, and company data are needed.
+\end{itemize}
+
+\textbf{Caveats.} Analysis, not advice. Premiums are list-price ratios; value at risk is an identity with illustrative inputs; the window is imprecise; startup-level questions need private data.
+\end{document}

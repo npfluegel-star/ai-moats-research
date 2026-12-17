@@ -1,0 +1,24 @@
+\begin{table}[htbp]\centering\small
+\caption{Sensitivity of Anthropic's required progress, one input at a time}\label{tab:sens}
+\begin{tabular}{p{8.5cm}cc}
+\toprule
+Change & At 3.8\% per point & At 2.0\% per point \\
+\midrule
+base & 59 (3.8y) & never \\
+r = 0.08 & 46 (3.0y) & never \\
+r = 0.15 & 74 (4.8y) & never \\
+$\mu_S$ = 0.71 & 65 (4.2y) & never \\
+maintenance M = S0 & 62 (4.1y) & never \\
+v = 17.0 & 57 (3.3y) & never \\
+market value low (1.27tn) & 55 (3.6y) & never \\
+market value high (1.72tn) & 65 (4.2y) & never \\
+training spend $\times$ 0.75 (part of non-inference compute is not training) & 57 (3.8y) & never \\
+training spend $\times$ 0.5 (part of non-inference compute is not training) & 56 (3.7y) & never \\
+training spend at 9M-average level (9M share $\times$ Q3 revenue) & 58 (3.8y) & never \\
+only this lab stops: tail decays at $\delta_{lab}$ = 2.25 & 123 (8.0y) & never \\
+only this lab stops: tail decays at $\delta$ = 0.5 & 104 (6.8y) & never \\
+revenue aged from mid-Aug to today at $\theta_E$ & 47 (3.1y) & never \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize ECI points (years). `Only this lab stops' replaces the perpetuity after progress with revenue decaying at the stated rate while rivals continue.}
+\end{table}

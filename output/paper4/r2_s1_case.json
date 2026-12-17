@@ -1,0 +1,144 @@
+{
+ "nrr_value": [
+  {
+   "offset": 54547,
+   "quote": "Net Revenue Retention of approximately 900% as of September 30, 2026."
+  }
+ ],
+ "nrr_definition": [
+  {
+   "offset": 23970,
+   "quote": "We calculate Net Revenue Retention by dividing the Qualified Customers\u2019 Current Period revenue by their Base Period revenue. A Qualified Customer is a customer with at least $1 of revenue during the Base Period, excluding subscribers to our Claude Pro, Max, and Ultra plans, whose fixed-price subscriptions do not reflect 3 Table of Contents the expansion and contraction behavior this metric is intended to capture. The Base Period is the three months ending a year prior to the measurement date."
+  }
+ ],
+ "customers_tier": [
+  {
+   "offset": 20209,
+   "quote": "\u201c customers with $100,000 or more of revenue on a TTM basis ,\u201d \u201c customers with $1 million or more of revenue on a TTM basis ,\u201d and \u201c customers with $10 million or more of revenue on a TTM basis \u201d each refer to customers contributing revenue equal to or greater than the applicable dollar amount during the trailing twelve-month (\u201cTTM\u201d) period ending on the measurement date."
+  },
+  {
+   "offset": 21003,
+   "quote": "\u201d Because spending $100,000 or more on our products is generally characteristic of organizational rather than individual usage, we use the number of and revenue from customers with $100,000 or more of revenue on a TTM basis as our measure of enterprise adoption and engagement with Claude throughout this prospectus, including in references to \u201centerprise customers\u201d and \u201centerprise adoption."
+  },
+  {
+   "offset": 48837,
+   "quote": "Our customer base as of September 30, 2026 includes: \u2022 More than 11,900 customers with $100,000 or more of revenue on a TTM basis; \u2022 More than 1,900 customers with $1 million or more of revenue on a TTM basis; and \u2022 Approximately 250 customers with $10 million or more of revenue on a TTM basis."
+  },
+  {
+   "offset": 328893,
+   "quote": "The determination of the number of customers with $100,000 or more of revenue on a TTM basis is based on our internal records and involves judgment, including in determining which accounts should be aggregated and treated as belonging to the same organization."
+  },
+  {
+   "offset": 643208,
+   "quote": "For the three months ended September 30, 2026, over 50% of our customers with $100,000 or more of revenue on a TTM basis used 141 Table of Contents Claude Platform and at least one of our first-party applications, up from approximately 30% for the three months ended December 31, 2025."
+  },
+  {
+   "offset": 643627,
+   "quote": "We had more than 11,900 customers with $100,000 or more of revenue on a TTM basis as of September 30, 2026, up from more than 950 as of September 30, 2025."
+  }
+ ],
+ "cross_product": [
+  {
+   "offset": 643208,
+   "quote": "For the three months ended September 30, 2026, over 50% of our customers with $100,000 or more of revenue on a TTM basis used 141 Table of Contents Claude Platform and at least one of our first-party applications, up from approximately 30% for the three months ended December 31, 2025."
+  },
+  {
+   "offset": 825278,
+   "quote": "For the three months ended September 30, 2026, over 50% of our customers with $100,000 or more of revenue on a TTM basis used Claude Platform and at least one of our first-party applications, up from approximately 30% for the three months ended December 31, 2025."
+  }
+ ],
+ "claude_code": [
+  {
+   "offset": 660489,
+   "quote": "Claude Code is now embedded in software development workflows across major organizations, with these relationships often beginning with individual engineers who recognized the value of autonomous coding agents and accelerated adoption across their enterprises."
+  },
+  {
+   "offset": 883808,
+   "quote": "For example, in the three months ended September 30, 2026, Claude Enterprise users who did not use Claude Code spent less than $75 per month on average, while the top 5% of Claude Enterprise users who used Claude Code spent approximately 20 times that amount."
+  }
+ ],
+ "gross_profit_presentation": [
+  {
+   "offset": 1441838,
+   "quote": "During the year ended December 31, 2025, the Company changed its presentation of operating expenses from a functional classification under which cost of revenue, gross profit (loss), research and development, sales and marketing, and general and administrative were presented as separate line items, to a classification based on the nature of expenses."
+  },
+  {
+   "offset": 1442191,
+   "quote": "As a result of this change in presentation, cost of revenue, gross profit (loss), research and development, sales and marketing, and general and administrative are no longer presented as separate line items in the consolidated statements of operations."
+  }
+ ],
+ "compute_booking": [
+  {
+   "offset": 690128,
+   "quote": "See Note 8 to our consolidated financial statements included elsewhere in this prospectus for a functional presentation of our operating expenses, including cost of revenue, and a description of the workloads underlying the compute and infrastructure expenses within each functional caption."
+  },
+  {
+   "offset": 690420,
+   "quote": "Within that functional presentation, substantially all of the cost of revenue consists of compute and infrastructure expenses associated with customer-serving workloads."
+  }
+ ],
+ "concentration": [
+  {
+   "offset": 276165,
+   "quote": "While no single customer represented more than 10% of our revenue for the nine months ended September 30, 2026, our top five customers represented approximately 25% of our revenue for the nine months ended September 30, 2026."
+  },
+  {
+   "offset": 280717,
+   "quote": "Any adverse change in demand from our largest customers, in their ability or willingness to perform under their contracts with us, in applicable laws or regulations, or in our broader strategic relationships with such customers could adversely affect our business and prospects."
+  },
+  {
+   "offset": 280996,
+   "quote": "As a result, a significant reduction in spending by, or the loss of, one or more of our largest customers, if not offset by new customer relationships or increased business from our other existing customers, could adversely affect our business, financial condition, and results of operations."
+  },
+  {
+   "offset": 677972,
+   "quote": "We believe the difference reflects the substantial runway we have to deepen adoption, both within our largest customers and within customers earlier in their adoption of Claude."
+  },
+  {
+   "offset": 678290,
+   "quote": "Approximately 79% of our revenue came from customers outside of our top five customers for the three months ended September 30, 2026, up from approximately 64% for the three months ended March 31, 2026."
+  },
+  {
+   "offset": 678493,
+   "quote": "At the same time, our largest customers continue to expand."
+  }
+ ],
+ "unaudited_caveat": [
+  {
+   "offset": 325101,
+   "quote": "Certain of our operating metrics, such as Run-Rate Revenue, Net Revenue Retention, customer counts, and Claude\u2019s success rate, are based on numerous assumptions and limitations, are calculated using data from internal systems and tools, have not been independently verified by third parties, are subject to inherent limitations in measurement, and may not accurately reflect actual results or provide an accurate indication of future or expected results."
+  }
+ ],
+ "nrr_sentence": "This enables us to expand quickly with customers, as demonstrated by our Net Revenue Retention of approximately 900% as of September 30, 2026.",
+ "nrr_definition_full": "We calculate Net Revenue Retention by dividing the Qualified Customers\u2019 Current Period revenue by their Base Period revenue. A Qualified Customer is a customer with at least $1 of revenue during the Base Period, excluding subscribers to our Claude Pro, Max, and Ultra plans, whose fixed-price subscriptions do not reflect the expansion and contraction behavior this metric is intended to capture. The Base Period is the three months ending a year prior to the measurement date. The Current Period is the three months ending as of the measurement date.",
+ "implied_gross_margin": {
+  "FY2023": {
+   "revenue_musd": 41.0,
+   "cost_of_revenue_musd": 26.0,
+   "implied_gm": 0.36585365853658536
+  },
+  "FY2024": {
+   "revenue_musd": 386.0,
+   "cost_of_revenue_musd": 752.0,
+   "implied_gm": -0.9481865284974094
+  },
+  "FY2025": {
+   "revenue_musd": 4585.0,
+   "cost_of_revenue_musd": 2773.0,
+   "implied_gm": 0.3952017448200654
+  },
+  "9M2025": {
+   "revenue_musd": 2545.0,
+   "cost_of_revenue_musd": 1796.0,
+   "implied_gm": 0.29430255402750494
+  },
+  "9M2026": {
+   "revenue_musd": 33242.0,
+   "cost_of_revenue_musd": 4812.0,
+   "implied_gm": 0.8552433668251007
+  }
+ },
+ "implied_gross_margin_note": "Implied GM = 1 - cost of revenue (Note 8 functional table) / revenue. Not a reported figure; the filing no longer presents gross profit.",
+ "source": "data/raw/2026-12-10/filings/s1a3.txt",
+ "note": "Company-defined, unaudited metrics (as the filing states). Descriptive only."
+}

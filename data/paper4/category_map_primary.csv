@@ -1,0 +1,30 @@
+benchmark,category
+aider_polyglot,coding tools
+ale_bench,coding tools
+algotune,coding tools
+apex_agents,productivity/docs
+blueprint_bench_2,design/creative
+cad_eval,design/creative
+cursorbench,coding tools
+deepresearchbench,search/answers
+deepswe,coding tools
+forecastbench,data/analytics
+frontiercode,coding tools
+frontierswe,coding tools
+gdp_pdf,productivity/docs
+gdpval,productivity/docs
+gso,coding tools
+metr_time_horizons,coding tools
+mirrorcode,coding tools
+os_world,browser/RPA agents
+osworld_2,browser/RPA agents
+posttrainbench,coding tools
+rli,productivity/docs
+scicode,coding tools
+science_qa,education
+simpleqa_verified,search/answers
+swe_bench_verified,coding tools
+terminalbench,coding tools
+the_agent_company,browser/RPA agents
+weirdml,coding tools
+weirdml_v3,coding tools

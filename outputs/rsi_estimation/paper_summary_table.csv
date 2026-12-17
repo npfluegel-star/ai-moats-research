@@ -1,0 +1,12 @@
+panel,quantity,value,ci,note
+I. λ Estimates,Spec A (levels),1.026,"[0.887, 1.164]",Likely upward biased (common time trend)
+,Spec B (levels + time),0.344,"[-0.058, 0.746]",Attenuated by collinearity
+,Spec C (first differences),-0.546,[n/a],Staircase identification problem
+,"Event study (primary, W=180)",0.515,"[0.194, 0.836]",Preferred quasi-experimental ID
+II. Structural Break,math_level_5 Spec B intercept shift,p=0.061,,Level shift Jan 2025; slope (λ) stable
+III. Domain Heterogeneity,Cross-domain spread in λ (Spec A),1.125 – 0.717,,High=scientific reasoning; Low=general reasoning
+IV. Regret-Robust Policy,"α_robust (paper prior U[0.10,1.10])",0.53,,Med welfare cost 3.1%
+,"α_robust (P5 prior U[0.10,0.95])",0.66,,Prior inconsistency vs paper; shift = −0.13
+,α_robust (event-study informed),0.57,,Med welfare cost 2.9%
+V. Dynamic Flexibility,Gain over α=0.50 at λ_event=0.515,+0.54%,,Optimal α_fix = 0.445; near-zero gain
+,Gain over α=0.50 at λ_SpecA=1.026,+0.17%,,Optimal α_fix = 0.475; V* scale 84× higher

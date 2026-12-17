@@ -1,0 +1,2020 @@
+{
+ "v": {
+  "2023-26 linear": 15.295561287029951,
+  "2024-26 linear": 17.01277817723888,
+  "last 12 months": 15.97399999999999
+ },
+ "windows": [
+  {
+   "window": "FY2025 \u2192 9M_2026",
+   "lnR": 2.268706103392271,
+   "dE": 15.259999999999991,
+   "years": 0.8733744010951403,
+   "theta_E": 0.14867012473081734,
+   "g_rev": 2.5976329287273576
+  },
+  {
+   "window": "Q1_2026 \u2192 Q2_2026",
+   "lnR": 0.9064257580267147,
+   "dE": 5.359999999999985,
+   "years": 0.24914442162902123,
+   "theta_E": 0.16910928321393978,
+   "g_rev": 3.6381539353764563
+  },
+  {
+   "window": "Q2_2026 \u2192 Q3_2026",
+   "lnR": 0.37961665537807154,
+   "dE": 1.7199999999999989,
+   "years": 0.24914442162902123,
+   "theta_E": 0.22070735777794873,
+   "g_rev": 1.5236811360092377
+  },
+  {
+   "window": "Q1_2026 \u2192 Q3_2026",
+   "lnR": 1.2860424134047863,
+   "dE": 7.079999999999984,
+   "years": 0.49828884325804246,
+   "theta_E": 0.18164440867299284,
+   "g_rev": 2.5809175356928473
+  }
+ ],
+ "theta_O": {
+  "2023-26 linear": 0.037403015408505554,
+  "2024-26 linear": 0.03362767142088091,
+  "last 12 months": 0.03581445564670857
+ },
+ "g_O": 0.5721001145005223,
+ "inputs": {
+  "Anthropic": {
+   "m": 0.8552433668251007,
+   "o": 0.4721135912399977,
+   "S0": 29.723999999999997,
+   "r": 0.11,
+   "R_now": 67.82399999999998,
+   "s_share": 0.4210336321520967,
+   "oi": -0.03790385656699369
+  },
+  "OpenAI": {
+   "m": 0.33,
+   "S0": 32.0,
+   "r": 0.16,
+   "R_now": 35.5,
+   "o_band": {
+    "low burn (25bn)": 0.13281690140845073,
+    "Anthropic proxy": 0.4721135912399977,
+    "high burn (45bn)": 0.6961971830985916
+   }
+  }
+ },
+ "mv": {
+  "Anthropic": {
+   "low": 1270.0,
+   "mid": 1430.0,
+   "high": 1720.0
+  },
+  "OpenAI": {
+   "low": 639.0,
+   "mid": 852.0,
+   "high": 1065.0
+  }
+ },
+ "A": [
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.01,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "low burn (25bn)",
+   "theta_E": 0.01,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "Anthropic proxy",
+   "theta_E": 0.01,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "high burn (45bn)",
+   "theta_E": 0.01,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.02,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": 0.30591122574059904,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "low burn (25bn)",
+   "theta_E": 0.02,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "Anthropic proxy",
+   "theta_E": 0.02,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "high burn (45bn)",
+   "theta_E": 0.02,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.03,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 80.24332468826762,
+   "yrs_V2": 5.2461837249680325,
+   "st_V2": "ok",
+   "dE_V1": 0.30591122574059904,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "low burn (25bn)",
+   "theta_E": 0.03,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 856.2312038545981,
+   "yrs_V2": 55.97906397725001,
+   "st_V2": "ok",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "Anthropic proxy",
+   "theta_E": 0.03,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "high burn (45bn)",
+   "theta_E": 0.03,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.0374,
+   "tag": "OpenAI projection",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 58.66755353422229,
+   "yrs_V2": 3.835593374658969,
+   "st_V2": "ok",
+   "dE_V1": 0.30591122574059904,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "low burn (25bn)",
+   "theta_E": 0.0374,
+   "tag": "OpenAI projection",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 131.34088362734056,
+   "yrs_V2": 8.586862630449044,
+   "st_V2": "ok",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "Anthropic proxy",
+   "theta_E": 0.0374,
+   "tag": "OpenAI projection",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "high burn (45bn)",
+   "theta_E": 0.0374,
+   "tag": "OpenAI projection",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.05,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 41.05932546982196,
+   "yrs_V2": 2.6843948188183644,
+   "st_V2": "ok",
+   "dE_V1": 0.30591122574059904,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "low burn (25bn)",
+   "theta_E": 0.05,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 78.73196213924678,
+   "yrs_V2": 5.147373192901947,
+   "st_V2": "ok",
+   "dE_V1": 18.93058900921755,
+   "yrs_V1": 1.2376524570739331,
+   "st_V1": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "Anthropic proxy",
+   "theta_E": 0.05,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "high burn (45bn)",
+   "theta_E": 0.05,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.075,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 26.001593853229423,
+   "yrs_V2": 1.6999437526544239,
+   "st_V2": "ok",
+   "dE_V1": 0.30591122574059904,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "low burn (25bn)",
+   "theta_E": 0.075,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 46.38354866267616,
+   "yrs_V2": 3.0324842477018237,
+   "st_V2": "ok",
+   "dE_V1": 0.30591122574059904,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "Anthropic proxy",
+   "theta_E": 0.075,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "high burn (45bn)",
+   "theta_E": 0.075,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.1,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 19.072419451091072,
+   "yrs_V2": 1.246925110702786,
+   "st_V2": "ok",
+   "dE_V1": 0.30591122574059904,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "low burn (25bn)",
+   "theta_E": 0.1,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 33.18599420516252,
+   "yrs_V2": 2.1696486701212443,
+   "st_V2": "ok",
+   "dE_V1": 0.30591122574059904,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "Anthropic proxy",
+   "theta_E": 0.1,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "high burn (45bn)",
+   "theta_E": 0.1,
+   "tag": "",
+   "v_name": "mid",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.03,
+   "tag": "robustness",
+   "v_name": "2023-26 linear",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 80.24332468826762,
+   "yrs_V2": 5.2461837249680325,
+   "st_V2": "ok",
+   "dE_V1": 0.30591122574059904,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.03,
+   "tag": "robustness",
+   "v_name": "2023-26 linear",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "S0",
+   "dE_V2": 84.53426891629852,
+   "yrs_V2": 5.526718982714307,
+   "st_V2": "ok",
+   "dE_V1": 33.32049684396407,
+   "yrs_V1": 2.178442243385901,
+   "st_V1": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.03,
+   "tag": "robustness",
+   "v_name": "2023-26 linear",
+   "v": 15.295561287029951,
+   "mu_S": 0.71,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": 0.30591122574059904,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.03,
+   "tag": "robustness",
+   "v_name": "2023-26 linear",
+   "v": 15.295561287029951,
+   "mu_S": 0.71,
+   "M": "S0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": Infinity,
+   "yrs_V1": Infinity,
+   "st_V1": "unreachable"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.03,
+   "tag": "robustness",
+   "v_name": "2024-26 linear",
+   "v": 17.01277817723888,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 76.16358780597596,
+   "yrs_V2": 4.476845992612423,
+   "st_V2": "ok",
+   "dE_V1": 0.3402555635447776,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.03,
+   "tag": "robustness",
+   "v_name": "2024-26 linear",
+   "v": 17.01277817723888,
+   "mu_S": 0.45,
+   "M": "S0",
+   "dE_V2": 80.56516447788879,
+   "yrs_V2": 4.73556779724993,
+   "st_V2": "ok",
+   "dE_V1": 31.49209850224784,
+   "yrs_V1": 1.851085000589769,
+   "st_V1": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.03,
+   "tag": "robustness",
+   "v_name": "2024-26 linear",
+   "v": 17.01277817723888,
+   "mu_S": 0.71,
+   "M": "0",
+   "dE_V2": 97.55306713020526,
+   "yrs_V2": 5.734105630126885,
+   "st_V2": "ok",
+   "dE_V1": 0.3402555635447776,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.03,
+   "tag": "robustness",
+   "v_name": "2024-26 linear",
+   "v": 17.01277817723888,
+   "mu_S": 0.71,
+   "M": "S0",
+   "dE_V2": 107.13594663877892,
+   "yrs_V2": 6.2973810345751975,
+   "st_V2": "ok",
+   "dE_V1": 36.51112697224106,
+   "yrs_V1": 2.146100219015887,
+   "st_V1": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.03,
+   "tag": "robustness",
+   "v_name": "last 12 months",
+   "v": 15.97399999999999,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 78.37793937980071,
+   "yrs_V2": 4.906594427181718,
+   "st_V2": "ok",
+   "dE_V1": 0.3194799999999998,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.03,
+   "tag": "robustness",
+   "v_name": "last 12 months",
+   "v": 15.97399999999999,
+   "mu_S": 0.45,
+   "M": "S0",
+   "dE_V2": 82.71086406977885,
+   "yrs_V2": 5.177842999234938,
+   "st_V2": "ok",
+   "dE_V1": 32.478521170207635,
+   "yrs_V1": 2.0332115418935555,
+   "st_V1": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.03,
+   "tag": "robustness",
+   "v_name": "last 12 months",
+   "v": 15.97399999999999,
+   "mu_S": 0.71,
+   "M": "0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": 0.3194799999999998,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.03,
+   "tag": "robustness",
+   "v_name": "last 12 months",
+   "v": 15.97399999999999,
+   "mu_S": 0.71,
+   "M": "S0",
+   "dE_V2": Infinity,
+   "yrs_V2": Infinity,
+   "st_V2": "unreachable",
+   "dE_V1": 41.445959996631636,
+   "yrs_V1": 2.59458870643744,
+   "st_V1": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.05,
+   "tag": "robustness",
+   "v_name": "2023-26 linear",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 41.05932546982196,
+   "yrs_V2": 2.6843948188183644,
+   "st_V2": "ok",
+   "dE_V1": 0.30591122574059904,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.05,
+   "tag": "robustness",
+   "v_name": "2023-26 linear",
+   "v": 15.295561287029951,
+   "mu_S": 0.45,
+   "M": "S0",
+   "dE_V2": 43.959148355615746,
+   "yrs_V2": 2.873980727525927,
+   "st_V2": "ok",
+   "dE_V1": 16.952345045229396,
+   "yrs_V1": 1.1083179444748024,
+   "st_V1": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.05,
+   "tag": "robustness",
+   "v_name": "2023-26 linear",
+   "v": 15.295561287029951,
+   "mu_S": 0.71,
+   "M": "0",
+   "dE_V2": 42.19005068251597,
+   "yrs_V2": 2.7583198740337505,
+   "st_V2": "ok",
+   "dE_V1": 0.30591122574059904,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.05,
+   "tag": "robustness",
+   "v_name": "2023-26 linear",
+   "v": 15.295561287029951,
+   "mu_S": 0.71,
+   "M": "S0",
+   "dE_V2": 45.15488839971808,
+   "yrs_V2": 2.95215635126824,
+   "st_V2": "ok",
+   "dE_V1": 17.46148176049724,
+   "yrs_V1": 1.1416045108003918,
+   "st_V1": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.05,
+   "tag": "robustness",
+   "v_name": "2024-26 linear",
+   "v": 17.01277817723888,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 40.378003003608725,
+   "yrs_V2": 2.3733926689075275,
+   "st_V2": "ok",
+   "dE_V1": 0.3402555635447776,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.05,
+   "tag": "robustness",
+   "v_name": "2024-26 linear",
+   "v": 17.01277817723888,
+   "mu_S": 0.45,
+   "M": "S0",
+   "dE_V2": 43.33405947501143,
+   "yrs_V2": 2.547147739396695,
+   "st_V2": "ok",
+   "dE_V1": 16.68925204509924,
+   "yrs_V1": 0.9809833450616268,
+   "st_V1": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.05,
+   "tag": "robustness",
+   "v_name": "2024-26 linear",
+   "v": 17.01277817723888,
+   "mu_S": 0.71,
+   "M": "0",
+   "dE_V2": 41.14429502444559,
+   "yrs_V2": 2.418434813867842,
+   "st_V2": "ok",
+   "dE_V1": 0.3402555635447776,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.05,
+   "tag": "robustness",
+   "v_name": "2024-26 linear",
+   "v": 17.01277817723888,
+   "mu_S": 0.71,
+   "M": "S0",
+   "dE_V2": 44.14063918651919,
+   "yrs_V2": 2.5945579685259306,
+   "st_V2": "ok",
+   "dE_V1": 17.05364717815874,
+   "yrs_V1": 1.0024022532060366,
+   "st_V1": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.05,
+   "tag": "robustness",
+   "v_name": "last 12 months",
+   "v": 15.97399999999999,
+   "mu_S": 0.45,
+   "M": "0",
+   "dE_V2": 40.76543656622299,
+   "yrs_V2": 2.551986763880244,
+   "st_V2": "ok",
+   "dE_V1": 0.3194799999999998,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.05,
+   "tag": "robustness",
+   "v_name": "last 12 months",
+   "v": 15.97399999999999,
+   "mu_S": 0.45,
+   "M": "S0",
+   "dE_V2": 43.68885674654508,
+   "yrs_V2": 2.7349979182762683,
+   "st_V2": "ok",
+   "dE_V1": 16.83718977562125,
+   "yrs_V1": 1.0540371713798211,
+   "st_V1": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.05,
+   "tag": "robustness",
+   "v_name": "last 12 months",
+   "v": 15.97399999999999,
+   "mu_S": 0.71,
+   "M": "0",
+   "dE_V2": 41.72603242873963,
+   "yrs_V2": 2.612121724598701,
+   "st_V2": "ok",
+   "dE_V1": 0.3194799999999998,
+   "yrs_V1": 0.02,
+   "st_V1": "at_zero"
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "theta_E": 0.05,
+   "tag": "robustness",
+   "v_name": "last 12 months",
+   "v": 15.97399999999999,
+   "mu_S": 0.71,
+   "M": "S0",
+   "dE_V2": 44.70264437466744,
+   "yrs_V2": 2.7984627754267857,
+   "st_V2": "ok",
+   "dE_V1": 17.281016428136216,
+   "yrs_V1": 1.08182148667436,
+   "st_V1": "ok"
+  }
+ ],
+ "C": [
+  {
+   "lab": "Anthropic",
+   "growth_from": "FY2025 \u2192 9M_2026",
+   "g_rev": 2.5976329287273576,
+   "mu_S": 0.45,
+   "years": 0.7160302231666666,
+   "status": "ok",
+   "eci_equiv": 10.952084161811483
+  },
+  {
+   "lab": "Anthropic",
+   "growth_from": "FY2025 \u2192 9M_2026",
+   "g_rev": 2.5976329287273576,
+   "mu_S": 0.71,
+   "years": 0.7167214751998412,
+   "status": "ok",
+   "eci_equiv": 10.962657249649688
+  },
+  {
+   "lab": "Anthropic",
+   "growth_from": "Q1_2026 \u2192 Q2_2026",
+   "g_rev": 3.6381539353764563,
+   "mu_S": 0.45,
+   "years": 0.5063319418061671,
+   "status": "ok",
+   "eci_equiv": 7.744631247477112
+  },
+  {
+   "lab": "Anthropic",
+   "growth_from": "Q1_2026 \u2192 Q2_2026",
+   "g_rev": 3.6381539353764563,
+   "mu_S": 0.71,
+   "years": 0.5065604273208042,
+   "status": "ok",
+   "eci_equiv": 7.748126061669442
+  },
+  {
+   "lab": "Anthropic",
+   "growth_from": "Q2_2026 \u2192 Q3_2026",
+   "g_rev": 1.5236811360092377,
+   "mu_S": 0.45,
+   "years": 1.2520418006169733,
+   "status": "ok",
+   "eci_equiv": 19.15068209526025
+  },
+  {
+   "lab": "Anthropic",
+   "growth_from": "Q2_2026 \u2192 Q3_2026",
+   "g_rev": 1.5236811360092377,
+   "mu_S": 0.71,
+   "years": 1.256453449552759,
+   "status": "ok",
+   "eci_equiv": 19.218160741934422
+  },
+  {
+   "lab": "Anthropic",
+   "growth_from": "Q1_2026 \u2192 Q3_2026",
+   "g_rev": 2.5809175356928473,
+   "mu_S": 0.45,
+   "years": 0.7208279764053329,
+   "status": "ok",
+   "eci_equiv": 11.02546849051355
+  },
+  {
+   "lab": "Anthropic",
+   "growth_from": "Q1_2026 \u2192 Q3_2026",
+   "g_rev": 2.5809175356928473,
+   "mu_S": 0.71,
+   "years": 0.7215343136106138,
+   "status": "ok",
+   "eci_equiv": 11.036272314526233
+  },
+  {
+   "lab": "OpenAI",
+   "growth_from": "projection 2026\u21922030; o = low burn (25bn)",
+   "g_rev": 0.5721001145005223,
+   "mu_S": 0.45,
+   "years": 8.58525460526566,
+   "status": "ok",
+   "eci_equiv": 131.31628797959704
+  },
+  {
+   "lab": "OpenAI",
+   "growth_from": "projection 2026\u21922030; o = low burn (25bn)",
+   "g_rev": 0.5721001145005223,
+   "mu_S": 0.71,
+   "years": Infinity,
+   "status": "unreachable",
+   "eci_equiv": Infinity
+  },
+  {
+   "lab": "OpenAI",
+   "growth_from": "projection 2026\u21922030; o = Anthropic proxy",
+   "g_rev": 0.5721001145005223,
+   "mu_S": 0.45,
+   "years": Infinity,
+   "status": "unreachable",
+   "eci_equiv": Infinity
+  },
+  {
+   "lab": "OpenAI",
+   "growth_from": "projection 2026\u21922030; o = Anthropic proxy",
+   "g_rev": 0.5721001145005223,
+   "mu_S": 0.71,
+   "years": Infinity,
+   "status": "unreachable",
+   "eci_equiv": Infinity
+  },
+  {
+   "lab": "OpenAI",
+   "growth_from": "projection 2026\u21922030; o = high burn (45bn)",
+   "g_rev": 0.5721001145005223,
+   "mu_S": 0.45,
+   "years": Infinity,
+   "status": "unreachable",
+   "eci_equiv": Infinity
+  },
+  {
+   "lab": "OpenAI",
+   "growth_from": "projection 2026\u21922030; o = high burn (45bn)",
+   "g_rev": 0.5721001145005223,
+   "mu_S": 0.71,
+   "years": Infinity,
+   "status": "unreachable",
+   "eci_equiv": Infinity
+  }
+ ],
+ "check": [
+  {
+   "window": "FY2025 \u2192 9M_2026",
+   "theta_E": 0.14867012473081734,
+   "implied_R_now": 201.33256214634503
+  },
+  {
+   "window": "Q1_2026 \u2192 Q2_2026",
+   "theta_E": 0.16910928321393978,
+   "implied_R_now": 259.51953063853944
+  },
+  {
+   "window": "Q2_2026 \u2192 Q3_2026",
+   "theta_E": 0.22070735777794873,
+   "implied_R_now": 438.8248512687693
+  },
+  {
+   "window": "Q1_2026 \u2192 Q3_2026",
+   "theta_E": 0.18164440867299284,
+   "implied_R_now": 315.3325549655045
+  }
+ ],
+ "run_rate": [
+  65.0,
+  80.0
+ ],
+ "flags": [
+  [
+   "Anthropic",
+   "quarterly revenue",
+   "Q2 = 11.6 from the operating_income row note; Q1 = H1 \u2212 Q2 = 4.686; Q3 = 9M \u2212 H1 = 16.956 (derived from filing figures read via secondary sources)"
+  ],
+  [
+   "Anthropic",
+   "cost structure (m, o, training share)",
+   "PRIMARY FILING, 9M_2026: gross margin m = 1 \u2212 cost of revenue/revenue = 0.855; non-inference compute (compute & infrastructure \u2212 cost of revenue) = 0.421 of revenue; other operating expenses o = 0.472. Together they reproduce the reported 9M operating margin m \u2212 s \u2212 o = -0.038 (operating loss 1.26bn on 33.2bn). Includes stock-based compensation"
+  ],
+  [
+   "Anthropic",
+   "revenue today and training spend",
+   "Q3_2026 = 9M (filing) \u2212 H1 (S-1 via secondary): revenue 16.956 \u2192 \u00d74 = 67.8bn; non-inference compute 7.431 \u2192 \u00d74 = 29.7bn. Same quarter for both, fixing an earlier mismatch (Q3 revenue with H1 training). Revenue lies inside the press run-rate band (validation only)"
+  ],
+  [
+   "OpenAI",
+   "all inputs",
+   "press-reported (med): FY2026 revenue PROJECTION, FY2025 adjusted gross margin, FY2026 training PLAN, cash burn"
+  ],
+  [
+   "OpenAI",
+   "opex share o",
+   "no OpenAI opex figure; results reported CONDITIONALLY on o \u2208 {low-burn-implied, Anthropic proxy, high-burn-implied}. With o \u2265 m extra revenue loses money and no capability path reaches the valuation, by construction"
+  ],
+  [
+   "Anthropic",
+   "market value",
+   "financials.csv market_cap band (press/quote sites); EV = equity value (no net cash in data)"
+  ],
+  [
+   "OpenAI",
+   "market value",
+   "private valuation 852bn (press); default \u00b125% band"
+  ],
+  [
+   "OpenAI",
+   "cash burn 25bn",
+   "the 25bn figure is the EARLIER forecast in financials.csv, superseded by 45bn; the only reachable OpenAI case rests on it. OpenAI's margin is FY2025 while revenue, training and burn are FY2026"
+  ]
+ ],
+ "V1": [
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "delta": "price decay (1.79)",
+   "mu_S": 0.45,
+   "theta_BE": 0.030647003163825702,
+   "status": "ok",
+   "npv_defence": -2388.2161052337924
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "delta": "price decay (1.79)",
+   "mu_S": 0.71,
+   "theta_BE": 0.047472967794159035,
+   "status": "ok",
+   "npv_defence": -19792.398268089128
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "delta": "lab-level catch-up (2.25)",
+   "mu_S": 0.45,
+   "theta_BE": 0.030637912742931137,
+   "status": "ok",
+   "npv_defence": -2385.5637820611228
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "delta": "lab-level catch-up (2.25)",
+   "mu_S": 0.71,
+   "theta_BE": 0.0474719327299884,
+   "status": "ok",
+   "npv_defence": -19789.745944916463
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "delta": "usage decay (5.88)",
+   "mu_S": 0.45,
+   "theta_BE": 0.03061498885667273,
+   "status": "ok",
+   "npv_defence": -2378.888571047091
+  },
+  {
+   "lab": "Anthropic",
+   "opex": "calibrated",
+   "delta": "usage decay (5.88)",
+   "mu_S": 0.71,
+   "theta_BE": 0.047469327111234735,
+   "status": "ok",
+   "npv_defence": -19783.070733902427
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "low burn (25bn)",
+   "delta": "price decay (1.79)",
+   "mu_S": 0.45,
+   "theta_BE": 0.04247255940287875,
+   "status": "ok",
+   "npv_defence": -1863.7488660617855
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "low burn (25bn)",
+   "delta": "price decay (1.79)",
+   "mu_S": 0.71,
+   "theta_BE": 0.05818519177560226,
+   "status": "ok",
+   "npv_defence": -14147.112602537227
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "low burn (25bn)",
+   "delta": "lab-level catch-up (2.25)",
+   "mu_S": 0.45,
+   "theta_BE": 0.042469636581497716,
+   "status": "ok",
+   "npv_defence": -1863.0671379994392
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "low burn (25bn)",
+   "delta": "lab-level catch-up (2.25)",
+   "mu_S": 0.71,
+   "theta_BE": 0.058184827891954796,
+   "status": "ok",
+   "npv_defence": -14146.430874474883
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "low burn (25bn)",
+   "delta": "usage decay (5.88)",
+   "mu_S": 0.45,
+   "theta_BE": 0.0424621446225477,
+   "status": "ok",
+   "npv_defence": -1861.3208666189248
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "low burn (25bn)",
+   "delta": "usage decay (5.88)",
+   "mu_S": 0.71,
+   "theta_BE": 0.058183895708940864,
+   "status": "ok",
+   "npv_defence": -14144.684603094369
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "Anthropic proxy",
+   "delta": "price decay (1.79)",
+   "mu_S": 0.45,
+   "theta_BE": Infinity,
+   "status": "never",
+   "npv_defence": -1917.657831447273
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "Anthropic proxy",
+   "delta": "price decay (1.79)",
+   "mu_S": 0.71,
+   "theta_BE": Infinity,
+   "status": "never",
+   "npv_defence": -14201.021567922717
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "Anthropic proxy",
+   "delta": "lab-level catch-up (2.25)",
+   "mu_S": 0.45,
+   "theta_BE": Infinity,
+   "status": "never",
+   "npv_defence": -1918.1491657648753
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "Anthropic proxy",
+   "delta": "lab-level catch-up (2.25)",
+   "mu_S": 0.71,
+   "theta_BE": Infinity,
+   "status": "never",
+   "npv_defence": -14201.51290224032
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "Anthropic proxy",
+   "delta": "usage decay (5.88)",
+   "mu_S": 0.45,
+   "theta_BE": Infinity,
+   "status": "never",
+   "npv_defence": -1919.4077366004954
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "Anthropic proxy",
+   "delta": "usage decay (5.88)",
+   "mu_S": 0.71,
+   "theta_BE": Infinity,
+   "status": "never",
+   "npv_defence": -14202.771473075938
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "high burn (45bn)",
+   "delta": "price decay (1.79)",
+   "mu_S": 0.45,
+   "theta_BE": Infinity,
+   "status": "never",
+   "npv_defence": -1953.2612279995892
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "high burn (45bn)",
+   "delta": "price decay (1.79)",
+   "mu_S": 0.71,
+   "theta_BE": Infinity,
+   "status": "never",
+   "npv_defence": -14236.624964475033
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "high burn (45bn)",
+   "delta": "lab-level catch-up (2.25)",
+   "mu_S": 0.45,
+   "theta_BE": Infinity,
+   "status": "never",
+   "npv_defence": -1954.527294401089
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "high burn (45bn)",
+   "delta": "lab-level catch-up (2.25)",
+   "mu_S": 0.71,
+   "theta_BE": Infinity,
+   "status": "never",
+   "npv_defence": -14237.891030876533
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "high burn (45bn)",
+   "delta": "usage decay (5.88)",
+   "mu_S": 0.45,
+   "theta_BE": Infinity,
+   "status": "never",
+   "npv_defence": -1957.7703698220448
+  },
+  {
+   "lab": "OpenAI",
+   "opex": "high burn (45bn)",
+   "delta": "usage decay (5.88)",
+   "mu_S": 0.71,
+   "theta_BE": Infinity,
+   "status": "never",
+   "npv_defence": -14241.134106297488
+  }
+ ],
+ "sens": [
+  {
+   "theta_E": 0.037403015408505554,
+   "change": "base",
+   "dE": 58.6613743039207,
+   "years": 3.835189386195543,
+   "status": "ok",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.037403015408505554,
+   "change": "r = 0.08",
+   "dE": 45.74858931669208,
+   "years": 2.9909715935357752,
+   "status": "ok",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.037403015408505554,
+   "change": "r = 0.15",
+   "dE": 74.14107744893438,
+   "years": 4.847228294381271,
+   "status": "ok",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.037403015408505554,
+   "change": "\u03bc_S = 0.71",
+   "dE": 64.65523403919642,
+   "years": 4.227058610397094,
+   "status": "ok",
+   "exit": 12.8
+  },
+  {
+   "theta_E": 0.037403015408505554,
+   "change": "maintenance M = S0",
+   "dE": 62.29626003320263,
+   "years": 4.072832559994216,
+   "status": "ok",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.037403015408505554,
+   "change": "v = 17.0",
+   "dE": 56.98540699848,
+   "years": 3.34956503898463,
+   "status": "ok",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.037403015408505554,
+   "change": "market value low (1.27tn)",
+   "dE": 54.87535178999903,
+   "years": 3.5876651245568363,
+   "status": "ok",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.037403015408505554,
+   "change": "market value high (1.72tn)",
+   "dE": 64.54943347720406,
+   "years": 4.220141534259321,
+   "status": "ok",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.037403015408505554,
+   "change": "training spend \u00d7 0.75 (part of non-inference compute is not training)",
+   "dE": 57.37785943169614,
+   "years": 3.7512751807513176,
+   "status": "ok",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.037403015408505554,
+   "change": "training spend \u00d7 0.5 (part of non-inference compute is not training)",
+   "dE": 56.14276224729531,
+   "years": 3.670526448408416,
+   "status": "ok",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.037403015408505554,
+   "change": "training spend at 9M-average level (9M share \u00d7 Q3 revenue)",
+   "dE": 58.456370515224116,
+   "years": 3.821786557436952,
+   "status": "ok",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.037403015408505554,
+   "change": "only this lab stops: tail decays at \u03b4_lab = 2.25",
+   "dE": 122.64088089092881,
+   "years": 8.018069987070273,
+   "status": "ok",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.037403015408505554,
+   "change": "only this lab stops: tail decays at \u03b4 = 0.5",
+   "dE": 103.86192064190794,
+   "years": 6.790330782432866,
+   "status": "ok",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.037403015408505554,
+   "change": "revenue aged from mid-Aug to today at \u03b8_E",
+   "dE": 47.17954034777619,
+   "years": 3.0845249456639836,
+   "status": "ok",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.02,
+   "change": "base",
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.02,
+   "change": "r = 0.08",
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.02,
+   "change": "r = 0.15",
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.02,
+   "change": "\u03bc_S = 0.71",
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.02,
+   "change": "maintenance M = S0",
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.02,
+   "change": "v = 17.0",
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.02,
+   "change": "market value low (1.27tn)",
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.02,
+   "change": "market value high (1.72tn)",
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.02,
+   "change": "training spend \u00d7 0.75 (part of non-inference compute is not training)",
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.02,
+   "change": "training spend \u00d7 0.5 (part of non-inference compute is not training)",
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.02,
+   "change": "training spend at 9M-average level (9M share \u00d7 Q3 revenue)",
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.02,
+   "change": "only this lab stops: tail decays at \u03b4_lab = 2.25",
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.02,
+   "change": "only this lab stops: tail decays at \u03b4 = 0.5",
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "exit": Infinity
+  },
+  {
+   "theta_E": 0.02,
+   "change": "revenue aged from mid-Aug to today at \u03b8_E",
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "exit": Infinity
+  }
+ ],
+ "check2": [
+  {
+   "window": "FY2025 \u2192 9M_2026",
+   "date": "2026-07-31",
+   "extrapolated": 57.23747399440484,
+   "reported": 65.0,
+   "source": "Reuters via Bloomberg Gov, med"
+  },
+  {
+   "window": "FY2025 \u2192 9M_2026",
+   "date": "2026-10-31",
+   "extrapolated": 123.76706699049639,
+   "reported": 80.0,
+   "source": "Sacra estimate, low"
+  },
+  {
+   "window": "Q1_2026 \u2192 Q2_2026",
+   "date": "2026-07-31",
+   "extrapolated": 62.064081655335734,
+   "reported": 65.0,
+   "source": "Reuters via Bloomberg Gov, med"
+  },
+  {
+   "window": "Q1_2026 \u2192 Q2_2026",
+   "date": "2026-10-31",
+   "extrapolated": 149.21428081456438,
+   "reported": 80.0,
+   "source": "Sacra estimate, low"
+  },
+  {
+   "window": "Q2_2026 \u2192 Q3_2026",
+   "date": "2026-10-31",
+   "extrapolated": 213.1050789187862,
+   "reported": 80.0,
+   "source": "Sacra estimate, low"
+  },
+  {
+   "window": "Q1_2026 \u2192 Q3_2026",
+   "date": "2026-10-31",
+   "extrapolated": 174.0173839149488,
+   "reported": 80.0,
+   "source": "Sacra estimate, low"
+  }
+ ],
+ "mu_sweep": [
+  {
+   "mu_S": 0.4,
+   "dE": 122.48629637541413,
+   "years": 8.007963491949642,
+   "status": "ok",
+   "ratio": 0.02615137767707712
+  },
+  {
+   "mu_S": 0.45,
+   "dE": 131.31628797959704,
+   "years": 8.58525460526566,
+   "status": "ok",
+   "ratio": 0.029420299886711757
+  },
+  {
+   "mu_S": 0.5,
+   "dE": 148.7996996179089,
+   "years": 9.728292857358909,
+   "status": "ok",
+   "ratio": 0.03268922209634639
+  },
+  {
+   "mu_S": 0.55,
+   "dE": 227.82400085505566,
+   "years": 14.894778725658252,
+   "status": "ok",
+   "ratio": 0.03595814430598104
+  },
+  {
+   "mu_S": 0.6,
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "ratio": 0.03922706651561567
+  },
+  {
+   "mu_S": 0.71,
+   "dE": Infinity,
+   "years": Infinity,
+   "status": "unreachable",
+   "ratio": 0.04641869537681188
+  }
+ ],
+ "V1h": [
+  {
+   "lab": "Anthropic",
+   "H": 5,
+   "delta": "0 (keeps all revenue)",
+   "theta_BE": 0.03664908016667191,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "H": 5,
+   "delta": "1.79",
+   "theta_BE": 0.03284389696403084,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "H": 5,
+   "delta": "2.25",
+   "theta_BE": 0.03271201902947425,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "H": 5,
+   "delta": "5.88",
+   "theta_BE": 0.03237634084344014,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "H": 5,
+   "delta": "\u221e (instant exit)",
+   "theta_BE": 0.032155554993324426,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "H": 10,
+   "delta": "0 (keeps all revenue)",
+   "theta_BE": 0.031125458021470008,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "H": 10,
+   "delta": "1.79",
+   "theta_BE": 0.030647030614864665,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "H": 10,
+   "delta": "2.25",
+   "theta_BE": 0.030637912742931137,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "H": 10,
+   "delta": "5.88",
+   "theta_BE": 0.030614979260520002,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "H": 10,
+   "delta": "\u221e (instant exit)",
+   "theta_BE": 0.030600157792393057,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "H": 15,
+   "delta": "0 (keeps all revenue)",
+   "theta_BE": 0.030212315743402107,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "H": 15,
+   "delta": "1.79",
+   "theta_BE": 0.03014634501417094,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "H": 15,
+   "delta": "2.25",
+   "theta_BE": 0.030145347987826913,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "H": 15,
+   "delta": "5.88",
+   "theta_BE": 0.03014284440190118,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "H": 15,
+   "delta": "\u221e (instant exit)",
+   "theta_BE": 0.030141235570736433,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 5,
+   "delta": "0 (keeps all revenue)",
+   "theta_BE": 0.05934352849555531,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 5,
+   "delta": "1.79",
+   "theta_BE": 0.05839388299244325,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 5,
+   "delta": "2.25",
+   "theta_BE": 0.05836122833133153,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 5,
+   "delta": "5.88",
+   "theta_BE": 0.05827747093705264,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 5,
+   "delta": "\u221e (instant exit)",
+   "theta_BE": 0.05822187548784456,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 10,
+   "delta": "0 (keeps all revenue)",
+   "theta_BE": 0.042605701044962904,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 10,
+   "delta": "1.79",
+   "theta_BE": 0.04247256818844551,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 10,
+   "delta": "2.25",
+   "theta_BE": 0.042469636581497716,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 10,
+   "delta": "5.88",
+   "theta_BE": 0.042462141449374116,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 10,
+   "delta": "\u221e (instant exit)",
+   "theta_BE": 0.04245720276721869,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 15,
+   "delta": "0 (keeps all revenue)",
+   "theta_BE": 0.03757663095416938,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 15,
+   "delta": "1.79",
+   "theta_BE": 0.037554466997990574,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 15,
+   "delta": "2.25",
+   "theta_BE": 0.03755404730183,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 15,
+   "delta": "5.88",
+   "theta_BE": 0.037552974850707396,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "H": 15,
+   "delta": "\u221e (instant exit)",
+   "theta_BE": 0.03755227129832156,
+   "status": "ok"
+  }
+ ],
+ "matched": [
+  {
+   "lab": "Anthropic",
+   "change": "base (own discount rate)",
+   "dE": 58.6613743039207,
+   "years": 3.835189386195543,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "change": "common r = 0.11",
+   "dE": 58.6613743039207,
+   "years": 3.835189386195543,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "change": "r = 0.08",
+   "dE": 45.74858931669208,
+   "years": 2.9909715935357752,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "change": "market value low",
+   "dE": 54.87535178999903,
+   "years": 3.5876651245568363,
+   "status": "ok"
+  },
+  {
+   "lab": "Anthropic",
+   "change": "only this lab stops (\u03b4_lab = 2.25)",
+   "dE": 122.64088089092881,
+   "years": 8.018069987070273,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "change": "base (own discount rate)",
+   "dE": 131.31628797959704,
+   "years": 8.58525460526566,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "change": "common r = 0.11",
+   "dE": 100.86275795009733,
+   "years": 6.594250191761519,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "change": "r = 0.08",
+   "dE": 81.52190018825996,
+   "years": 5.329775001940426,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "change": "market value low",
+   "dE": 123.51919551886988,
+   "years": 8.075492830956744,
+   "status": "ok"
+  },
+  {
+   "lab": "OpenAI",
+   "change": "only this lab stops (\u03b4_lab = 2.25)",
+   "dE": 225.96651436625132,
+   "years": 14.773339148911276,
+   "status": "ok"
+  }
+ ],
+ "tail_sweep": [
+  {
+   "delta": 0.5,
+   "dE": 103.86192064190794
+  },
+  {
+   "delta": 1.79,
+   "dE": 120.64906303401327
+  },
+  {
+   "delta": 2.2488389684410515,
+   "dE": 122.64088089092881
+  },
+  {
+   "delta": 3.15,
+   "dE": 125.05360743758787
+  },
+  {
+   "delta": 5.88,
+   "dE": 128.14089095825358
+  },
+  {
+   "delta": 1000000.0,
+   "dE": 132.1736085637376
+  }
+ ],
+ "qreg": {
+  "all 7 quarters (2025Q1\u20132026Q3)": {
+   "n": 7,
+   "theta": 0.16553428576130014,
+   "se": 0.004116694340759729
+  },
+  "2026 quarters only": {
+   "n": 3,
+   "theta": 0.17702901415356725,
+   "se": 0.011001252337338157
+  },
+  "2025 quarters only": {
+   "n": 4,
+   "theta": 0.15475103824653663,
+   "se": 0.012540173729381758
+  }
+ },
+ "quarters": [
+  {
+   "q": "Q1_2025",
+   "date": "2025-02-14",
+   "R": 1.504,
+   "E": 141.17
+  },
+  {
+   "q": "Q2_2025",
+   "date": "2025-05-16",
+   "R": 3.148,
+   "E": 147.03
+  },
+  {
+   "q": "Q3_2025",
+   "date": "2025-08-15",
+   "R": 5.528,
+   "E": 150.0
+  },
+  {
+   "q": "Q4_2025",
+   "date": "2025-11-15",
+   "R": 8.16,
+   "E": 151.994
+  },
+  {
+   "q": "Q1_2026",
+   "date": "2026-02-14",
+   "R": 18.924,
+   "E": 157.33
+  },
+  {
+   "q": "Q2_2026",
+   "date": "2026-05-16",
+   "R": 46.22,
+   "E": 162.69
+  },
+  {
+   "q": "Q3_2026",
+   "date": "2026-08-15",
+   "R": 67.824,
+   "E": 164.41
+  }
+ ],
+ "commit_check": {
+  "committed_before_2031": 451.6,
+  "total_commitments": 900.9,
+  "model_training_to_2031": 344.482210201904,
+  "model_inference_to_2031": 157.94314453101717
+ }
+}

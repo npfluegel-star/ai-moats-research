@@ -1,0 +1,211 @@
+{
+ "stop": false,
+ "checks": {
+  "gordon_via_value": true,
+  "hand_2yr": true,
+  "identity_S0": true,
+  "S1_zero_via_var": true,
+  "independent_behind_fade_shift": true,
+  "monotone_pi": true
+ },
+ "survival_by_year": {
+  "primary|0.5": [
+   0.468,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "primary|0.9": [
+   0.393,
+   0.131,
+   0.131,
+   0.131,
+   0.131,
+   0.131,
+   0.131,
+   0.131,
+   0.131,
+   0.131
+  ],
+  "price only|0.5": [
+   0.685,
+   0.418,
+   0.418,
+   0.359,
+   0.239,
+   0.239,
+   0.239,
+   0.239,
+   0.239,
+   0.239
+  ],
+  "price only|0.9": [
+   0.67,
+   0.357,
+   0.357,
+   0.357,
+   0.357,
+   0.357,
+   0.357,
+   0.357,
+   0.357,
+   0.357
+  ]
+ },
+ "headline": {
+  "thin wrapper": {
+   "pi": 0.6,
+   "var_mid": 0.5954285444073754,
+   "var_range": [
+    0.37755977438490806,
+    0.5983961675769207
+   ],
+   "var_range_retain50": [
+    0.1887798871924542,
+    0.29919808378846036
+   ]
+  },
+  "workflow product": {
+   "pi": 0.25,
+   "var_mid": 0.24371654131632195,
+   "var_range": [
+    0.15273028172904995,
+    0.24726361752950157
+   ],
+   "var_range_retain50": [
+    0.07636514086452484,
+    0.12363180876475073
+   ]
+  },
+  "outcome-priced service": {
+   "pi": 0.15,
+   "var_mid": 0.14656981936838848,
+   "var_range": [
+    0.0918699101747252,
+    0.1485599568263806
+   ],
+   "var_range_retain50": [
+    0.045934955087362526,
+    0.07427997841319035
+   ]
+  }
+ },
+ "identity": {
+  "var_per_pi_base": [
+   0.6109211269161993,
+   0.997326945961535
+  ],
+  "max_spread_across_pi": 3.3306690738754696e-15,
+  "by_curve": {
+   "price only|0.5": {
+    "median": 0.7209214537268063,
+    "range": [
+     0.6662315594457511,
+     0.7539837951628543
+    ],
+    "S_tail": 0.23906989928633357
+   },
+   "price only|0.9": {
+    "median": 0.6302904904785372,
+    "range": [
+     0.6109211269161993,
+     0.6411147505216419
+    ],
+    "S_tail": 0.35710144927536247
+   },
+   "primary|0.5": {
+    "median": 0.981106613677122,
+    "range": [
+     0.9520813027674038,
+     0.997326945961535
+    ],
+    "S_tail": 0.0
+   },
+   "primary|0.9": {
+    "median": 0.8583161306539261,
+    "range": [
+     0.8420621192729422,
+     0.8673994257949933
+    ],
+    "S_tail": 0.13110367892976593
+   }
+  },
+  "terminal_share_range": [
+   0.24984022902728434,
+   0.889879496183418
+  ]
+ },
+ "running_behind": {
+  "thin wrapper": {
+   "carry (low bound)": {
+    "saving": 0.27553863557088387,
+    "kept_shifted_S": 0.23383667272452993,
+    "kept_no_premium": 0.22380511420873095,
+    "passed_on": 0.0
+   },
+   "calendar (headline)": {
+    "saving": 0.6085988910518645,
+    "kept_shifted_S": 0.5243793792249409,
+    "kept_no_premium": 0.507990317728386,
+    "passed_on": 0.0
+   },
+   "new lows (inflated upper bound)": {
+    "saving": 0.8434724610905895,
+    "kept_shifted_S": 0.7292696403757852,
+    "kept_no_premium": 0.7083972777436274,
+    "passed_on": 0.0
+   }
+  },
+  "workflow product": {
+   "carry (low bound)": {
+    "saving": 0.27553863557088387,
+    "kept_shifted_S": 0.08775751766792445,
+    "kept_no_premium": 0.08360417720684384,
+    "passed_on": 0.0
+   },
+   "calendar (headline)": {
+    "saving": 0.6085988910518645,
+    "kept_shifted_S": 0.19963684248401595,
+    "kept_no_premium": 0.19470440738238282,
+    "passed_on": 0.0
+   },
+   "new lows (inflated upper bound)": {
+    "saving": 0.8434724610905895,
+    "kept_shifted_S": 0.27853396695517063,
+    "kept_no_premium": 0.2730521155343785,
+    "passed_on": 0.0
+   }
+  },
+  "outcome-priced service": {
+   "carry (low bound)": {
+    "saving": 0.27553863557088387,
+    "kept_shifted_S": 0.12412746867351339,
+    "kept_no_premium": 0.12196232303781779,
+    "passed_on": 0.0
+   },
+   "calendar (headline)": {
+    "saving": 0.6085988910518645,
+    "kept_shifted_S": 0.27697442763841906,
+    "kept_no_premium": 0.27424393342098063,
+    "passed_on": 0.0
+   },
+   "new lows (inflated upper bound)": {
+    "saving": 0.8434724610905895,
+    "kept_shifted_S": 0.38476186348784597,
+    "kept_no_premium": 0.3816326863368388,
+    "passed_on": 0.0
+   }
+  }
+ },
+ "deltas": {
+  "carry (low bound)": 0.552560307194294,
+  "calendar (headline)": 1.6080383841226071,
+  "new lows (inflated upper bound)": 3.1791828291602
+ }
+}

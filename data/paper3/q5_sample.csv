@@ -1,0 +1,45 @@
+cik,name,n_hits,queries,sic,sic_desc,sic_num,excluded
+1131903,SPECTRAL CAPITAL Corp  (FCCN)  (CIK 0001131903),4,1,7374,Services-Computer Processing & Data Preparation,7374,compute/infrastructure provider or model lab (seller of compute/models)
+1173489,CEVA INC  (CEVA)  (CIK 0001173489),1,1,7370,"Services-Computer Programming, Data Processing, Etc.",7370,
+1181412,SPACE EXPLORATION TECHNOLOGIES CORP  (SPCX)  (CIK 0001181412),3,1,7370,"Services-Computer Programming, Data Processing, Etc.",7370,compute/infrastructure provider or model lab (seller of compute/models)
+1261333,"DOCUSIGN, INC.  (DOCU)  (CIK 0001261333)",4,1,7372,Services-Prepackaged Software,7372,
+1280263,AMBARELLA INC  (AMBA)  (CIK 0001280263),2,1,3674,Semiconductors & Related Devices,3674,chip/hardware maker (SIC 3500-3699)
+1327567,Palo Alto Networks Inc  (PANW)  (CIK 0001327567),1,1,3577,"Computer Peripheral Equipment, NEC",3577,chip/hardware maker (SIC 3500-3699)
+1422930,"PubMatic, Inc.  (PUBM)  (CIK 0001422930)",1,1,7370,"Services-Computer Programming, Data Processing, Etc.",7370,
+1441683,APPIAN CORP  (APPN)  (CIK 0001441683),2,1,7372,Services-Prepackaged Software,7372,
+1462056,"Backblaze, Inc.  (BLZE)  (CIK 0001462056)",1,1,7372,Services-Prepackaged Software,7372,
+1473334,XMax Inc.  (XMAX)  (CIK 0001473334),2,1,7370,"Services-Computer Programming, Data Processing, Etc.",7370,compute/infrastructure provider or model lab (seller of compute/models)
+1474432,"Everpure, Inc.  (P)  (CIK 0001474432)",1,1,3572,Computer Storage Devices,3572,chip/hardware maker (SIC 3500-3699)
+1505952,"DOMO, INC.  (DOMO)  (CIK 0001505952)",1,1,7372,Services-Prepackaged Software,7372,
+1516513,"Doximity, Inc.  (DOCS)  (CIK 0001516513)",3,1,7371,Services-Computer Programming Services,7371,
+1569345,"Sprinklr, Inc.  (CXM)  (CIK 0001569345)",1,1,7372,Services-Prepackaged Software,7372,
+1577526,"C3.ai, Inc.  (AI)  (CIK 0001577526)",1,1,7372,Services-Prepackaged Software,7372,
+1579878,"Figma, Inc.  (FIG)  (CIK 0001579878)",3,1,7372,Services-Prepackaged Software,7372,
+1601830,"RECURSION PHARMACEUTICALS, INC.  (RXRX)  (CIK 0001601830)",2,1,2836,"Biological Products, (No Diagnostic Substances)",2836,
+1611115,"Omada Health, Inc.  (OMDA)  (CIK 0001611115)",4,1,8000,Services-Health Services,8000,
+1615165,"Veritone, Inc.  (VERI)  (CIK 0001615165)",2,1,7374,Services-Computer Processing & Data Preparation,7374,
+1638826,"ServiceTitan, Inc.  (TTAN)  (CIK 0001638826)",3,1,7372,Services-Prepackaged Software,7372,
+1640147,Snowflake Inc.  (SNOW)  (CIK 0001640147),4,1,7372,Services-Prepackaged Software,7372,
+1650372,Atlassian Corp  (TEAM)  (CIK 0001650372),1,1,7372,Services-Prepackaged Software,7372,
+1708055,Ribbon Communications Inc.  (RBBN)  (CIK 0001708055),1,1,7373,Services-Computer Integrated Systems Design,7373,
+1718728,Syntiant Corp.  (CIK 0001718728),2,1,3674,Semiconductors & Related Devices,3674,chip/hardware maker (SIC 3500-3699)
+1720424,HIVE Digital Technologies Ltd.  (HIVE)  (CIK 0001720424),3,1,6199,Finance Services,6199,compute/infrastructure provider or model lab (seller of compute/models)
+1734750,"Corvex, Inc.  (MOVE)  (CIK 0001734750)",4,1,7374,Services-Computer Processing & Data Preparation,7374,compute/infrastructure provider or model lab (seller of compute/models)
+1758009,Quantum Computing Inc.  (QUBT)  (CIK 0001758009),1,1,7372,Services-Prepackaged Software,7372,
+1795586,"Chime Financial, Inc.  (CHYM)  (CIK 0001795586)",6,1,6199,Finance Services,6199,
+1803901,"Talkspace, Inc.  (TALK, TALKW)  (CIK 0001803901)",3,1,8000,Services-Health Services,8000,
+1842566,"Airship AI Holdings, Inc.  (AISP, AISPW)  (CIK 0001842566)",1,1,7372,Services-Prepackaged Software,7372,
+1845022,"Couchbase, Inc.  (BASE)  (CIK 0001845022)",3,1,7372,Services-Prepackaged Software,7372,
+1866692,"Amplitude, Inc.  (AMPL)  (CIK 0001866692)",1,1,7372,Services-Prepackaged Software,7372,
+1879001,Verses AI Inc.  (VRSSF)  (CIK 0001879001),1,1,7370,"Services-Computer Programming, Data Processing, Etc.",7370,
+1907982,D-Wave Quantum Inc.  (QBTS)  (CIK 0001907982),1,1,7374,Services-Computer Processing & Data Preparation,7374,
+1973062,VIDA Global Inc.  (CIK 0001973062),2,1,7372,Services-Prepackaged Software,7372,
+1997859,WEBTOON Entertainment Inc.  (WBTN)  (CIK 0001997859),2,1,2741,Miscellaneous Publishing,2741,
+2021728,Cerebras Systems Inc.  (CIK 0002021728),3,1,3674,Semiconductors & Related Devices,3674,chip/hardware maker (SIC 3500-3699)
+2026353,"Aether Holdings, Inc.  (ATHR)  (CIK 0002026353)",1,1,7372,Services-Prepackaged Software,7372,
+2068385,SharonAI Holdings Inc.  (SHAZ)  (CIK 0002068385),7,1,7374,Services-Computer Processing & Data Preparation,7374,compute/infrastructure provider or model lab (seller of compute/models)
+2109869,"Exascale Labs Holdings Inc.  (XLAB, XLABW)  (CIK 0002109869)",3,1,7372,Services-Prepackaged Software,7372,compute/infrastructure provider or model lab (seller of compute/models)
+746838,UNISYS CORP  (UIS)  (CIK 0000746838),1,1,7373,Services-Computer Integrated Systems Design,7373,
+789019,MICROSOFT CORP  (MSFT)  (CIK 0000789019),2,1,7372,Services-Prepackaged Software,7372,
+833640,POWER INTEGRATIONS INC  (POWI)  (CIK 0000833640),4,1,3674,Semiconductors & Related Devices,3674,chip/hardware maker (SIC 3500-3699)
+855658,LATTICE SEMICONDUCTOR CORP  (LSCC)  (CIK 0000855658),1,1,3674,Semiconductors & Related Devices,3674,chip/hardware maker (SIC 3500-3699)

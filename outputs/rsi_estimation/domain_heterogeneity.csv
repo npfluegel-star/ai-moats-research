@@ -1,0 +1,13 @@
+spec,domain,lam,se,n_benchmarks,benchmarks
+A,coding,0.838080731346366,0.28296772347004,1,aider_polyglot
+A,general reasoning,0.7171639910684068,0.1960078049631275,1,simplebench_external
+A,mathematics,1.0108496714193127,0.0719598746836661,3,frontiermath;math_level_5;otis_mock_aime
+A,scientific reasoning,1.1247150959385903,0.0861703714564914,1,gpqa_diamond
+B,coding,0.3275824986238594,0.5402750238095819,1,aider_polyglot
+B,general reasoning,0.1271438889795156,0.4218163770621475,1,simplebench_external
+B,mathematics,0.36956800431543846,0.20932417912672105,3,frontiermath;math_level_5;otis_mock_aime
+B,scientific reasoning,0.3901889952430881,0.2605158834259754,1,gpqa_diamond
+C,coding,0.1483377005262539,0.2055210504617175,1,aider_polyglot
+C,general reasoning,-0.6966663060990472,1.6917592481426202,1,simplebench_external
+C,mathematics,-0.5371938629627402,0.39927271485587157,3,frontiermath;math_level_5;otis_mock_aime
+C,scientific reasoning,-2.147421434436513,0.3120749281722833,1,gpqa_diamond

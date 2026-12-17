@@ -1,0 +1,501 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage[round, authoryear]{natbib}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{float}
+\usepackage{framed}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsection}{1em}{}
+\onehalfspacing
+\setlength{\parindent}{1.5em}
+\input{generated/numbers}
+\newcommand{\tabin}[1]{{\small\input{generated/#1}}}
+
+\title{Head Start, Not Moat?\\
+\large What Public Data Can and Cannot Say About\\Defensibility in AI Applications}
+\author{Nicholas Fluegel\thanks{Robert Day School of Economics and Finance, Claremont McKenna College. I thank Epoch AI for making its benchmark data publicly available under a CC-BY licence, and the maintainers of the MIT-licensed LiteLLM price registry. All errors are my own.}\\
+\small Robert Day School of Economics and Finance\\
+\small Claremont McKenna College}
+\date{This draft: December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Exclusive access to a newly reached capability level is short-lived. Using only public data, we measure the size and the shelf life of each advantage such a company typically claims, and we mark where public data runs out. A newly reached capability level stays out of reach of open-weight models and of models priced at or below a tenth of the frontier for a median of about \winFifty{} months (benchmark-bootstrap 95\% interval \winFiftyCILo{}--\winFiftyCIHi{}). The estimate is imprecise and definition-sensitive: \winFifty{}--\winFiftyPo{} months across the pre-specified definitions of ``cheap'', \robSinceFifty{} months on levels first reached since price data begin (September 2023), and \robTwentyFifty{}--\robFiveFifty{} months if the price line is moved to 20\% or 5\% (exploratory); \survFiftyMtwelve{} of levels are still exclusive after a year. While it lasts, the lead carries a large list-price premium. A typical third-party agent harness, the software wrapped around a model, is worth only about \harnTyp{} months of model progress over the laboratory's own harness (exploratory), and whether that edge lasts has not been identified from public evaluations. The price of a fixed capability falls about \decCalX{}-fold a year, but the frontier price shows no significant decline, and public gross margins show no detectable overall pass-through. By December 2025 frontier laboratories had at least announced a product in all ten application categories we track (the last, customer support, as a waitlist release). A transparent valuation identity, with illustrative inputs, implies that if a round price assumes a capability premium lasts, most of that premium's value is at risk under the measured decay. Pre-registered follow-up studies find no evidence that better models absorb harness edges (durability is still not identified). They find no detectable margin gain for AI-exposed software firms across \fuFirmsB{} firms, and widespread multi-homing across model vendors. At Anthropic, the implied serving margin rose from \fuGMlo{} to \fuGMhi{}. That pattern is consistent with the laboratory, rather than the application layer, keeping falling unit costs, although it is an accounting reading with five stated confounds. The candidate durable advantages---distribution, proprietary data, contracts---are the ones public data cannot measure; the diligence question is what, if anything, a company locks in while it is ahead.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} AI applications; defensibility; commoditization; price decay; survival analysis; platform entry; venture valuation.\\
+\textbf{JEL Codes:} O33; L13; L86; D43; G24.
+
+\newpage
+\section{Introduction}\label{sec:intro}
+
+Frontier AI laboratories release models whose commercial lead is measured in months. A companion paper \citep{fluegel2026b} documents three features of that market: capability spills over across laboratories at least as strongly as it compounds within them; a frontier model's price premium decays within months; and the price of a fixed capability level falls several-fold a year. Those findings concern the laboratories. This paper asks what they imply for the much larger set of companies that build applications \emph{on top of} frontier models---and for the investors, founders and employees who bet on them.
+
+An investment memo written from the companion paper's findings drew two conclusions about this application layer, which we treat here as hypotheses:
+\begin{description}[nosep,leftmargin=2.2em]
+\item[H1 (Claim A).] Raw capability is non-proprietary, which favours the application layer and fast followers.
+\item[H2 (Claim B).] The businesses to favour are those whose margins improve as models commoditize; ``we have access to the best model'' is a weak claim.
+\end{description}
+Both are widely held in practice, and both are testable only in part with public data. We test what can be tested, and we are explicit about the rest.
+
+The organising idea is to treat each source of advantage an AI application claims as an asset with two measurable properties, a \emph{size} and a \emph{shelf life}. The usual claims are: ``we do what others cannot'' (capability); ``our agent is better'' (the harness, i.e.\ the software, prompts and tools wrapped around a model); ``we run cheaper'' (cost); ``the laboratories will not build this'' (non-entry); and ``our customers and data'' (distribution, data, contracts). For each we estimate size and shelf life where public data allow, and say so where they do not. The result is a moat ledger (Table~\ref{tab:ledger}, Figure~\ref{fig:ledger}).
+
+The paper makes four contributions.
+\begin{enumerate}[nosep]
+\item It gives, to our knowledge, the first public-data estimate of how long a newly reached capability level stays exclusive to frontier-priced models. Censored survival methods are applied to benchmark crossings, which yields a \emph{harvest window} of a median \winFifty{} months, with the sensitivities reported in full.
+\item It separates the price of a \emph{fixed} capability, which falls several-fold a year, from the price of the \emph{frontier}, which shows no significant decline. It also measures the list-price premium paid for the last few months of progress.
+\item It sizes the agent-harness advantage against the laboratory's own harness. It also shows why the harness's durability has not been identified from public evaluations (a follow-up test on Terminal-Bench is inconclusive): outside Terminal-Bench, models are almost never evaluated in more than one harness, and too few agents span model generations there.
+\item It bridges these measurements to valuation with a transparent model in which value at risk is an explicit function of the share of revenue that depends on frontier-only capability.
+\end{enumerate}
+
+The answer to the two hypotheses is mixed. The first half of H1---capability is non-proprietary---is supported with a lag of months rather than years (median \winFifty{} months, imprecisely estimated). Its implication for the application layer is not supported by what we can measure: the laboratories have entered every category we track. H2's second clause---that access to the best model is a weak claim---met its pre-registered test on one criterion only, and gets weak support at most; its margin clause finds no support at the application layer in a scaled follow-up test that can detect only large effects, so it is not supported rather than refuted. Commoditization at fixed capability is real, but the frontier price shows no significant decline, and the public-firm evidence is a weak null that cannot distinguish whether firms keep cost savings or compete them away. The narrower statement the evidence supports is this: a capability lead is measurably short-lived; the harness edge over the laboratory default is measurably small; neither is shown to be a durable moat; and the advantages that might be durable are the ones public data cannot see.
+
+\paragraph{Method and reporting.} Confirmatory studies were pre-registered, with decision rules, before estimation. Analyses added after seeing data or after review are labelled exploratory: the mid-2025 split of the frontier price index, the premium excluding premium serving tiers, the harness edge expressed in months over the laboratory's own harness, and the robustness checks in Section~\ref{sec:robust}. Two headline choices are disclosed deviations rather than pre-registered specifications: the calendar-time monthly price panel (the pre-registered new-lows specification gives \decPreX{}-fold) and the primary `open weights count as cheap' rule (the pre-registered ${\geq}5$ rule gives \winFiftyPf{} months). A final full retest, with independent re-derivation and a code bug hunt, found several defects in the window construction and the price timing; correcting them moved the primary median from 6.9 to \winFifty{} months and the all-price premium from 18$\times$ to \premNine{}$\times$ (Appendix~\ref{app:dev}). Every round was checked by an independent reviewer whose stance was to falsify the result. Several first drafts failed, and the failures that changed conclusions are reported in Appendix~\ref{app:dev}. All numerical estimates except one hand check in Section~\ref{sec:cost} are generated from code. Fixed rule parameters, such as the 10\% price threshold, are stated in the text. Table~\ref{tab:prereg} summarises every pre-registered test of the main analysis and its outcome, and Table~\ref{tab:followup} the follow-ups.
+
+\paragraph{Roadmap.} Section~\ref{sec:lit} reviews related work and Section~\ref{sec:data} describes the data. Sections~\ref{sec:window}--\ref{sec:labs} report the five rows of the ledger, and Section~\ref{sec:val} translates the results into valuation terms. Section~\ref{sec:robust} collects robustness checks, Section~\ref{sec:ledger} assembles the ledger and its implications, and Section~\ref{sec:conc} concludes. The appendices give the valuation derivation, the data and replication details, and the deviation and review history.
+
+\section{Related literature}\label{sec:lit}
+
+\paragraph{Appropriability and sustained advantage.} The question of who captures the value of an innovation goes back to \citet{arrow1962}, who noted that information is hard to appropriate. \citet{teece1986} argued that innovators profit only when imitation is hard or when they control the complementary assets needed to commercialise. \citet{rumelt1984} and \citet{barney1991} framed sustained advantage as resting on resources that are valuable, rare and hard to imitate. In our setting the capability of a frontier model is, by construction, available to any application that pays for it. Our measurements quantify how quickly even a temporary capability edge becomes imitable at low cost. \citet{mansfield1985} asked how quickly new industrial technology ``leaks out'' to rivals and found that information about new products and processes typically reaches them within a year or so. Our harvest window is a direct, if narrower, analogue for capability levels in AI.
+
+\paragraph{Switching costs, lock-in and platforms.} If capability is not proprietary, durable advantage must come from elsewhere. The classic candidates are switching costs and lock-in \citep{klemperer1987, farrell2007}, network effects \citep{katz1985}, and the information-goods strategies surveyed by \citet{shapiro1999}. A large literature studies platform owners entering their complementors' markets. \citet{gawer2007} describe the platform owner's dilemma. \citet{zhu2018} show that Amazon enters the more successful third-party product categories. \citet{foerderer2018} and \citet{wen2019} study how complementors respond to entry, or the threat of it, by Google. Frontier AI laboratories are platform owners in this sense, and Section~\ref{sec:labs} documents their entry into application categories. We observe no complementor-level outcomes, and our pre-registered stock-return event study could not be run (Section~\ref{sec:labs}), so we cannot replicate that literature's outcome designs.
+
+\paragraph{Diffusion and commoditization of general-purpose technologies.} The rate at which a new technology becomes cheap and widely available is a classic object of study \citep{griliches1957}, and general-purpose technologies spread through complementary innovation by downstream adopters \citep{bresnahan1995}. \citet{christensen1997} emphasised that when performance overshoots what mainstream customers need, the basis of competition shifts away from performance. For AI specifically, \citet{agrawal2018} frame models as a falling cost of prediction. \citet{brynjolfsson2021} argue that the returns depend on complementary intangible investment, and \citet{eloundou2024} map exposure across occupations. Epoch AI's inference-price series \citep{epochprices} documents steep falls in the price of a fixed capability; Section~\ref{sec:prices} refreshes that measurement and contrasts it with the frontier price.
+
+\paragraph{Valuation and venture finance.} Section~\ref{sec:val} borrows the reverse-valuation logic of the companion paper and standard discounted-cash-flow practice \citep{damodaran2012}. The venture-finance literature emphasises that early-stage prices embed assumptions about durable advantage that are hard to verify \citep{gompers2001, metrick2010}. Our contribution there is narrow: a transparent mapping from a measured decay curve to value at risk.
+
+\paragraph{Method.} The survival estimates use \citet{kaplan1958} and \citet{cox1972}, and standard errors are cluster-robust; with as few as 16 firms they are likely anti-conservative \citep{cameron2015}. Pre-registration with stop rules follows the case made by \citet{nosek2018}; each round was additionally checked by an adversarial reviewer.
+
+\section{Data}\label{sec:data}
+
+\paragraph{Capability.} We use Epoch AI's benchmarking hub and the Epoch Capabilities Index \citep[ECI;][]{epochbench}, retrieved December 2026. The ECI is a composite capability score that places models from different benchmarks on one scale; at the frontier it rises about 15 points a year \citep{fluegel2026b}, so nine ECI points correspond to roughly seven months of frontier progress. Models carry accessibility labels: open weights, restricted or unrestricted, versus API-only. The unit of observation depends on the analysis: benchmark $\times$ capability level for the harvest window, price tier $\times$ month for price decay, model $\times$ harness for the harness decomposition, firm $\times$ quarter for pass-through, and launch for laboratory entry.
+
+\paragraph{Prices.} We rebuild a monthly panel of per-token list prices for September 2023 to December 2026 from 40 monthly snapshots of the LiteLLM model-price registry \citep{litellm}.
+\begin{itemize}[nosep]
+\item \textbf{Blending.} Prices are blended as $p=(3\,p^{\text{in}}+p^{\text{out}})/4$ dollars per million tokens.
+\item \textbf{Mapping.} Prices are mapped to Epoch model versions by normalised name, with an exact match first and then a guarded unique-prefix rule. The host-inclusive map covers \dOneCov{} of \dOneNfront{} frontier-setting models since 2024.
+\item \textbf{Validation.} Closed-model list prices agree with Epoch's independent price tables within $\pm$25\% for \dOneValClosed{} of \dOneValClosedN{} overlaps. Open-model prices from hosting providers agree for only \dOneValOpen{} of \dOneValOpenN{}, which tripped a pre-registered stop. Under the resolution chosen by the author, the harvest-window and price-decline analyses use prices only for closed models; open-weight models are classed by their licence status (Section~\ref{sec:window}).
+\end{itemize}
+
+\paragraph{Firms.} We identify \qFiveSample{} AI-exposed public companies by EDGAR full-text search of filings for AI-cost language. Chip and hardware makers, compute providers and model laboratories are excluded. The sample was frozen before any outcome was pulled. Quarterly gross margins come from XBRL company facts, and pricing models are coded by keyword rules on each firm's latest 10-K.
+
+\paragraph{Laboratory launches.} A catalogue of \qSixN{} dated, sourced product launches by OpenAI, Anthropic, Google (Gemini products), xAI and Meta, from 2023 to 2026, is coded to ten fixed application categories. Appendix~\ref{app:data} gives sources, hashes and coding rules.
+
+\section{Is capability proprietary? The harvest window}\label{sec:window}
+
+\subsection{Specification}
+For benchmark $b$ with score ceiling $\bar s_b$ and level $f\in\{0.5,0.75,0.9\}$, let the capability level be $c_{bf}=f\bar s_b$.
+\begin{itemize}[nosep]
+\item $T^0_{bf}$ is the release date of the first model to score at least $c_{bf}$.
+\item $T^1_{bf}$ is the release date of the first \emph{cheap} model to do so.
+\item A model $j$ released at $t$ is cheap if it has open weights, or if its list price satisfies
+\begin{equation}
+p_{j,t}\le 0.10\,p_{F(t)}, \label{eq:cheap}
+\end{equation}
+where $F(t)$ is the frontier model on that benchmark as of the day before $t$, so models released on the same day are never compared with each other. A model's price is its list price in its release month or, allowing for listing lag, the next monthly snapshot; models released earlier than that relative to their first listing are unpriced, so crossings before the price data begin (September 2023) can close only through open weights. Benchmarks on which cheapness cannot be observed at all (no priced model and no qualifying open model) are excluded; otherwise crossings with no cheap model yet are kept and censored.
+\end{itemize}
+The harvest window is $W_{bf}=T^1_{bf}-T^0_{bf}$, right-censored at the benchmark's last reported result (at most 10 December 2026) when no cheap model has yet reached the level; a benchmark that stops reporting cannot reveal a later cheap model. We estimate its survival function $S(t)=\Pr(W>t)$ by \citet{kaplan1958}, pooling benchmarks, and report the median. Whether windows are shrinking is tested with a Cox model of the hazard of closure on the crossing year, stratified by benchmark \citep{cox1972}.
+
+Five rules for ``cheap'' are reported:
+\begin{itemize}[nosep]
+\item \textbf{primary} (the author's resolution of the price stop): open weights of any licence count as cheap on every benchmark, and prices are used only for closed models;
+\item \textbf{${\geq}5$ rule} (as pre-registered): open weights count only where a benchmark has at least five open models;
+\item \textbf{all prices}: hosting-provider prices are also used for open models;
+\item \textbf{price only}: open models must also pass the price test (\ref{eq:cheap});
+\item \textbf{legacy}: the earlier, sparser price map.
+\end{itemize}
+
+\subsection{Results}
+Open-weight models trail closely. Models with unrestricted open-weight licences trail the closed frontier on ECI by a median of \qTwoLagUnr{} months since 2024 (\qTwoLagUnrLast{} over the last year). There is no significant trend in the lag (\qTwoTrend{} months a year, s.e.\ \qTwoTrendSE{}). Counting all open weights, the lag is \qTwoLagAll{} months. The lag varies by domain (Table~\ref{tab:domains}).
+
+\begin{table}[H]\centering\caption{Open-weight lag behind the closed frontier, by domain (months).}\label{tab:domains}\tabin{tab_domains}\end{table}
+
+The harvest window is a few months, and imprecisely estimated. Under the primary rule, the median window is \winFifty{}, \winSevFive{} and \winNinety{} months at the 50\%, 75\% and 90\% levels (Table~\ref{tab:windows}, Figure~\ref{fig:decay}). A bootstrap that resamples benchmarks gives a 95\% interval of \winFiftyCILo{}--\winFiftyCIHi{} months for the 50\% median. In plain terms, half of all new capability levels had a cheap equivalent within about five months, but the data are consistent with anything from about \winFiftyCILo{} to \winFiftyCIHi{} months.
+
+The tail matters as well as the median. At the 50\% level, \survFiftyMtwelve{} of capability levels were still exclusive after a year. At the 90\% level the figure is \survNinetyMtwelve{}, though only \winNinetyClosed{} of \winNinetyN{} windows at that level have closed. The result also depends on how ``cheap'' is defined. If open models must pass the price test, the medians are \winFiftyPo{} and \winSevFivePo{} months at the 50\% and 75\% levels, and the 90\% median is \winNinetyPo{}. Part of that lengthening comes from crossings before September 2023, which cannot be priced and so cannot close under that rule; since September 2023 the price-only 50\% median is \robSincePoFifty{} months. Under the pre-registered ${\geq}5$ rule, the 50\% median is \winFiftyPf{} months; the host-price and legacy-map rules give identical windows, because most host prices for open models are listed only from late 2025 and so are not contemporaneous with those models' releases. Restricted to levels first reached since September 2023, the primary 50\% median is \robSinceFifty{} months. Censoring every open window at 10 December 2026, as the pre-registration literally specified, gives \robCensorEndFifty{} months.
+
+There is no significant evidence that windows are shrinking: the crossing-year hazard ratio is \coxHR{} (95\% CI \coxLo{}--\coxHi{}).
+
+\begin{table}[H]\centering\caption{Harvest window by definition of ``cheap''.}\label{tab:windows}\tabin{tab_windows}\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.72\linewidth]{figures/so_what_exclusivity_decay.png}
+\caption{Share of capability levels with no cheap model yet, by months since first reached (50\% level), primary and price-only rules. Kaplan--Meier estimates.}\label{fig:decay}
+\end{figure}
+
+The pooled median hides heterogeneity across task families (Table~\ref{tab:winfam}). Knowledge-QA has the longest 50\% median, but nine of its twelve crossings predate the price data and the open-weight era, so this is largely an era effect; family differences are not interpretable at these cell sizes. Several agentic and coding cells at the higher levels have no median yet; their open windows have under four months of follow-up, so they are too recent to judge rather than evidence of a durable gap. A follow-up mapped benchmarks to application categories, coded twice independently (Section~\ref{sec:followup}). Only coding has enough crossings to estimate: its median window is \fuCodeWin{} months (95\% CI \fuCodeLo{}--\fuCodeHi{}, \fuCodeN{} benchmarks), and customer support, sales and voice have no public benchmarks at all.
+
+\begin{table}[H]\centering\caption{Harvest window by task family (primary rule).}\label{tab:winfam}\tabin{tab_winfam}\end{table}
+
+There is no clean ``treadmill'' split. A natural refinement of H1 is that some tasks keep demanding the frontier (a treadmill) while cheap models clear others (a fixed bar). Two pre-registered tests found no such dichotomy (Table~\ref{tab:families}): no family is mostly treadmill. The instrument cannot separate an easy task from a saturated benchmark, since most fixed-bar knowledge benchmarks sit near their ceilings. What survives is a gradient: on agentic tasks, cheap models remain furthest behind, at a median of \qThreebAgentRatio{} of the frontier score.
+
+\begin{table}[H]\centering\caption{Fixed bar or treadmill? Classification of benchmarks by task family.}\label{tab:families}\tabin{tab_families}\end{table}
+
+\section{Prices: fixed capability falls, the frontier shows no significant decline}\label{sec:prices}
+
+\subsection{Specification}
+Let $\underline{p}_{k,t}$ be the lowest list price at month $t$ among models scoring at or above tier $k$, where a tier is a benchmark crossed with a capability level. We estimate
+\begin{equation}
+\ln \underline{p}_{k,t}=\alpha_k+\beta\,t+\gamma\,t\cdot\mathbf{1}[t\ge\text{Mar 2025}]+\varepsilon_{k,t}, \label{eq:decay}
+\end{equation}
+with tier fixed effects and standard errors clustered by tier. The slope $\beta$ reported in Table~\ref{tab:decline} is from the model without the interaction; $\gamma$ is from equation~(\ref{eq:decay}). Three constructions are used:
+\begin{itemize}[nosep]
+\item \textbf{new lows only:} only months in which the price falls. This is pre-registered as the companion paper's specification, here on closed first-party prices.
+\item \textbf{monthly panel:} each tier is followed to its benchmark's last data point.
+\item \textbf{carried flat:} retired benchmarks are carried to December 2026.
+\end{itemize}
+
+The frontier price index is the median list price of the top five ECI models each month. A month is published only if at least four of the five are priced. The premium curve is
+\begin{equation}
+R_{k,t}=\frac{p_{F(t)}}{\min\{p_{j,t}:\ \text{ECI}_j\ge \text{ECI}_{F(t)}-k\}}, \label{eq:prem}
+\end{equation}
+the frontier's price relative to the cheapest model within $k$ ECI points of it.
+
+\subsection{Results}
+At fixed capability, prices fall several-fold a year (Table~\ref{tab:decline}). The pre-registered new-lows specification gives a decline of \decPre{} log points a year, about \decPreX{}-fold. That construction drops the flat months between price drops, so it overstates the calendar-time rate. The monthly panel gives \decCal{} log points, about \decCalX{}-fold a year; carrying retired benchmarks forward lowers it to \decCarry{}, a lower bound. Whether the decline changed after February 2025 is not robust across specifications.
+
+\begin{table}[H]\centering\caption{Price decline at fixed capability (log points per year).}\label{tab:decline}\tabin{tab_decline}\end{table}
+
+The frontier price shows no significant decline. The index moved from \$\idxFirst{} per million tokens in late 2023 to a low of \$\idxLow{}, and back to \$\idxLast{} in December 2026. Its full-window trend is \idxTrend{} log points a year (95\% CI \idxCILo{} to \idxCIHi{}). This is no detectable net decline, an absence of evidence rather than proof of flatness. An exploratory split chosen after seeing the data shows a decline to mid-2025 and a rise of about \idxPostX{}-fold a year since then, coinciding with premium serving tiers entering the top positions (not tested as a cause).
+
+The last few months of progress carry a large premium (Table~\ref{tab:premium}, Figure~\ref{fig:prem}). In 2025--26, the frontier's list price was a median \premNine{}$\times$ that of the cheapest model within nine ECI points, and \premThree{}$\times$ within three. In \premProShare{} of those months the frontier was an OpenAI ``Pro'' serving tier, which spends more computation per query. Excluding those tiers (exploratory), the ratios are \premNineNoPro{}$\times$ and \premThreeNoPro{}$\times$. The premium shows no trend.
+
+The all-price median is fragile. Aligning model release dates with the end-of-month price snapshots, a timing correction made in the final retest, moved it from 18$\times$ to \premNine{}$\times$, while the ratio excluding Pro tiers was unchanged; we therefore lean on the latter. These are list-price ratios, not measured rents. Part of a Pro price is serving cost, the monthly series is volatile, and nothing here measures what an application's end customers will pay.
+
+\begin{table}[H]\centering\caption{Frontier list-price premium over nearby cheaper models (median, 2025--26).}\label{tab:premium}\tabin{tab_premium}\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.72\linewidth]{figures/so_what_premium_curve.png}
+\caption{Frontier list price divided by the cheapest model within 3 and 9 ECI points. Thin lines are monthly ratios; thick lines are 3-month rolling medians.}\label{fig:prem}
+\end{figure}
+
+\section{The harness: real, small, and of unidentifiable durability}\label{sec:harness}
+
+\subsection{Specification}
+On Terminal-Bench 2.0, accuracy for model $m$ run with agent harness $a$ is decomposed as
+\begin{equation}
+y_{ma}=\mu_m+\delta_a+\varepsilon_{ma}, \label{eq:harn}
+\end{equation}
+estimated on the largest connected set of model--harness pairs. The sizes of the two components are measured in three ways:
+\begin{itemize}[nosep]
+\item Shapley shares of explained variance;
+\item the agent's unique $R^2$;
+\item the 10th--90th percentile spreads of the fixed effects, with an empirical-Bayes-shrunk spread for noise.
+\end{itemize}
+To express a harness gap $\Delta$ in time, we divide by the local rate of model progress on the benchmark, $g$, the slope of the model fixed effects on release date across all models:
+\[
+\text{months}=12\,\Delta/g.
+\]
+The edge of third-party harnesses is the score of the best, or the median, third-party harness minus the score of the laboratory's own harness on the same model.
+
+\subsection{Results}
+Models matter more than harnesses (Tables~\ref{tab:harness}--\ref{tab:qonevar}). Models account for about \qOneShareModel{} of explained variance and harnesses for \qOneShareAgent{}. The pre-registered rule (harness share $\geq$25\% \emph{or} spread $\geq$50\% of the model spread) was formally met on the share criterion alone. Because that share mostly reflects which harnesses are run with which models (the harness's unique $R^2$ is about \qOneUnique{}), and the spread criterion was not met (\qOneSpreadRatio{} against 50\%), we read the result as partial support at most.
+
+The raw 10th--90th percentile harness spread is \qOneSpreadRaw{} points against \qOneSpreadModel{} across models (the pre-registered criterion); single-run harnesses inflate it, and restricting to harnesses with at least three runs or shrinking gives \qOneSpreadNthree{}--\qOneSpreadEB{} points. Model quality on this benchmark rose about \tbRate{} percentage points a year over June 2025--April 2026, a local rate on a bounded benchmark. On that basis the good-versus-poor harness gap is worth \harnMonthsLo{}--\harnMonthsHi{} months of model progress.
+
+The comparison that matters for an application company is its harness against the laboratory's own, and that edge is smaller (exploratory). A typical third-party harness beats the lab-native harness on \harnBeatTyp{} of \harnNmodels{} models, by \harnGapTyp{} points, which is about \harnTyp{} months of progress. The best of roughly three third-party harnesses does so on \harnBeatBest{}, by \harnGapBest{} points, or about \harnBest{} months. Lab-native harnesses show no advantage on their own laboratory's models.
+
+Scaffolding is not only the harness: on OSWorld, raising an agent's step budget from 15 to 100 steps adds \oswLo{}--\oswHi{} points (median \oswMed{}) across \oswN{} models. That is larger than the typical edge over the laboratory's own harness (\harnGapTyp{} points typical, \harnGapBest{} best, on Terminal-Bench), though measured on a different benchmark, and it is a run-time budget choice open to any competitor.
+
+\begin{table}[H]\centering\caption{Harness versus model on agentic coding (Terminal-Bench 2.0).}\label{tab:harness}\tabin{tab_harness}\end{table}
+
+\begin{table}[H]\centering\caption{Variance decomposition across specifications.}\label{tab:qonevar}\tabin{tab_qonevar}\end{table}
+
+The durability of a harness edge has not been identified from public evaluations, and it is the decisive question for a harness moat. A pre-registered portability test on Terminal-Bench stopped for lack of agents observed on both older and newer models. A pooled test across four agentic benchmarks also stopped, with \poolUnits{} usable units.
+
+The reason is structural. Outside Terminal-Bench, almost no model is evaluated in more than one harness: \crossFC{} of \crossFCN{} models on FrontierCode, \crossPT{} of \crossPTN{} on PostTrainBench and \crossWM{} of \crossWMN{} on WeirdML. Outside Terminal-Bench, public evaluations mostly test each model in a single harness, usually its own laboratory's, so harness quality and model quality are confounded by design. The edge of third-party harnesses over lab-native ones shows no detectable trend (\harnSlope{} points a year; 95\% CI \harnSlopeLo{} to \harnSlopeHi{}), but power is low.
+
+A pre-registered follow-up (Section~\ref{sec:followup}) asks the durability question with the only public panel that runs many models in several harnesses: Terminal-Bench, with Terminus~2 as the neutral reference. The edge of the best harness over Terminus~2 shows no significant relation to model capability on the pre-registered logit scale (slope \fuHarnSlope{} per ECI point, $p=\fuHarnP$, $n=\fuHarnN$; minimum detectable slope \fuHarnMDE{}). On the secondary raw-points scale it rises with capability ($p=\fuHarnPtsP$), but stronger models are tried in more harnesses, and controlling for the number tried removes the relation ($p=\fuHarnCtlP$, exploratory). Edges of individual harnesses over Terminus~2 are flat, on \fuPerHarnN{} models each. There is no sign that better models absorb harness edges; whether the edges last remains unidentified.
+
+\section{Who keeps the cost decline?}\label{sec:cost}
+
+Running behind the frontier is a measured cost lever. The price of a fixed capability level falls about \rbSave{} over seven months at the calendar-time rate (seven months is an illustrative lag, somewhat longer than the median harvest window). The range is \rbSaveLo{}--\rbSaveHi{} across the price-decline specifications, and the upper end uses the inflated new-lows rate. A firm that adopts a capability seven months after it first appeared therefore pays about that much less, and gives up about \rbEci{} ECI points.
+
+This differs from the premium in Section~\ref{sec:prices}, where buying the cheapest model within nine ECI points \emph{today} saves about \saveNine{} (\saveNineNoPro{} without Pro tiers) against the frontier list price. The two comparison sets differ: the cheapest model at the same capability level seven months later, versus the cheapest nearby model now. If inference is 20\% of revenue, a \rbSave{} saving is worth about \rbGMtwenty{} gross-margin points (illustrative).
+
+Whether firms keep the saving is a hypothesis. The same saving is open to every competitor at the same moment. In a competitive market it would be passed on to customers, unless switching costs or outcome-based pricing let a firm keep it.
+
+\paragraph{Specification.} Among the \qFiveSample{} AI-exposed public firms, the pre-registered exploratory panel (low power stated in advance) is
+\begin{equation}
+\Delta GM_{i,q}=a_i+b\,\Delta\ln P^{\text{idx}}_q+c\,\Delta\ln P^{\text{idx}}_q\times\text{Usage}_i+e_{i,q}, \label{eq:pt}
+\end{equation}
+estimated on consecutive quarters with firm-clustered standard errors. Here $GM$ is gross margin, $P^{\text{idx}}$ the frontier price index, and Usage an indicator for usage-based pricing.
+
+\paragraph{Results.} With \qFiveFirms{} firms, there is no detectable overall pass-through (Table~\ref{tab:pt}). The coefficient on the index change is \qFiveB{} (s.e.\ \qFiveSE{}, $p=\qFiveP$). The usage-pricing interaction is \qFiveBu{} (cluster $p=\qFivePu$; wild-cluster-bootstrap $p=\qFivePuW$, \qFivePuWlo{}--\qFivePuWhi{} across the three rows): usage-priced firms' margins rose slightly more when the frontier price fell, the opposite of the hypothesised sign. It rests on \qFiveNusage{} usage-priced firms and moved from $p=0.30$ to its current value with a one-month change in index timing during the final retest, so we report it as fragile and exploratory and do not interpret it. The result is unchanged when only first-party prices are used. This is a weak null: it rules out only large effects, and it cannot distinguish competition from no effect.
+
+Only \qFiveCommFirms{} of \qFiveSample{} firms mention AI near gross margin or cost of revenue in their filings. On a hand check, three describe it as a rising cost, and none credits cheaper models with better margins. That is anecdote, not evidence. A pre-registered follow-up scaled the test to all software and data-processing filers, identifying the effect from AI exposure across firms within each quarter (Section~\ref{sec:followup}). Exposed firms show no detectable margin gain when the price of fixed capability falls: \fuFirmsA{} firms ($p=\fuPassPA$), then \fuFirmsB{} firms with corrected measurement ($c=\fuPassC$, $p=\fuPassPB$). The minimum detectable effect is \fuPassMDE{} percentage points of quarterly margin change per unit change in log price.
+
+\begin{table}[H]\centering\caption{Pass-through of frontier AI price changes to gross margin.}\label{tab:pt}\tabin{tab_passthrough}\end{table}
+
+\section{Laboratories enter every category}\label{sec:labs}
+
+A pre-registered event study of public firms' returns around laboratory launches could not be run, because no daily-price source with verifiable terms permitting automated research use was found. As pre-registered, the study fell back to a descriptive catalogue of \qSixN{} sourced product launches (Table~\ref{tab:labs}, Figure~\ref{fig:labs}).
+
+Laboratories had a product in \entryEndTwentyThree{} of the ten application categories by December 2023, \entryEndTwentyFour{} by December 2024, and all ten by December 2025. The tenth category, customer support, was reached by a waitlist-only announcement, and the count rests on single-label coding that we report below as inconsistent. Coding tools went from \codeTwentyFour{} launches in 2024 to \codeTwentyFive{} in 2025. Launch counts are not competitive impact, and nothing here measures firm outcomes.
+
+Independent review found the category coding inconsistent. Enterprise agent platforms are spread across three categories, and vertical products such as finance and health are folded into horizontal ones. We therefore draw no ranking of which categories are more or less exposed; the supported statement is only that ``laboratories will not build this'' is not a safe default in any category we could code.
+
+\begin{table}[H]\centering\caption{Frontier-laboratory product launches by application category, 2023--2026.}\label{tab:labs}\tabin{tab_labs}\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.62\linewidth]{figures/q6_lab_entry.png}
+\caption{Share of ten application categories with at least one frontier-laboratory product.}\label{fig:labs}
+\end{figure}
+
+\section{What the decay means for a round price}\label{sec:val}
+
+To translate the measured decay into valuation terms, we use a deliberately transparent model (Appendix~\ref{app:dcf}). Firm value is a ten-year discounted cash flow plus a terminal revenue multiple. A share $\pi$ of revenue---the \emph{premium share}---depends on frontier-only capability and decays with the measured exclusivity curve $S(t)$. Revenue, inference and operating costs are proportional to one another, so the value at risk when a price assumes the premium lasts obeys the identity
+\begin{equation}
+\text{VaR}=\pi\,(1-\rho)\sum_{t} w_t\,(1-S_t), \label{eq:var}
+\end{equation}
+where $\rho$ is the share of lost premium revenue retained by other means and $w_t$ are value weights summing to one. VaR is exactly proportional to $\pi$. Its level is pinned by the long-run tail of $S$, because the terminal value carries \tvShareLo{}--\tvShareHi{} of total value. The tail beyond the observed data is held at its last estimated value, which is conservative.
+
+With $\rho=0$, VaR per unit of premium share is \varPerPiLo{}--\varPerPiHi{} across all specifications (Table~\ref{tab:var}): most of the premium's value is at risk. The model adds no evidence beyond the decay curve; what it shows is that $\pi$ is the input diligence must pin down, and $\pi$ is not observable in public data.
+
+\begin{table}[H]\centering\caption{Value at risk per unit of premium share.}\label{tab:var}\tabin{tab_var}\end{table}
+
+\begin{table}[H]\centering\caption{Illustrative archetypes (hypothetical inputs).}\label{tab:arch}\tabin{tab_archetypes}\end{table}
+
+The archetypes in Table~\ref{tab:arch} illustrate the arithmetic. The thin wrapper has the most value at risk simply because its $\pi$ is largest. It would also gain the most from running behind the frontier, but that gain exists only if it keeps the saving, and whether a usage-priced product can keep it is untested (Section~\ref{sec:cost}).
+
+\begin{framed}\small
+\noindent\textbf{Worked example (hypothetical).} A contract-review application earns 60\% of its revenue ($\pi=\exPi$) from extraction accuracy that only the newest model reaches. Priced as if that premium lasts, \exVarLo{}--\exVarHi{} of its value (range across discount rates, terminal multiples, cost structures and the four exclusivity curves in Table~\ref{tab:var}) is at risk under the measured decay. If its contracts and data retain 80\% of the premium revenue after a cheaper equivalent appears ($\rho=\exRho$), value at risk falls to \exVarRhoLo{}--\exVarRhoHi{}. The difference between those two numbers is what the company converts its lead into, and it is exactly what public data cannot see.
+\end{framed}
+
+\section{Robustness}\label{sec:robust}
+
+Table~\ref{tab:robust} collects exploratory checks added at a referee's request. The harvest window is sensitive to where the price line for ``cheap'' is drawn. At a 20\% threshold, the 50\% median falls to \robTwentyFifty{} months; at 5\% it rises to \robFiveFifty{}. Censoring at 10 December 2026, as literally pre-registered, gives \robCensorEndFifty{} months. Counting only unrestricted-licence open weights raises the 50\% median to \robStrictFifty{} months and the 90\% median to \robStrictNinety{}. Restricting to levels first reached since September 2023, when price data exist, gives \robSinceFifty{} months (\robSincePoFifty{} under the price-only rule). Leaving out one task family at a time moves the 50\% median between \lofoLo{} and \lofoHi{} months.
+
+The frontier index shows no significant trend with the top three models (\idxTopThree{}, s.e.\ \idxTopThreeSE{}) or the top ten (\idxTopTen{}, s.e.\ \idxTopTenSE{}). The premium and pass-through results are unchanged with first-party prices only (Tables~\ref{tab:premium} and~\ref{tab:pt}). The value-at-risk grid spans discount rates of 30--50\%, terminal multiples of 3--10, and two exclusivity rules at two levels (Table~\ref{tab:var}).
+
+Three checks were not run: alternative price-blend weights, lagged pass-through, and alternative benchmark-ceiling definitions.
+
+\begin{table}[H]\centering\caption{Robustness of the harvest window (exploratory).}\label{tab:robust}\tabin{tab_robust}\end{table}
+
+\section{Follow-up evidence}\label{sec:followup}
+
+After the main analysis we ran three further pre-registered rounds on public data. Each round was independently re-derived from raw data by a separate analyst and reviewed for claims; row-order invariance was tested for the window and pass-through studies. One re-derivation overturned an initial result: a model-name mapping error had produced a spurious ``harness edges persist'' finding. Another found an extraction defect in the first exposure measure, which did not change the result. Both are corrected and logged (\texttt{output/paper4/}). Table~\ref{tab:followup} summarises the rounds.
+
+\begin{table}[H]\centering\small\caption{Pre-registered follow-up studies.}\label{tab:followup}\tabin{tab_followup}\end{table}
+
+\paragraph{Lock-in at the model layer.} In the Ramp AI Index \citep{ramp2026}, at least \fuOverlap{}\% of US businesses on Ramp paid both Anthropic and OpenAI in November 2026. That is at least \fuOverlapShare{} of AI-paying businesses, and the lower bound has risen about \fuOverlapTrend{} points a year. A permutation test finds no adoption gain after a laboratory takes the capability frontier ($\fuEventN{}$ events, $p=\fuEventP$; low power). On OpenRouter's public rankings, \fuRecency{} of tokens on models with known release dates (at least \fuRecencyFloor{} of all ranked tokens) go to models released in the previous 90 days, over a \fuORdays{}-day window. Router users switch more than most, so this is an upper bound. Together, these are consistent with weak lock-in at the model layer, though they do not establish it: firms can be locked into two vendors at once, and Anthropic's reported net revenue retention of about 900\% points the other way.
+
+\paragraph{Where the savings go: the laboratory layer.} Anthropic's S-1/A \citep{anthropics1} discloses net revenue retention of about 900\%, and a cost-of-revenue table from which an implied serving margin can be computed (one minus cost of revenue over revenue). That margin rose from \fuGMlo{} to \fuGMhi{} between the first nine months of 2025 and of 2026. A pre-registered accounting decomposition treats revenue as price times units and cost of revenue as unit cost times units. Over that window, cost of revenue per dollar of revenue fell \fuCorRevX{}-fold. Anthropic's flagship list price fell only \fuPriceFlagPct{}--\fuPriceFlagAltPct{}, depending on how months are averaged, and only because newer models launched at lower prices: across the \fuConstKeys{} Anthropic price keys listed in both windows (several are aliases of the same model), the median list-price change was zero; the only change was a cut to Claude 3.5 Haiku early in 2025. Over the same window the market price of fixed capability fell \fuFixedXlo{}--\fuFixedX{}-fold. Treating the flagship list price as the average price, the implied unit cost of serving fell about \fuUnitCostX{}-fold, far faster than the laboratory's price; this assumes no shift in model mix, which is not observed. Under the pre-registered rule this is consistent with the laboratory keeping falling unit costs. The rule is close to an identity: it reduces to two facts, that the margin rose and that the laboratory's price fell less than the market price of fixed capability. The application-layer null in Section~\ref{sec:cost} fits the same pattern.
+
+This is an accounting reading, not a causal finding, and five confounds were stated in advance:
+\begin{itemize}[nosep]
+\item revenue includes fixed-price subscriptions that are not priced per token;
+\item realised prices (discounts, caching, batch) are not observed;
+\item channel-partner fees on gross-booked marketplace revenue, and free-tier compute, sit in sales and marketing rather than cost of revenue;
+\item cost of revenue may contain fixed costs that scale down with growth;
+\item the company allocates compute between cost of revenue, R\&D and sales and marketing.
+\end{itemize}
+Total compute and infrastructure spending, including training, fell from \fuCompIntHi{} to \fuCompIntLo{} times revenue between the first quarter of 2025 and the third quarter of 2026. The hypothesis can be tested further once quarterly filings after the listing are available. The Round 3 rule was written after the margin rise was known from Round 2, so the pre-registration constrains only the price comparison.
+
+\section{The moat ledger and its implications}\label{sec:ledger}
+
+\begin{table}[H]\centering\small
+\caption{Moat ledger for AI applications. Status: M measured; Mod model-based; U untested; NP not measurable with public data.}\label{tab:ledger}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.2cm}}
+\toprule
+Claimed advantage & Size & Shelf life & Status\\
+\midrule
+Capability & \premNineNoPro{}--\premNine{}$\times$ list-price premium over the cheapest model within 9 ECI points & median \winFifty{} months, 95\% interval \winFiftyCILo{}--\winFiftyCIHi{} (\winFifty{}--\winFiftyPo{} by pre-specified definition; \robTwentyFifty{} at a 20\% price line, exploratory; \winNinetyPo{} at the 90\% level, price-only) & M\\
+Harness & \harnTyp{}--\harnBest{} months of progress over the lab's own harness & not identified (no sign of absorption; \S\ref{sec:followup}) & M (size, exploratory); tested, not identified\\
+Cost (running behind) & \rbSave{} lower price for the same capability level 7 months later & while rivals do not copy & M (lever); application-layer test null (\fuFirmsB{} firms)\\
+Laboratory non-entry & all ten tracked categories entered by Dec 2025 & --- & M (descriptive)\\
+Distribution, data, contracts & --- & --- & NP\\
+\emph{Laboratory layer (follow-up)} & implied serving margin \fuGMlo{} $\to$ \fuGMhi{} & --- & hypothesis (five confounds)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.8\linewidth]{figures/so_what_ledger.png}
+\caption{The moat ledger in one figure: the capability lead is the only advantage with a measured shelf life. The bar is the primary median; the whisker spans the medians under the primary, ${\geq}5$ and price-only rules (\winFifty{}--\winFiftyPo{} months), not the 95\% interval (\winFiftyCILo{}--\winFiftyCIHi{} months).}\label{fig:ledger}
+\end{figure}
+
+Table~\ref{tab:ledger} and Figure~\ref{fig:ledger} assemble the results. Only one claimed advantage, the capability lead, has a measured shelf life, and it is months long. The harness edge over the laboratory default is measured and small, but its durability cannot be identified. The cost lever is measured. Who keeps it has now been tested at the application layer, with a null result (a weak null). At the laboratory layer, the accounting is consistent with the laboratory keeping it, which remains a hypothesis. The laboratories have entered every category we track. The candidate durable advantages are not measurable with public data.
+
+\paragraph{Implications for investors.} If revenue rests on frontier-only capability, the measured exclusivity suggests valuing it as a depreciating asset with a shelf life of months rather than as a perpetuity. The diligence questions follow in order:
+\begin{enumerate}[nosep]
+\item Does the product depend on features only the newest model can do? If not, the capability-premium analysis does not apply.
+\item If so, what is the premium share $\pi$?
+\item What has the company locked in while it was ahead: contract length, retention, proprietary data?
+\item Does it keep the savings when it moves to a cheaper model? Compare gross margins before and after its last model switch.
+\item Is ``laboratories will not build this'' or ``our harness is better'' carrying the argument? Neither is shown to be a moat.
+\end{enumerate}
+
+\paragraph{Implications for founders and employees.} The capability window is a measured deadline, but whether lock-in built during it pays off is a hypothesis this paper cannot test. Running undifferentiated workloads on models behind the frontier captures a measured cost saving, but keeping that saving requires pricing power, and a scaled test of public software firms detects no such gain (a weak null). A harness edge deserves reliance only once it has been shown to carry across model generations. A prospective employee can ask the same questions as an investor: which features only work on the newest model, and since when; whether the company keeps the savings when it changes models; and what customers would still pay for if a laboratory shipped the core feature tomorrow.
+
+\section{Limitations and external validity}\label{sec:lim}
+
+The main limitation is the step from models to companies. Everything here is measured on models, prices and public firms, not on startups. A ``cheap model reaching a capability level'' matters to an application only if that level is what its customers need, if switching models is cheap, and if the benchmark reflects the task. None of these is measured. Benchmark ceilings at 50, 75 and 90\% are conventions, not application thresholds. The benchmarks on which open models are evaluated are themselves selected.
+
+Several further limitations apply:
+\begin{itemize}[nosep]
+\item \textbf{Prices.} Prices are list prices; enterprise discounts, caching and batch pricing are not observed.
+\item \textbf{The exclusivity curve} pools benchmark families. Its near-frontier agentic and coding levels are too recent to estimate, and right-censoring at December 2026 weighs on recent crossings.
+\item \textbf{Open weights.} The primary rule counts open weights of any licence as cheap.
+\item \textbf{The pass-through panel} is small, and its sample was selected by text search.
+\item \textbf{The launch catalogue} was coded by a single research agent, with one label per launch, and some sources could not be re-fetched.
+\item \textbf{The valuation model's} inputs are hypothetical.
+\item \textbf{The follow-up laboratory-layer evidence} comes from one laboratory's S-1/A, whose operating metrics are unaudited. The Ramp data cover only Ramp's customers.
+\item \textbf{Multiple testing.} Many tests were run without correction for multiplicity. Table~\ref{tab:prereg} marks which are confirmatory.
+\end{itemize}
+
+\section{Conclusion}\label{sec:conc}
+
+This paper set out to test two widely held claims about the application layer of AI. Using only public data, and treating each claimed advantage as an asset with a size and a shelf life, it finds the following:
+\begin{itemize}[nosep]
+\item A capability lead stays out of reach of cheap models for a median of about \winFifty{} months, imprecisely estimated (95\% interval \winFiftyCILo{}--\winFiftyCIHi{}), and between \robTwentyFifty{} and \winFiftyPo{} months depending on how `cheap' is defined (\winFiftyPf{} under the pre-registered rule; \robSinceFifty{} on levels reached since September 2023).
+\item While it lasts, the frontier lists at a large premium over models a few months behind (\premNineNoPro{}--\premNine{}$\times$ within nine ECI points; much smaller within three once Pro tiers are excluded), a list-price ratio, not a measured rent.
+\item A harness edge over the laboratory's own is small (exploratory). A follow-up test finds no sign that better models absorb it, but its durability is still not identified.
+\item Prices fall several-fold a year at fixed capability, but with no significant decline at the frontier, and no overall pass-through to public margins is detectable (a borderline, fragile usage-pricing interaction aside). A scaled follow-up across \fuFirmsB{} software firms finds no exposure-linked margin gain.
+\item The laboratories have entered every application category we track, and many businesses pay more than one of them.\item At the laboratory layer, the implied serving margin rose from \fuGMlo{} to \fuGMhi{}, consistent with the laboratory keeping falling unit costs; this is a hypothesis with five stated confounds.
+\end{itemize}
+
+The first half of Claim A is supported; its implication for the application layer is not supported by what we can measure, and laboratory entry points the other way. Claim B's second clause gets weak support at most. Its margin clause finds no support at the application layer in a scaled test that can detect only large effects, so it is not supported rather than refuted.
+
+The defensible version of the original memo is narrower than the memo. A capability lead is measurably short-lived, and the measured harness edge is small. Neither is shown to be a durable moat. Durable value, if any, would have to come from what a company converts its lead into, or from a harness edge whose durability public data cannot test---and public data cannot measure either. The decisive next steps require private or purpose-built data:
+\begin{itemize}[nosep]
+\item the premium share $\pi$ and retention terms for real companies;
+\item designed multi-harness panels run on successive model generations (scoped in the follow-up programme, not yet run);
+\item post-listing quarterly filings, to track the laboratory's serving margin;
+\item an event study of laboratory entry using a permitted price source.
+\end{itemize}
+
+\begin{thebibliography}{30}\small
+\bibitem[Agrawal et~al.(2018)]{agrawal2018} Agrawal, A., J. Gans and A. Goldfarb (2018). \emph{Prediction Machines: The Simple Economics of Artificial Intelligence}. Harvard Business Review Press.
+\bibitem[Arrow(1962)]{arrow1962} Arrow, K. J. (1962). Economic welfare and the allocation of resources for invention. In R. R. Nelson (ed.), \emph{The Rate and Direction of Inventive Activity}, 609--626. Princeton University Press for NBER.
+\bibitem[Barney(1991)]{barney1991} Barney, J. (1991). Firm resources and sustained competitive advantage. \emph{Journal of Management} 17(1), 99--120.
+\bibitem[BerriAI(2026)]{litellm} BerriAI (2026). LiteLLM \texttt{model\_prices\_and\_context\_window.json}, commit history September 2023--December 2026. \url{https://github.com/BerriAI/litellm}. MIT licence.
+\bibitem[Bresnahan and Trajtenberg(1995)]{bresnahan1995} Bresnahan, T. F. and M. Trajtenberg (1995). General purpose technologies: ``engines of growth''? \emph{Journal of Econometrics} 65(1), 83--108.
+\bibitem[Brynjolfsson et~al.(2021)]{brynjolfsson2021} Brynjolfsson, E., D. Rock and C. Syverson (2021). The productivity J-curve: How intangibles complement general purpose technologies. \emph{American Economic Journal: Macroeconomics} 13(1), 333--372.
+\bibitem[Cameron and Miller(2015)]{cameron2015} Cameron, A. C. and D. L. Miller (2015). A practitioner's guide to cluster-robust inference. \emph{Journal of Human Resources} 50(2), 317--372.
+\bibitem[Christensen(1997)]{christensen1997} Christensen, C. M. (1997). \emph{The Innovator's Dilemma}. Harvard Business School Press.
+\bibitem[Cox(1972)]{cox1972} Cox, D. R. (1972). Regression models and life-tables. \emph{Journal of the Royal Statistical Society, Series B} 34(2), 187--220.
+\bibitem[Damodaran(2012)]{damodaran2012} Damodaran, A. (2012). \emph{Investment Valuation}, 3rd ed. Wiley.
+\bibitem[Eloundou et~al.(2024)]{eloundou2024} Eloundou, T., S. Manning, P. Mishkin and D. Rock (2024). GPTs are GPTs: Labor market impact potential of LLMs. \emph{Science} 384(6702), 1306--1308.
+\bibitem[Epoch AI(2026a)]{epochbench} Epoch AI (2026a). Capabilities \& benchmarking. \url{https://epoch.ai/benchmarks}. Retrieved December 2026. CC-BY 4.0.
+\bibitem[Epoch AI(2026b)]{epochprices} Epoch AI (2026b). AI inference price trends (data insight). \url{https://epoch.ai/data-insights/ai-inference-price-trends}. Retrieved December 2026.
+\bibitem[Farrell and Klemperer(2007)]{farrell2007} Farrell, J. and P. Klemperer (2007). Coordination and lock-in: Competition with switching costs and network effects. In M. Armstrong and R. Porter (eds.), \emph{Handbook of Industrial Organization}, vol.\ 3, 1967--2072. Elsevier.
+\bibitem[Foerderer et~al.(2018)]{foerderer2018} Foerderer, J., T. Kude, S. Mithas and A. Heinzl (2018). Does platform owner's entry crowd out innovation? Evidence from Google Photos. \emph{Information Systems Research} 29(2), 444--460.
+\bibitem[Fluegel(2026b)]{fluegel2026b} Fluegel, N. (2026b). The harvest window: Obsolescence, spillovers, and the capability bet priced into frontier AI labs. Working paper, Claremont McKenna College.
+\bibitem[Gawer and Henderson(2007)]{gawer2007} Gawer, A. and R. Henderson (2007). Platform owner entry and innovation in complementary markets: Evidence from Intel. \emph{Journal of Economics \& Management Strategy} 16(1), 1--34.
+\bibitem[Gompers and Lerner(2001)]{gompers2001} Gompers, P. and J. Lerner (2001). The venture capital revolution. \emph{Journal of Economic Perspectives} 15(2), 145--168.
+\bibitem[Griliches(1957)]{griliches1957} Griliches, Z. (1957). Hybrid corn: An exploration in the economics of technological change. \emph{Econometrica} 25(4), 501--522.
+\bibitem[Kaplan and Meier(1958)]{kaplan1958} Kaplan, E. L. and P. Meier (1958). Nonparametric estimation from incomplete observations. \emph{Journal of the American Statistical Association} 53(282), 457--481.
+\bibitem[Katz and Shapiro(1985)]{katz1985} Katz, M. L. and C. Shapiro (1985). Network externalities, competition, and compatibility. \emph{American Economic Review} 75(3), 424--440.
+\bibitem[Klemperer(1987)]{klemperer1987} Klemperer, P. (1987). Markets with consumer switching costs. \emph{Quarterly Journal of Economics} 102(2), 375--394.
+\bibitem[Mansfield(1985)]{mansfield1985} Mansfield, E. (1985). How rapidly does new industrial technology leak out? \emph{Journal of Industrial Economics} 34(2), 217--223.
+\bibitem[Metrick and Yasuda(2010)]{metrick2010} Metrick, A. and A. Yasuda (2010). \emph{Venture Capital and the Finance of Innovation}, 2nd ed. Wiley.
+\bibitem[Nosek et~al.(2018)]{nosek2018} Nosek, B. A., C. R. Ebersole, A. C. DeHaven and D. T. Mellor (2018). The preregistration revolution. \emph{Proceedings of the National Academy of Sciences} 115(11), 2600--2606.
+\bibitem[Rumelt(1984)]{rumelt1984} Rumelt, R. P. (1984). Towards a strategic theory of the firm. In R. B. Lamb (ed.), \emph{Competitive Strategic Management}, 556--570. Prentice-Hall.
+\bibitem[Shapiro and Varian(1999)]{shapiro1999} Shapiro, C. and H. R. Varian (1999). \emph{Information Rules: A Strategic Guide to the Network Economy}. Harvard Business School Press.
+\bibitem[Teece(1986)]{teece1986} Teece, D. J. (1986). Profiting from technological innovation. \emph{Research Policy} 15(6), 285--305.
+\bibitem[Wen and Zhu(2019)]{wen2019} Wen, W. and F. Zhu (2019). Threat of platform-owner entry and complementor responses: Evidence from the mobile app market. \emph{Strategic Management Journal} 40(9), 1336--1367.
+\bibitem[Zhu and Liu(2018)]{zhu2018} Zhu, F. and Q. Liu (2018). Competing with complementors: An empirical look at Amazon.com. \emph{Strategic Management Journal} 39(10), 2618--2642.
+\bibitem[Anthropic(2026)]{anthropics1} Anthropic, PBC (2026). Form S-1/A Registration Statement, amendment filed 17 November 2026. U.S. Securities and Exchange Commission.
+\bibitem[Ramp(2026)]{ramp2026} Ramp (2026). Ramp AI Index: Artificial intelligence adoption by Ramp businesses, by provider. Retrieved from FRED, Federal Reserve Bank of St.\ Louis, December 2026.
+\end{thebibliography}
+
+\appendix
+\section{Valuation model and the value-at-risk identity}\label{app:dcf}
+
+\paragraph{Model.} Revenue grows from $R_0=1$ at rate $g_t$, fading linearly from $g$ in year 1 to 5\% in year 10. A share $\pi$ of revenue is a capability premium that survives with probability $S_t$. When it is lost, a share $\rho$ of it is retained by other means. Revenue is therefore
+\[
+\text{Rev}_t=R_t\,[(1-\pi)+\pi(S_t+\rho(1-S_t))].
+\]
+Free cash flow is $(1-c-o)\,\text{Rev}_t$, where $c$ is the inference share and $o$ the operating share, both proportional to revenue. Value is
+\[
+V=\sum_{t=1}^{10}\frac{(1-c-o)\,\text{Rev}_t}{(1+r)^t}+\frac{M\,\text{Rev}_{10}}{(1+r)^{10}}.
+\]
+
+\paragraph{The identity.} Because $V$ is linear in $\text{Rev}_t$, the value at risk relative to the no-decay value ($S\equiv1$) is
+\[
+1-\frac{V(S)}{V(1)}=\pi(1-\rho)\sum_t w_t(1-S_t),
+\]
+with value weights
+\[
+w_t=\frac{\kappa_t R_t}{\sum_s \kappa_s R_s},\qquad \kappa_t=\frac{1-c-o}{(1+r)^t}\ (t<10),\qquad \kappa_{10}=\frac{1-c-o+M}{(1+r)^{10}}.
+\]
+$S_t$ is the Kaplan--Meier survival curve read at mid-year and held at its last value beyond follow-up.
+
+\paragraph{Parameters.} The grid uses $r\in\{30,40,50\}\%$, $M\in\{3,6,10\}$ and $o=0.5$. The archetype inputs $(\pi,c,g)$ are $(0.6,0.40,0.8)$, $(0.25,0.20,0.6)$ and $(0.15,0.25,0.6)$.
+
+\paragraph{Self-checks.} The model is verified against six checks, each of which can fail:
+\begin{itemize}[nosep]
+\item the Gordon perpetuity, computed through the model;
+\item a hand-computed two-year case;
+\item the identity at $S\equiv0$;
+\item zero risk at $S\equiv1$;
+\item an independent loop implementation of the running-behind path;
+\item monotonicity in $\pi$.
+\end{itemize}
+
+\paragraph{Running behind and passing savings on.} A firm running $L=7$ months behind pays a fraction $e^{-\delta L/12}$ of the frontier inference price, and its own exclusivity curve is shifted by $L$. ``Passing the saving on'' is defined as keeping none of it, so its value effect is zero by definition.
+
+\paragraph{Why premiums vanish.} The structure behind the identity is simple. With imperfect substitutes and price competition, a capability premium survives only while no cheap substitute reaches the same level. Once one does, the premium is competed toward cost, unless switching costs or contracts retain the customer (the $\rho$ term). The harvest window measures the arrival time of that substitute.
+
+\section{Data and replication}\label{app:data}
+
+\paragraph{Sources.} The analyses use the following public sources:
+\begin{itemize}[nosep]
+\item Epoch AI benchmarking hub and ECI, retrieved December 2026 (CC-BY);
+\item LiteLLM price registry, the last commit of each month from September 2023 to December 2026, with SHAs listed in \texttt{data/SOURCES.md} (MIT licence);
+\item SEC EDGAR full-text search and XBRL company facts, fetched December 2026 with the SEC-required user agent;
+\item the laboratory launch catalogue \texttt{data/paper3/q6\_launches.csv}, 136 rows, with its SHA-256 hash recorded in \texttt{data/SOURCES.md}.
+\end{itemize}
+
+\paragraph{Price mapping.} Normalised names are matched exactly. If that fails, a model is matched by unique prefix, rejecting variant suffixes (mini, fast, pro, and similar) and minor-version continuations. Unmatched models are left unpriced.
+
+\paragraph{Firm sample.} The sample is defined by three EDGAR queries on AI cost language, run over 2025--2026 filings. Exclusions are by SIC code (3500--3699) and a named list of compute providers and laboratories. Pricing models are classed by keyword counts on the latest 10-K: seat or subscription, usage or consumption, or outcome or transaction. A stricter rule, requiring at least three hits and at least 1.5 times the runner-up, leaves many firms ``mixed''.
+
+\paragraph{Launch coding.} Each launch is assigned one of ten fixed categories. Uncertain dates are flagged in the catalogue's notes.
+
+\paragraph{Reproduction.} All estimates, tables and figures are generated from \texttt{output/paper3/*.json}. The command \texttt{paper3\_code/run\_all.sh} rebuilds every result, the macros in \texttt{paper3/generated/}, and this paper and its memo in about two minutes, and it stops on any error. The Q5 firm sample is frozen and is not re-queried.
+
+\section{Pre-registration outcomes, deviations and review history}\label{app:dev}
+
+\begin{table}[H]\centering\small\caption{Pre-registered studies and outcomes.}\label{tab:prereg}\tabin{tab_prereg}\end{table}
+
+\paragraph{Deviations.} The analyses depart from the pre-registrations as follows:
+\begin{itemize}[nosep]
+\item \textbf{Price validation.} After the validation stop, the author chose ``open weights count as cheap'' as the primary rule; four sensitivities are reported.
+\item \textbf{Price decline.} The monthly panel is reported alongside the pre-registered new-lows specification.
+\item \textbf{Frontier index.} The rule requiring at least four of the top five models to be priced is an addition. The mid-2025 split is exploratory.
+\item \textbf{Prices outside the harvest window.} The frontier index, the pass-through panel and the premium curve use all prices, including open-model host prices that failed validation. First-party-only versions give the same results: a premium of \premNineFP{}$\times$, and pass-through of \qFiveFPb{} ($p=\qFiveFPp$).
+\item \textbf{Exploratory additions after review:} the premium excluding Pro tiers, the harness edge in months over the laboratory's own harness, and all of Section~\ref{sec:robust}.
+\item \textbf{Harness portability.} Both tests stopped; their estimates are reported only.
+\item \textbf{Laboratory entry (Q6).} The study fell back to a descriptive catalogue.
+\item \textbf{Valuation (Q9).} The self-checks were rebuilt so that they exercise the model and can fail. The pre-registered ``premium share'' output is degenerate and is reported as a definition.
+\end{itemize}
+
+\paragraph{Review history.} Each round of analysis was reviewed by an independent adversarial reviewer. Every first draft of a round failed at least one review. The failures that changed conclusions were:
+\begin{itemize}[nosep]
+\item a ``27-fold a year'' price decline that came from using new-low months only;
+\item a ``flat frontier price'' built from failed name matches;
+\item a primary rule for open weights that was mis-implemented;
+\item a headline that every technical advantage is short-lived, when harness durability is unmeasured;
+\item a capability ``rent'' that was mostly premium serving-tier list prices;
+\item an overstatement of Claim A that cited laboratory entry as support;
+\item in a final full retest (independent re-derivation of every headline number, a code bug hunt, and a fresh reviewer), defects in the harvest window and price timing: same-day releases were ordered arbitrarily by an unstable sort, which decided whether a same-day sibling counted as cheap, and duplicate scores for one model were resolved arbitrarily (repeated row shuffles gave 5.3 months in most runs and the earlier reported 6.9 in a few); benchmarks with no cheap model were dropped rather than censored; open windows on retired benchmarks were followed to December 2026 rather than to the benchmark's last result; releases before the price data were priced at later list prices; the premium curve and frontier index compared start-of-month model sets with end-of-month price snapshots; the Kaplan--Meier median took the next event time when survival hit exactly one half; and two harness rows with a missing model name entered as a model called ``nan''. Correcting them moved the primary 50\% median from 6.9 to \winFifty{} months, the all-price premium within nine points from 18$\times$ to \premNine{}$\times$, and the harness sample to \qOneN{} pairs; we added a benchmark-bootstrap interval, a since-September-2023 restriction and the literal pre-registered censoring as a sensitivity. Two minor issues remain: reasoning-token surcharges are not in the blended prices, and some preview models are priced at their general-availability price.
+\end{itemize}
+Full logs, pre-registrations and scorecards are in \texttt{output/paper3/}. The follow-up programme (Section~\ref{sec:followup}) has its own pre-registrations, deviations log and review log in \texttt{output/paper4/}. Its re-derivations caught a model-mapping bug that had produced a spurious harness ``persistence'' result, an exposure-extraction defect, and several data-handling issues; none survives in the reported results.
+
+\end{document}

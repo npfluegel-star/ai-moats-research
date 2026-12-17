@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage[round, authoryear]{natbib}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{float}
+
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsection}{1em}{}
+\onehalfspacing
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+
+\input{generated/numbers}
+
+\title{The Harvest Window:\\
+\large Obsolescence, Spillovers, and the Capability Bet\\Priced into Frontier AI Labs}
+
+\author{Nicholas Fluegel\thanks{Robert Day School of Economics and Finance, Claremont McKenna College. I thank Epoch AI and OpenRouter for making their data publicly available under CC-BY licences. All errors are my own. Code and data provenance: see the replication appendix.}\\
+\small Robert Day School of Economics and Finance\\
+\small Claremont McKenna College}
+
+\date{This draft: December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+A companion paper estimated that a model's benchmark score rises with the prior capability frontier with elasticity $\lambda \approx \lamPaperOne$ and used that estimate to discipline a social planner's allocation of compute between improving and deploying models. This paper asks what the same forces imply for a single frontier laboratory. We first re-estimate $\lambda$ on Epoch AI data refreshed to December 2026. The level estimate replicates ($\hat\lambda = \lamFresh$), but benchmark-specific time trends absorb about \trendShare{} of it ($\hat\lambda = \lamTrend$, 95\% CI $\lamTrendCI$); a horse race against future-frontier placebos favours compounding over pure co-trending. Splitting the frontier into a laboratory's own prior best and its rivals' prior best, and correcting the resulting fixed-effects estimator for a Nickell-type bias by indirect inference, gives $\lambda_{own} = \lamOwnBC$ against $\lambda_{rival} = \lamRival$: capability spills over across laboratories at least as strongly as it compounds within them. The direct economic premium of a frontier model is short-lived: three independent measures---rival catch-up, price decay at fixed capability, and usage-share decay---put its annual obsolescence rate between \priceAll{} and \usageDelta. Measuring continuation value directly, as the gap between how fast a single model and a whole laboratory lose the frontier, shows that a laboratory's successors offset roughly 15--30\% of gross obsolescence, depending on how the non-constant hazards are summarised. Finally, we invert current valuations, measuring capability progress in Epoch Capabilities Index (ECI) points and keeping the companion paper's capability model off the critical path. At the revenue response OpenAI's own projections imply (\thetaOproj{} per ECI point), Anthropic's \$\mvA{} trillion market value requires about \dEbase{} more ECI points of frontier progress---roughly \dEbaseYrs{} years at the historical pace---with a single-input range of \dEsensLo{} to \dEsensHi{} points. OpenAI's \$\mvO{} billion valuation is reachable only under the lowest cost structure its reported figures allow (a since-superseded forecast), and then requires about \dEopenai{} points (\dEopenaiYrs{} years at a private-company discount rate; \dEopenaiCommon{} points at Anthropic's). OpenAI's valuation is the larger bet, and what decides both is cost structure and the durable revenue response to capability, not the length of the capability runway.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} frontier AI; technological spillovers; obsolescence; continuation value; implied valuation; benchmark econometrics.
+
+\medskip
+\noindent\textbf{JEL Codes:} O33; L13; G12; D24; C23.
+
+\newpage
+
+\section{Introduction}
+
+Frontier artificial-intelligence laboratories spend tens of billions of dollars a year training models whose commercial lead is measured in months. A new frontier model commands a price premium on release; within a few months, rivals match its benchmark scores, cheaper models reach the same capability tier, and usage migrates to the next release. Whether the expenditure is privately rational therefore turns on two questions. How fast does a frontier position lose its value, and how much of that value survives into the laboratory's next model? And, at the level of the firm, how long must capability keep improving for the training programme---and the market's valuation of the laboratory---to pay off?
+
+The companion paper \citep{fluegel2026} addressed a social planner's version of the problem. It estimated the elasticity $\lambda$ of a model's benchmark score with respect to the prior frontier on the same benchmark, using two-way fixed effects that exploit within-model, cross-benchmark variation, and obtained $\hat\lambda = \lamPaperOne$. That elasticity is an \emph{industry} quantity: it measures how much every new model builds on the best prior score by anyone. It does not show that the laboratory holding the frontier captures the benefit. This paper makes the move from planner to firm, in two parts.
+
+\textbf{Part A} measures obsolescence and the frontier premium. Section~\ref{sec:lambda} re-estimates $\lambda$ on data refreshed to December 2026 and subjects it to stress tests the companion paper did not run: benchmark-specific trends and placebos that replace the prior frontier with a future one. Section~\ref{sec:ownrival} splits $\lambda$ into an own-laboratory and a rival component. Section~\ref{sec:obsolescence} measures how fast a frontier model's premium decays, and Section~\ref{sec:continuation} measures how much of that decay a laboratory's continuation offsets.
+
+\textbf{Part B} asks what current valuations of Anthropic and OpenAI imply, in the spirit of implied volatility: start from the price, back out the assumption. Section~\ref{sec:eci} explains why the companion paper's capability index cannot carry this exercise and how capability progress is measured instead, in Epoch Capabilities Index points. Section~\ref{sec:runway} inverts the valuations three ways---required capability progress, iso-value curves, and a capability-free reverse discounted-cash-flow calculation.
+
+Four findings stand out.
+First, the companion paper's level estimate replicates on a panel more than five times larger (\lamFreshN{} versus 205 observations) ($\hat\lambda = \lamFresh$), but about \trendShare{} of it is absorbed by benchmark-specific time trends; the trend-adjusted elasticity is $\lamTrend$. A horse race between the prior and future frontiers favours compounding: the future frontier is never significantly positive once the prior frontier is included (and is negative in every cell of Table~\ref{tab:race}).
+Second, private compounding is weaker than spillover. After absorbing persistent laboratory-by-benchmark specialisation and correcting the resulting estimator for its downward bias, $\lambda_{own} = \lamOwnBC$ and $\lambda_{rival} = \lamRival$.
+Third, a frontier model's direct premium decays fast---gross obsolescence of \priceAll{} to \usageDelta{} per year---but a laboratory's successors offset roughly 15--30\% of it.
+Fourth, at the revenue response OpenAI's own projections imply, Anthropic's market value requires roughly four more years of frontier progress, while OpenAI's requires about nine at a private-company discount rate (about \dEopenaiCommonYrs{} at a common rate)---and is reachable at all only under the leanest cost structure its reported figures allow.
+
+The paper also documents its own corrections. The analysis was audited by four independent adversarial reviews; two model-based estimates of continuation value were withdrawn after review, and the reported estimate is a direct measurement. Appendix~\ref{app:review} lists every finding and its disposition, and Appendix~\ref{app:paper1} records corrections to the companion paper.
+
+\section{Related literature}
+
+The question of whether innovation benefits the innovator or its rivals is old. \citet{arrow1962} emphasised that knowledge is hard to appropriate; endogenous-growth models \citep{romer1990, aghion1992} make non-rival knowledge the engine of growth. The empirical spillover literature \citep{jaffe1986, griliches1992} separates the private and social returns to R\&D, and \citet{bloom2013} distinguish technology spillovers from product-market rivalry using firms' positions in technology and product space. Our own-versus-rival decomposition is a benchmark-level analogue: $\lambda_{own}$ is the private return to a laboratory's prior capability, $\lambda_{rival}$ the spillover from its rivals'.
+
+The persistence of leadership in races is studied in theory by \citet{gilbert1982}, \citet{reinganum1983} and \citet{fudenberg1983}, who show that persistence versus leapfrogging turns on the incumbent's efficiency and replacement effects and on whether R\&D experience accumulates. Our continuation-value measure is an empirical counterpart: it asks how much faster a laboratory loses the frontier than any single model it releases.
+
+Methodologically, we rely on two-way fixed effects with clustered inference \citep{cameron2015, correia2016}, survival analysis \citep{kaplan1958, cox1972}, and indirect inference \citep{gourieroux1993} to correct the dynamic-panel bias identified by \citet{nickell1981}. The valuation exercise borrows the logic, not the mathematics, of implied volatility \citep{black1973}. Data come from Epoch AI's benchmarking hub and model database, Epoch's inference-price analysis, and OpenRouter's public usage exports.
+
+\section{Data}\label{sec:data}
+
+\paragraph{Benchmarks.} The Epoch AI Benchmarking Hub \citep{epochbench}, downloaded 10 December 2026, reports scores by model version, organisation, release date and, for a minority of models, training compute. The companion paper used nine benchmarks; we retain those nine as the primary universe and extend to every non-superseded benchmark in Epoch's metadata (\nSurvBench{} benchmark files; \nRegBench{} with at least 15 scored models, used in regressions). Organisation strings are standardised to 44 laboratories; Google, Google Brain, Google Research and DeepMind map to Google DeepMind, and FAIR and Meta AI to Meta. Six ambiguous joint releases are mapped to the first-listed firm and logged.
+
+\paragraph{The compute filter.} The companion paper dropped every score without disclosed training compute \emph{before} constructing the frontier. Because closed laboratories rarely disclose compute, this removes 61--89\% of scored rows and, on most benchmarks, the actual frontier-setter (GPT-5.x Pro, Claude Opus 4.7, Gemini 3.1 Pro). We report both constructions; the primary specification builds the frontier from every scored model.
+
+\paragraph{Prices and usage.} Epoch publishes its analysis of inference prices \citep{epochprices} with the underlying tables embedded in the page: 119 cheapest-model-at-threshold observations with benchmark scores, and 371 further priced models, spanning November 2021 to February 2025. OpenRouter \citep{openrouter} publishes daily token shares for the top 50 models as immutable CC-BY snapshots; stitching four snapshots gives a contiguous panel from 21 August to 9 December 2026. Artificial Analysis time series and OpenRouter's live price endpoint were not used: the former requires a commercial licence and the latter's terms prohibit automated copying.
+
+\input{generated/tab_desc}
+
+\paragraph{Financials.} Anthropic's figures come from its S-1/A (No.~3, filed 17 November 2026), read directly from EDGAR. The primary filing corrects two figures circulating in secondary sources: recognised revenue in 2025 was \$4.585 billion, not the \$10 billion often reported, and the first nine months of 2026 show an operating loss of \$1.26 billion. Half-year and quarterly figures come from the original S-1 (filed 26 October 2026), also read directly; the two filings agree wherever they overlap. The S-1/A also reports about \$\commitTotal{} billion of committed future spend, substantially all compute and infrastructure, of which about \$451.6 billion falls before 2031. OpenAI's figures are press reports of leaked and projected data, flagged in Appendix~\ref{app:provenance}. Recognised and run-rate revenue are never combined.
+
+\section{Part A.1: Refreshing and stress-testing \texorpdfstring{$\lambda$}{lambda}}\label{sec:lambda}
+
+\subsection{Specification}
+For model $i$ on benchmark $b$, let $K_{ib}$ be the score and $\bar K_{ib}$ the best score by any model released earlier on the same benchmark. The companion paper's specification is
+\begin{equation}
+\ln K_{ib} = \alpha_i + \alpha_b + \lambda \ln \bar K_{ib} + \varepsilon_{ib}, \label{eq:twfe}
+\end{equation}
+estimated on models scored on at least two benchmarks. Model fixed effects absorb everything about a model---compute, release date, architecture---so $\lambda$ is identified from the fact that the same model faces different frontiers on different benchmarks. We add two stress tests. The first adds benchmark-specific linear time trends $\tau_b t_i$: if benchmarks with fast-rising frontiers also have fast-rising scores for reasons unrelated to building on the frontier, $\lambda$ will fall. The second is a placebo that replaces $\bar K_{ib}$ with the best score by other models released up to 6 or 12 months \emph{after} model $i$, a frontier that cannot have helped model $i$. We pre-registered a stop rule: if the trend specification made $\lambda$ insignificant, or if the placebo coefficient reached 75\% of the main estimate or fell inside its confidence interval, the analysis would halt for review.
+
+\subsection{Replication and inference}
+On the companion paper's own panel our code reproduces its estimate exactly (0.856554). Its standard error, however, was computed with leverage from the demeaned regressor alone; the exact HC3 standard error, which accounts for fixed-effect leverage, is \seGateHCthree, and the model-clustered error is \seGateCl{} (95\% CI \ciGateCl). Rebuilding the panel from the companion paper's raw files yields 0.860 rather than 0.857: seventeen rows tie on release date---variants such as a model's high- and low-effort settings---and the lag-one frontier rule lets same-day variants enter each other's frontier in an order set by the sort algorithm. We therefore also report a strict rule in which only earlier dates count.
+
+\subsection{Results}
+\input{generated/tab_lambda}
+
+Table~\ref{tab:lambda} reports the refreshed estimates. On fresh data the level estimate is stable: $\lamPaperFilt$ with the companion paper's compute filter and $\lamFresh$ (CI $\lamFreshCI$) on all \lamFreshN{} scored observations. Benchmark-specific trends reduce it to $\lamTrend$ (CI $\lamTrendCI$), or $\lamTrendStrict$ under the strict tie rule; across all \nRegBench{} benchmarks the trend-adjusted value is \lamMetaTrend. The trend specification therefore cuts the elasticity by roughly two-fifths without making it insignificant.
+
+The placebo triggered our stop rule: entered alone, the future frontier has coefficients $\placeboSixAlone$ and $\placeboTwelveAlone$. This test, however, has little power. Within a model, a benchmark with a high frontier today will have a high frontier in six months, so the future frontier is close to a relabelled copy of the prior one. Table~\ref{tab:race} enters both jointly. Without trends the prior frontier retains \raceSixPrior{} (6 months) and \raceTwelvePrior{} (12 months) while the future frontier turns negative (\raceSixFut, \raceTwelveFut); with trends the prior frontier retains \raceSixPriorTr{} and \raceTwelvePriorTr{} and the future frontier is again non-positive. Pure co-trending predicts the reverse. We read the evidence as compounding whose magnitude is closer to the trend-adjusted $\lamTrend$ than to the companion paper's value, and carry the trend-adjusted estimate forward. Leave-one-benchmark-out estimates span $[\loboMin, \loboMax]$, wider than the companion paper reported; GPQA Diamond is the influential benchmark (Appendix Table~\ref{tab:lobo}).
+
+\input{generated/tab_race}
+
+\section{Part A.2: Own frontier versus rival frontier}\label{sec:ownrival}
+
+\subsection{Specification}
+The industry elasticity does not say who benefits. We split the prior frontier into the best earlier score by model $i$'s own laboratory, $\bar K^{own}_{ib}$, and by any other laboratory, $\bar K^{rival}_{ib}$:
+\begin{equation}
+\ln K_{ib} = \alpha_i + \alpha_b + \lambda_{own}\ln\bar K^{own}_{ib} + \lambda_{rival}\ln\bar K^{rival}_{ib} + \gamma_1 D^{no\,own}_{ib} + \gamma_2 D^{no\,rival}_{ib} + \varepsilon_{ib}, \label{eq:ownrival}
+\end{equation}
+where the indicators keep observations for which a laboratory has no prior score. Frontiers use the strict date rule, so a model's same-day variants never count as its own prior.
+
+\subsection{Specialisation and its correction}
+In the pre-specified version of \eqref{eq:ownrival} the stop rule triggered again, and this time the horse race confirmed it: with trends, a laboratory's \emph{future} own frontier (\specRaceSixFutOwn) dominated its prior own frontier (\specRaceSixPriorOwn). A laboratory's later best score on a benchmark predicts its current model better than its earlier best. That is the signature of persistent specialisation---a laboratory strong at coding stays strong at coding---rather than compounding. We therefore add laboratory-by-benchmark fixed effects, which absorb specialisation and identify $\lambda_{own}$ from changes in a laboratory's own frontier over time.
+
+That remedy creates a second problem. $\bar K^{own}_{ib}$ is a running maximum of the laboratory's earlier scores on the same benchmark, so it behaves like a lagged dependent variable, and demeaning within small laboratory-by-benchmark cells (median four observations) biases its coefficient toward zero \citep{nickell1981}. We correct the bias by indirect inference \citep{gourieroux1993}: we simulate \eqref{eq:ownrival} on the actual panel structure---the same models, dates, laboratories and benchmarks---with residual and fixed-effect dispersions calibrated to the fitted model (residual s.d.\ \nickellSigma), estimate the specification on each simulated panel, and find the true $\lambda_{own}$ whose mean estimate matches the observed one. The bias is roughly $-0.07$ throughout the relevant range; $\lambda_{rival}$ is essentially unbiased.
+
+\input{generated/tab_ownrival}
+
+\subsection{Results}
+Table~\ref{tab:ownrival} collects the estimates. With laboratory-by-benchmark effects and trends, the uncorrected $\lambda_{own}$ is \lamOwnRaw{} (s.e.\ \lamOwnRawSE) and $\lambda_{rival}$ is \lamRival{} (s.e.\ \lamRivalSE); the Wald test of equality gives $p = \waldOwnRival$. The bias-corrected own elasticity is \lamOwnBC{} (mapped interval \lamOwnBCCI). Private compounding exists but is smaller than spillover: a laboratory's next model gains at least as much from its rivals' best work as from its own.
+
+Two qualifications matter. Inside the corrected specification the six-month placebo is inconclusive on the nine primary benchmarks---the future own frontier (\obRaceSixFut, s.e.\ \obRaceSixFutSE) is imprecise and nominally above the prior own frontier (\obRaceSixPrior)---so specialisation is reduced, not eliminated. And the ordering is not universal: across all \nRegBench{} benchmarks without laboratory-by-benchmark effects, the two elasticities tie (\metaOwnTr{} and \metaRivalTr). Identification is not concentrated: \nOrgsEighty{} laboratories supply 80\% of the identifying variation in $\lambda_{own}$ (Table~\ref{tab:ident}). The simulation behind the bias correction is in Appendix Table~\ref{tab:bias}; laboratory-specific own elasticities from the pre-specified model, which fails the placebo, are in Appendix Table~\ref{tab:labs}.
+
+\input{generated/tab_ident}
+
+\section{Part A.3: How fast does the frontier premium decay?}\label{sec:obsolescence}
+
+We measure obsolescence three ways, summarised in Table~\ref{tab:delta}.
+
+\paragraph{Catch-up.} A frontier event occurs when a model's score beats every score released on earlier dates. For each of the \nEvents{} such events across \nSurvBench{} benchmarks we record the time until a rival laboratory's model exceeds it. Two definitions matter. The \emph{per-model} hazard ends the spell when a rival beats that model's score, so the laboratory's own successors do not save it; this is the gross obsolescence of a single model's frontier position, \deltaModel{} per year (median \medModel{} days). The \emph{laboratory-level} hazard ends the spell only when a rival beats the laboratory's running best, \deltaLab{} per year (median \medLab{} days). Figure~\ref{fig:survival} shows the survival curves. Cox models stratified by benchmark show that larger leaps last longer (hazard ratio \hrAdvance{} per log point of advance) and that rivals overtake OpenAI's and Anthropic's running best at \hrOpenAI{} and \hrAnthropic{} times the rate for other laboratories (Google DeepMind: \hrGoogle). Table~\ref{tab:cox} reports the full model. Catch-up by models trained with \emph{less} compute is slower (median \medCheaper{} days) but measured on few events, because closed laboratories rarely disclose compute.
+
+\paragraph{Price at fixed capability.} Within Epoch's capability tiers, log price on time with tier fixed effects falls at \priceAll{} per year across all priced models (prices fall to \priceAllMult{} of their level each year) and at \priceLow{} for the cheapest model at each threshold. The cross-sectional elasticity of price with respect to benchmark score---the price buyers pay for capability---is $g = \gradG$ (s.e.\ \gradSE). Because the sample selects the cheapest model at each threshold, this is a lower bound.
+
+\paragraph{Usage.} After its peak, a model's share of daily OpenRouter tokens halves every \usageHalf{} days across \usageModels{} models, an annual rate of \usageDelta. The export lists only the top 50 models, which truncates fast decliners and biases this rate downward; OpenRouter traffic also leans toward open-weight models.
+
+\input{generated/tab_delta}
+\input{generated/tab_cox}
+
+The three families measure different objects---how long a model stays on top, how fast a capability level becomes cheap, how fast buyers leave---but agree on order of magnitude: a frontier model's premium has a half-life of roughly 1.5 to 4.5 months. These rates are some twenty to sixty times paper 1's capability depreciation rate of 0.1, which measures a different object.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/p3_survival_price.png}
+\caption{Left: Kaplan--Meier survival of frontier positions. Right: lowest price per million tokens at fixed capability, by Epoch tier.}\label{fig:survival}
+\end{figure}
+
+\section{Part A.4: Continuation value and effective obsolescence}\label{sec:continuation}
+
+A frontier position is worth more than its direct harvest if it helps the laboratory's next model. The brief for this project defined effective obsolescence as gross obsolescence net of that continuation value. The two hazards of Section~\ref{sec:obsolescence} measure exactly this decomposition on the same events. The per-model hazard counts the laboratory's own successor as a loss; the laboratory-level hazard counts it as a continuation. Hence
+\begin{equation}
+\delta_{eff} = \delta_{lab}, \qquad \text{offset} = 1 - \frac{\delta_{lab}}{\delta_{model}} .
+\end{equation}
+Across all benchmarks $\delta_{model} = \deltaModel$ and $\delta_{lab} = \deltaLab$: with constant hazards, continuation offsets \offset{} of gross obsolescence (benchmark-cluster bootstrap 95\% interval \offsetCI; $\delta_{eff} \in \deltaEffCI$), and the paper-1 benchmark subset gives the same point estimate. Hazards are not constant over a spell, however: the laboratory-level measure turns some spells into long censored tails. Table~\ref{tab:contin} reports the offset under capped follow-up, Kaplan--Meier medians and restricted mean survival time; the defensible range is about 15--30\%, with the constant-hazard figure at its upper end.
+
+\input{generated/tab_contin} Figure~\ref{fig:offset} shows the two survival curves and the bootstrap distribution. By laboratory, OpenAI's and Anthropic's successors extend their positions by about a third (constant-hazard, upper-end figures of 34\% and 36\%); Google DeepMind's add almost nothing, because its frontier models are usually overtaken by a rival before its own next model arrives.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/p4_value_offset.png}
+\caption{Left: survival of a single model's frontier position (per-model) and of the laboratory's position (laboratory-level). Right: bootstrap distribution of the continuation offset.}\label{fig:offset}
+\end{figure}
+
+The measured offset includes every reason a laboratory's next model keeps it on top: private compounding, release cadence, talent and data. Section~\ref{sec:ownrival}'s small $\lambda_{own}$ suggests compounding is only part of it. We do not decompose the offset with a structural model, for a reason that motivates Part B: the companion paper's law of motion has one free scale, and a model-based continuation value inherits it. In the two-laboratory version of that law, the half-life of a capability lead ranges from 0.3 to 5 years depending only on the arbitrary initial level of capability (Appendix~\ref{app:model}). Two earlier model-based estimates in this project ($-19\%$ and $+62\%$) were artefacts of that indeterminacy and of an inconsistent discretisation, and were withdrawn after review.
+
+\section{Part B.1: Measuring capability progress}\label{sec:eci}
+
+A natural route to Part B runs through the companion paper's law of motion, $\dot K = \gamma(\alpha C)^{\beta}K^{\lambda}(1-K/K_{max}) - \delta_K K$, with a logistic ceiling whose distance defines a ``runway''. We pursued that route and abandoned it after three independent reviews (Appendix~\ref{app:superseded}). Its core difficulty is that the law is invariant to rescaling $K$ by $s$ and $\gamma$ by $s^{1-\lambda}$, so any runway expressed in years depends on an arbitrary normalisation; grounding the scale in the Epoch Capabilities Index helps only through the curvature of the 2023 plateau, and a runway defined as the time to reach $K_{max}/2$ saturates at zero for ceilings that still permit substantial progress.
+
+We therefore measure progress directly. The Epoch Capabilities Index (ECI) places models on a common scale; its running maximum rose at \vMid{} points a year over 2023--2026 (\vRecent{} on 2024--2026 data). Part B uses the ECI only for this rate of progress, $v$. Revenue responds to progress through $\theta_E$, the log-revenue response per ECI point. Table~\ref{tab:windows} measures $\theta_E$ from Anthropic's filings. The S-1's quarterly results, with the third quarter from the S-1/A, give seven quarters of recognised revenue; regressing its logarithm on the ECI frontier at each quarter's midpoint gives \qregPct{} per point (standard error about \qregSE), with \qregTwoFive{} on 2025 alone and \qregTwoSix{} on 2026 alone, and two-point windows give \winYear--\winQHi. The stability is striking, but it is a time-series association: revenue and capability rose together quarter after quarter, so the slope also absorbs enterprise adoption---the same co-trending problem Part A confronted for $\lambda$---and extrapolated forward it overshoots the reported end-October run-rate. Part B accordingly treats $\theta_E$ as a dimension to vary, with roughly \qregPct{} per point as an upper envelope rather than a durable causal elasticity.
+
+\input{generated/tab_windows}
+
+\section{Part B.2: What valuations imply}\label{sec:runway}
+
+\subsection{The valuation identity}
+Progress arrives at rate $v$ until a further $\Delta E^{*}$ points have accrued ($T^{*}=\Delta E^{*}/v$), then stops industry-wide. Revenue is $R_t = R_0\exp\{\theta_E v\min(t,T^{*})\}$, with $R_0$ the latest recognised revenue (Anthropic: third-quarter 2026 $\times4$, which lies inside the reported run-rate band, with training spend from the same quarter; OpenAI: its 2026 projection). Free cash flow is $(m-o)R_t - S_t$: $m$ is the gross margin, $o$ other operating costs as a share of revenue (all three measured from Anthropic's nine-month 2026 income statement, which they reproduce exactly), and $S_t = S_0e^{\mu_S t}$ training spend while progress continues, zero thereafter. Enterprise value is
+\begin{equation}
+EV = \int_0^{T^{*}} e^{-rt}\big[(m-o)R_0e^{\theta_E v t} - S_0e^{\mu_S t}\big]dt + e^{-rT^{*}}\frac{(m-o)R_0e^{\theta_E vT^{*}}}{r},
+\end{equation}
+in closed form, with $r$ the brief's cost of capital. No capability scale, ceiling or horizon convention enters. Setting $EV$ equal to market value and solving for $\Delta E^{*}$ gives the further progress the price requires (Section~\ref{sec:req}); tracing the solution across $\theta_E$ gives the iso-value curve (Figure~\ref{fig:iso}); replacing $\theta_E v$ with the observed revenue growth rate gives a reverse discounted-cash-flow calculation with no capability concept at all (Table~\ref{tab:dcf}). Training spend growing at 45\% a year is not an arbitrary choice: over 2027--2030 the model's training and inference spending sums to about \$\commitModel{} billion, the same order as the \$451.6 billion Anthropic has already committed for that period.
+
+\subsection{Required progress}\label{sec:req}
+\input{generated/tab_required}
+
+At the revenue response OpenAI's own 2026--2030 projection implies (\thetaOproj{} per point), Anthropic's \$\mvA{} trillion requires \dEbase{} more ECI points, about \dEbaseYrs{} years of frontier progress (Table~\ref{tab:required}). At 2\% per point no amount of progress reaches the price; at 10\% per point it requires about \dEten. The reverse DCF agrees with the high-response end of this range: the price is covered by \dcfLo--\dcfHi{} more years of Anthropic's observed revenue growth (Table~\ref{tab:dcf}).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/p5b_iso.png}
+\caption{Iso-value curves: combinations of revenue response per ECI point and further ECI progress at which modelled value equals market value (low, mid and high). Grey vertical lines mark measured responses---Anthropic's filing windows and OpenAI's projection; horizontal lines mark 1, 3, 5 and 10 years of progress at the historical rate.}\label{fig:iso}
+\end{figure}
+
+OpenAI's case turns on cost structure. With an operating-cost share at Anthropic's level or at the level implied by OpenAI's current \$45 billion cash-burn estimate, its 33\% adjusted gross margin is below its operating costs, incremental revenue does not pay for itself, and no combination of progress and monetisation reaches the price. This is a condition of the inputs, not a finding about capability. Only the cost share implied by the earlier, superseded \$25 billion burn forecast makes the valuation reachable; at its projected response it then requires \dEopenai{} points (\dEopenaiYrs{} years), rising steeply as training spend grows faster and becoming unreachable once training grows at 60\% a year or more---OpenAI's own plan implies about 71\%. Below a revenue response of about \muRatioPct{} per point ($\theta_E=\muRatio$, the ratio of training growth to progress), revenue cannot outgrow the training bill; that threshold is a parameter ratio.
+
+\input{generated/tab_dcf}
+
+\subsection{Sensitivity}
+\input{generated/tab_sens}
+
+Table~\ref{tab:sens} changes one input at a time. At \thetaOproj{} per point, Anthropic's requirement spans \dEsensLo--\dEsensHi{} points. The largest change comes from relaxing the assumption that progress stops industry-wide: if only Anthropic stops while rivals continue, its post-progress revenue decays at the laboratory-level obsolescence rate from Section~\ref{sec:obsolescence} and the requirement rises to \dElabStop{} points. What matters is whether progress stops for everyone: across Part A's range of obsolescence rates the lab-only-stop requirement is \labStopLo--\labStopHi{} points, against \labStopInf{} if revenue vanished at once. Treating part of non-inference compute as something other than training changes the answer little. When revenue grows more slowly than training spend ($\theta_E v<\mu_S$), value is hump-shaped in progress---more progress first adds then destroys value---and the price is met only on a bounded range; the tables report the first crossing.
+
+\subsection{Break-even}
+\input{generated/tab_vone}
+
+Continuing to train beats stopping only if each ECI point buys at least \vOneALo--\vOneAHi{} more revenue for Anthropic (across five- to fifteen-year horizons) and \vOneOLo--\vOneOHi{} for OpenAI under the low-burn cost share (Table~\ref{tab:vone}). For horizons of ten years or more the answer is almost the same whether a stopped laboratory keeps all its revenue or loses it instantly, because a training bill compounding at 45\% a year dominates both paths; at five years Anthropic's threshold falls from \vOneFiveZero{} to \vOneFiveInf{} as the stop-decay rate rises from zero to infinity. Over the horizons the brief emphasises, break-even is therefore governed by the growth of training spend rather than by obsolescence.
+
+\subsection{Who bets bigger}
+At a common revenue response, Anthropic's price requires roughly four years of frontier progress and OpenAI's roughly nine at its private-company discount rate (\dEopenaiCommonYrs{} years at Anthropic's 11\%), together with a cost structure at or below the leanest end of what has been reported. Applying the same one-input change to both laboratories---a common or lower discount rate, the low end of each valuation, or a laboratory-only stop---preserves the ordering. The deciding inputs are OpenAI's cost structure and, for both laboratories, the durable revenue response to capability; the progress rate, maintenance spending and horizon conventions matter little.
+
+\section{Discussion and limitations}\label{sec:discussion}
+
+The results support a simple picture of the frontier-laboratory business. Capability compounds across the industry more than within firms; any single model's premium is gone within months; a laboratory's pipeline recovers roughly 15--30\% of that decay; and current valuations are bets on monetisation and cost structure more than on the length of the capability runway: Anthropic's price needs about four more years of frontier progress at a modest revenue response, while OpenAI's needs about nine at a private-company discount rate and the leanest cost structure it has reported, a since-superseded forecast.
+
+Several limitations qualify this picture. Benchmark scores are not revenue: a laboratory can lose the top score and keep its customers, so $\lambda_{own}$, $\lambda_{rival}$ and the continuation offset describe capability positions, not market shares. The own-frontier placebo remains inconclusive on the primary benchmarks. Anthropic's measured revenue response varies widely across filing windows and almost certainly mixes capability with a one-off adoption wave, which is why Part B reports curves rather than a point. Part B's base case assumes progress stops industry-wide; if only one laboratory stops, its requirement roughly doubles. OpenAI has no reported operating-cost figure; its results are conditional on cost shares bounded by its own cash-burn reports, the reachable case rests on a superseded forecast, and every OpenAI input is press-reported. Enterprise value is set equal to equity value because net cash is not in our data. The price data end in February 2025, before reasoning-model price tiers.
+
+\subsection{Implications for the planner problem}
+The companion paper calibrated its social planner to $\lambda = \lamPaperOne$. Three results here bear on that calibration. First, the trend-adjusted elasticity is closer to \lamTrend{}, which moves the planner away from the upper edge of the intermediate-strong regime where the companion paper placed it; the companion paper's regret-robust allocation was $[0.53, 0.66]$ across priors, including one centred at 0.52, so the qualitative recommendation likely survives; but its optimal constant allocation and its dynamic-flexibility gain, both computed at \lamPaperOne, should be recomputed at the lower value. Second, the inference in the companion paper understated uncertainty: with clustered standard errors its interval includes $\lambda = 1$, so the regret-robust analysis that paper developed is the appropriate lens rather than a point calibration. Third, because most compounding is industry-wide spillover, the planner's problem and the firm's problem diverge: a social planner internalises $\lambda_{rival}$, a laboratory does not. With $\lambda_{rival}$ at least as large as $\lambda_{own}$, private incentives under-weight the very channel that makes meta-investment socially valuable---the classic spillover wedge of \citet{griliches1992} and \citet{bloom2013}, here measured in benchmark space.
+
+\subsection{Future work}
+Four extensions follow directly. Revenue data at the laboratory-quarter level, which public filings will now begin to supply, would let $\theta_E$ be estimated as a panel elasticity rather than read off a handful of windows. Price histories after February 2025, covering reasoning-model tiers, would update the price-capability gradient and the price-decay measure of obsolescence. Usage data by laboratory rather than by model would connect benchmark positions to market shares directly. And an equilibrium model in which laboratories choose training intensity, taking the measured $\lambda_{own}$ and $\lambda_{rival}$ as technology, would turn Part B's partial-equilibrium inversion into a test of whether current valuations are consistent with optimal behaviour.
+
+\section{Conclusion}
+
+Refreshing and stress-testing the companion paper's central estimate shows that AI capability does compound on the prior frontier, but by less than the planner model assumed, and mostly as industry-wide spillover rather than as a private advantage. A frontier model's premium decays at annual rates between \priceAll{} and \usageDelta; a laboratory's pipeline offsets roughly 15--30\% of that decay (\offset{} under constant hazards). Measured in capability-index points, current valuations say less about how long capability will keep improving than about how much revenue each increment will buy and at what cost. Anthropic's price is consistent with about four more years of frontier progress at a modest revenue response; OpenAI's requires about nine at a private-company discount rate and the leanest cost structure it has reported, a since-superseded forecast. Both are testable as new filings arrive.
+
+\begin{thebibliography}{99}
+\bibitem[Aghion and Howitt(1992)]{aghion1992} Aghion, P. and P. Howitt (1992). A model of growth through creative destruction. \emph{Econometrica} 60(2), 323--351.
+\bibitem[Arrow(1962)]{arrow1962} Arrow, K. J. (1962). Economic welfare and the allocation of resources for invention. In R. R. Nelson (ed.), \emph{The Rate and Direction of Inventive Activity}, 609--626. Princeton University Press for NBER.
+\bibitem[Black and Scholes(1973)]{black1973} Black, F. and M. Scholes (1973). The pricing of options and corporate liabilities. \emph{Journal of Political Economy} 81(3), 637--654.
+\bibitem[Bloom et~al.(2013)]{bloom2013} Bloom, N., M. Schankerman and J. Van Reenen (2013). Identifying technology spillovers and product market rivalry. \emph{Econometrica} 81(4), 1347--1393.
+\bibitem[Cameron and Miller(2015)]{cameron2015} Cameron, A. C. and D. L. Miller (2015). A practitioner's guide to cluster-robust inference. \emph{Journal of Human Resources} 50(2), 317--372.
+\bibitem[Correia(2016)]{correia2016} Correia, S. (2016). A feasible estimator for linear models with multi-way fixed effects. Working paper.
+\bibitem[Cox(1972)]{cox1972} Cox, D. R. (1972). Regression models and life-tables. \emph{Journal of the Royal Statistical Society, Series B} 34(2), 187--220.
+\bibitem[Epoch AI(2026a)]{epochbench} Epoch AI (2026a). Capabilities \& benchmarking. \url{https://epoch.ai/benchmarks}. Retrieved 10 December 2026. CC-BY 4.0.
+\bibitem[Epoch AI(2026b)]{epochprices} Epoch AI (2026b). AI inference price trends (data insight). \url{https://epoch.ai/data-insights/ai-inference-price-trends}. Retrieved 10 December 2026.
+\bibitem[Fluegel(2026)]{fluegel2026} Fluegel, N. (2026). The meta-allocation of compute: Optimal investment in recursive self-improvement under empirically disciplined uncertainty. Working paper, Claremont McKenna College.
+\bibitem[Fudenberg et~al.(1983)]{fudenberg1983} Fudenberg, D., R. Gilbert, J. Stiglitz and J. Tirole (1983). Preemption, leapfrogging and competition in patent races. \emph{European Economic Review} 22(1), 3--31.
+\bibitem[Gilbert and Newbery(1982)]{gilbert1982} Gilbert, R. J. and D. M. G. Newbery (1982). Preemptive patenting and the persistence of monopoly. \emph{American Economic Review} 72(3), 514--526.
+\bibitem[Gouri\'eroux et~al.(1993)]{gourieroux1993} Gouri\'eroux, C., A. Monfort and E. Renault (1993). Indirect inference. \emph{Journal of Applied Econometrics} 8(S1), S85--S118.
+\bibitem[Griliches(1992)]{griliches1992} Griliches, Z. (1992). The search for R\&D spillovers. \emph{Scandinavian Journal of Economics} 94, S29--S47.
+\bibitem[Jaffe(1986)]{jaffe1986} Jaffe, A. B. (1986). Technological opportunity and spillovers of R\&D. \emph{American Economic Review} 76(5), 984--1001.
+\bibitem[Kaplan and Meier(1958)]{kaplan1958} Kaplan, E. L. and P. Meier (1958). Nonparametric estimation from incomplete observations. \emph{Journal of the American Statistical Association} 53(282), 457--481.
+\bibitem[Nickell(1981)]{nickell1981} Nickell, S. (1981). Biases in dynamic models with fixed effects. \emph{Econometrica} 49(6), 1417--1426.
+\bibitem[OpenRouter(2026)]{openrouter} OpenRouter (2026). OpenRouter model rankings, daily token share. Snapshots 2026-09-20 to 2026-12-10. CC-BY 4.0.
+\bibitem[Reinganum(1983)]{reinganum1983} Reinganum, J. F. (1983). Uncertain innovation and the persistence of monopoly. \emph{American Economic Review} 73(4), 741--748.
+\bibitem[Romer(1990)]{romer1990} Romer, P. M. (1990). Endogenous technological change. \emph{Journal of Political Economy} 98(5), S71--S102.
+\end{thebibliography}
+
+\appendix
+\section{Corrections to the companion paper}\label{app:paper1}
+Four issues in \citet{fluegel2026} were confirmed. (i) The instrumental-variable estimate exceeds the TWFE estimate by 0.542, described as ``roughly eight TWFE standard errors''; using the standard error of the difference the Hausman-type statistic is about 2.5. (ii) The leave-one-benchmark-out table has eight rows for nine benchmarks; SWE-bench Verified is missing. (iii) The gap between absolute and normalised regret is 15 percentage points, not 0.15 percentage points. (iv) The inverse-variance-weighted summary averages specifications 1 and 2, which are identical, and gives 47\% weight to a specification the paper describes as biased; it should be dropped. In addition, the reported standard error ignores fixed-effect leverage (Section~\ref{sec:lambda}), the frontier excludes models without disclosed compute (Section~\ref{sec:data}), same-day variants enter each other's frontier, and the IV estimate is fragile, rising to 7.07 (s.e.\ 6.85) on the eleven-benchmark expanded panel.
+
+\section{Model-based continuation value}\label{app:model}
+In the two-laboratory version of the companion paper's law of motion, with own and rival frontier exponents, a capability lead decays monotonically at a rate proportional to $1 + \lambda_{rival} - \lambda_{own}$. The level of that rate depends on the capability scale: with the same $\lambda$, the half-life of a lead is 0.30, 0.88, 2.30 and 4.96 years at initial levels 0.1, 1, 10 and 100, and 1.84 years at the ECI-calibrated level (using the superseded calibration of Appendix~\ref{app:superseded}). Because a capability lead is a different object from holding the top benchmark score, we do not use the model to measure continuation value.
+
+\section{Robustness}\label{app:robust}
+\input{generated/tab_lobo}
+\input{generated/tab_bias}
+\input{generated/tab_labs}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.6\linewidth]{figures/p3_usage.png}
+\caption{Post-peak usage share of OpenRouter models, August--December 2026.}
+\end{figure}
+Further robustness---the extension to every Epoch benchmark, horse races under every frontier construction, and the full Part B grids over progress rate, training growth and maintenance spending---is reported in the replication outputs (\texttt{output/*.md}).
+
+\section{Superseded approach to Part B}\label{app:superseded}
+An earlier version of Part B computed a ``runway''---years until capability reaches half of a logistic ceiling under the companion paper's law of motion---with the capability scale pinned by fitting the law to the ECI frontier. Three independent reviews rejected it: the scale is identified only by the 2023 plateau (from 2024 onward the model ties a linear trend); the runway definition saturates at zero for ceilings that still allow substantial progress (Anthropic's ``zero'' concealed about 47 ECI points); and the revenue response was taken from a single window. The calibration is kept in the replication outputs (\texttt{eci\_calibration.md}, \texttt{implied\_runway\_lawofmotion.md}) for transparency.
+
+\section{Data provenance}\label{app:provenance}
+\input{generated/tab_prov}
+
+Benchmark, model and price data are from Epoch AI (CC-BY 4.0); usage data from OpenRouter's public exports (CC-BY 4.0). Anthropic's 2025 revenue, nine-month 2026 revenue, cost of revenue, compute and infrastructure, total operating expenses, operating loss and share counts are taken directly from its S-1/A No.~3; half-year and quarterly figures, including those used to isolate the third quarter, come from the original S-1; both filings were read directly from EDGAR, and \texttt{financials.csv} was corrected against them (the original is kept as a dated backup). Anthropic's market capitalisation range (\$1.27--1.72 trillion) is from financial-data providers. All OpenAI inputs are press reports of leaked or projected figures. Mistral is excluded from Part B because no training-spend or margin figures exist in the data.
+
+\section{Review log}\label{app:review}
+Four independent adversarial reviews audited the analysis. A pre-registered stop rule first flagged specialisation in the own-versus-rival estimator (corrected with laboratory-by-benchmark effects). The first review found the resulting Nickell-type bias (corrected), that the gross obsolescence rate conflated per-model and laboratory-level hazards (now both reported), and that a discrete lead map produced a spurious negative continuation value (withdrawn). The second showed that the replacement model-based continuation value ($+62\%$) was set by an unidentified capability scale and double-counted persistence (withdrawn in favour of the direct measurement), and identified timing and period-consistency errors in the valuation inputs (corrected). The third rejected the law-of-motion runway (Appendix~\ref{app:superseded}) and showed that the continuation offset depends on the survival estimator (now reported as a range). The fourth reviewed the rebuilt Part B; it confirmed the valuation engine and the reverse DCF, and required the sensitivity, break-even and reality-check disclosures now in Section~\ref{sec:runway}. All findings and dispositions are recorded in \texttt{output/review\_log.md}.
+
+\end{document}

@@ -1,0 +1,596 @@
+{
+ "primary": {
+  "map": "primary",
+  "categories": {
+   "browser/RPA agents": {
+    "km": {
+     "0.5": {
+      "n": 1,
+      "closed": 1,
+      "n_bench": 1,
+      "median": 3.9421813403416555,
+      "s12": 0.0,
+      "ci_lo": 3.9421813403416555,
+      "ci_hi": 3.9421813403416555
+     }
+    },
+    "gap_ratio": 0.8779472954230236,
+    "n_benchmarks": 1,
+    "qualifies": false
+   },
+   "coding tools": {
+    "km": {
+     "0.5": {
+      "n": 13,
+      "closed": 8,
+      "n_bench": 13,
+      "median": 3.416557161629435,
+      "s12": 0.0,
+      "ci_lo": 2.9566360052562417,
+      "ci_hi": 5.387647831800263
+     },
+     "0.75": {
+      "n": 7,
+      "closed": 4,
+      "n_bench": 7,
+      "median": 4.829172141918528,
+      "s12": 0.0,
+      "ci_lo": 3.712220762155059,
+      "ci_hi": NaN
+     },
+     "0.9": {
+      "n": 2,
+      "closed": 0,
+      "n_bench": 2,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.8108584873611233,
+    "n_benchmarks": 13,
+    "qualifies": true,
+    "frontier_dependent": false
+   },
+   "design/creative": {
+    "km": {
+     "0.5": {
+      "n": 2,
+      "closed": 1,
+      "n_bench": 2,
+      "median": 1.4783180026281209,
+      "s12": 0.5,
+      "ci_lo": 1.4783180026281209,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.6793524973736988,
+    "n_benchmarks": 2,
+    "qualifies": false
+   },
+   "education": {
+    "km": {
+     "0.5": {
+      "n": 1,
+      "closed": 1,
+      "n_bench": 1,
+      "median": 12.319316688567673,
+      "s12": 1.0,
+      "ci_lo": 12.319316688567673,
+      "ci_hi": 12.319316688567673
+     },
+     "0.75": {
+      "n": 1,
+      "closed": 0,
+      "n_bench": 1,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     },
+     "0.9": {
+      "n": 1,
+      "closed": 0,
+      "n_bench": 1,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.8123767798466593,
+    "n_benchmarks": 1,
+    "qualifies": false
+   },
+   "productivity/docs": {
+    "km": {
+     "0.5": {
+      "n": 2,
+      "closed": 1,
+      "n_bench": 2,
+      "median": 5.321944809461235,
+      "s12": 0.0,
+      "ci_lo": 5.321944809461235,
+      "ci_hi": NaN
+     },
+     "0.75": {
+      "n": 1,
+      "closed": 0,
+      "n_bench": 1,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.8262411347517732,
+    "n_benchmarks": 2,
+    "qualifies": false
+   },
+   "search/answers": {
+    "km": {
+     "0.5": {
+      "n": 2,
+      "closed": 1,
+      "n_bench": 2,
+      "median": 11.268068331143231,
+      "s12": 0.0,
+      "ci_lo": 11.268068331143231,
+      "ci_hi": NaN
+     },
+     "0.75": {
+      "n": 1,
+      "closed": 0,
+      "n_bench": 1,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     },
+     "0.9": {
+      "n": 1,
+      "closed": 0,
+      "n_bench": 1,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.6482109191643262,
+    "n_benchmarks": 2,
+    "qualifies": false
+   }
+  },
+  "pooled": {
+   "0.5": {
+    "n": 21,
+    "closed": 13,
+    "n_bench": 21,
+    "median": 4.139290407358739,
+    "s12": 0.13660714285714284,
+    "ci_lo": 2.9894875164257555,
+    "ci_hi": 11.268068331143231
+   },
+   "0.75": {
+    "n": 10,
+    "closed": 4,
+    "n_bench": 10,
+    "median": 4.829172141918528,
+    "s12": 0.2370370370370371,
+    "ci_lo": 3.712220762155059,
+    "ci_hi": NaN
+   },
+   "0.9": {
+    "n": 4,
+    "closed": 0,
+    "n_bench": 4,
+    "median": null,
+    "s12": 1.0,
+    "ci_lo": NaN,
+    "ci_hi": NaN
+   }
+  },
+  "qualifying": [
+   "coding tools"
+  ],
+  "verdict": "STOP: only 1 categories have >=5 crossings at the 50% level; comparison not run (descriptive only)"
+ },
+ "coderA": {
+  "map": "coderA",
+  "categories": {
+   "browser/RPA agents": {
+    "km": {
+     "0.5": {
+      "n": 1,
+      "closed": 1,
+      "n_bench": 1,
+      "median": 3.9421813403416555,
+      "s12": 0.0,
+      "ci_lo": 3.9421813403416555,
+      "ci_hi": 3.9421813403416555
+     }
+    },
+    "gap_ratio": 0.8779472954230236,
+    "n_benchmarks": 1,
+    "qualifies": false
+   },
+   "coding tools": {
+    "km": {
+     "0.5": {
+      "n": 15,
+      "closed": 8,
+      "n_bench": 15,
+      "median": 3.416557161629435,
+      "s12": 0.0,
+      "ci_lo": 2.9566360052562417,
+      "ci_hi": NaN
+     },
+     "0.75": {
+      "n": 8,
+      "closed": 4,
+      "n_bench": 8,
+      "median": 4.829172141918528,
+      "s12": 0.0,
+      "ci_lo": 3.712220762155059,
+      "ci_hi": NaN
+     },
+     "0.9": {
+      "n": 3,
+      "closed": 0,
+      "n_bench": 3,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.7689069855341374,
+    "n_benchmarks": 15,
+    "qualifies": true,
+    "frontier_dependent": false
+   },
+   "design/creative": {
+    "km": {
+     "0.5": {
+      "n": 2,
+      "closed": 1,
+      "n_bench": 2,
+      "median": 1.4783180026281209,
+      "s12": 0.5,
+      "ci_lo": 1.4783180026281209,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.6793524973736988,
+    "n_benchmarks": 2,
+    "qualifies": false
+   },
+   "education": {
+    "km": {
+     "0.5": {
+      "n": 4,
+      "closed": 4,
+      "n_bench": 4,
+      "median": 12.319316688567673,
+      "s12": 0.75,
+      "ci_lo": 11.366622864651774,
+      "ci_hi": 14.553219448094612
+     },
+     "0.75": {
+      "n": 4,
+      "closed": 3,
+      "n_bench": 4,
+      "median": 7.654402102496714,
+      "s12": 0.0,
+      "ci_lo": 0.0164257555847569,
+      "ci_hi": 11.793692509855452
+     },
+     "0.9": {
+      "n": 2,
+      "closed": 1,
+      "n_bench": 2,
+      "median": 15.14454664914586,
+      "s12": 1.0,
+      "ci_lo": 15.14454664914586,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.9948921679909194,
+    "n_benchmarks": 4,
+    "qualifies": false
+   },
+   "productivity/docs": {
+    "km": {
+     "0.5": {
+      "n": 2,
+      "closed": 1,
+      "n_bench": 2,
+      "median": 5.321944809461235,
+      "s12": 0.0,
+      "ci_lo": 5.321944809461235,
+      "ci_hi": NaN
+     },
+     "0.75": {
+      "n": 1,
+      "closed": 0,
+      "n_bench": 1,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.6917562724014337,
+    "n_benchmarks": 2,
+    "qualifies": false
+   },
+   "search/answers": {
+    "km": {
+     "0.5": {
+      "n": 3,
+      "closed": 2,
+      "n_bench": 3,
+      "median": 11.268068331143231,
+      "s12": 0.5,
+      "ci_lo": 11.268068331143231,
+      "ci_hi": NaN
+     },
+     "0.75": {
+      "n": 2,
+      "closed": 1,
+      "n_bench": 2,
+      "median": 14.388961892247043,
+      "s12": 1.0,
+      "ci_lo": 14.388961892247043,
+      "ci_hi": NaN
+     },
+     "0.9": {
+      "n": 1,
+      "closed": 0,
+      "n_bench": 1,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.6617021276595745,
+    "n_benchmarks": 3,
+    "qualifies": false
+   }
+  },
+  "pooled": {
+   "0.5": {
+    "n": 27,
+    "closed": 17,
+    "n_bench": 27,
+    "median": 5.387647831800263,
+    "s12": 0.3061857500201727,
+    "ci_lo": 3.9421813403416555,
+    "ci_hi": 12.319316688567673
+   },
+   "0.75": {
+    "n": 15,
+    "closed": 8,
+    "n_bench": 15,
+    "median": 5.289093298291721,
+    "s12": 0.16635802469135805,
+    "ci_lo": 3.712220762155059,
+    "ci_hi": 14.388961892247043
+   },
+   "0.9": {
+    "n": 6,
+    "closed": 1,
+    "n_bench": 6,
+    "median": 15.14454664914586,
+    "s12": 1.0,
+    "ci_lo": 15.14454664914586,
+    "ci_hi": NaN
+   }
+  },
+  "qualifying": [
+   "coding tools"
+  ],
+  "verdict": "STOP: only 1 categories have >=5 crossings at the 50% level; comparison not run (descriptive only)"
+ },
+ "coderB": {
+  "map": "coderB",
+  "categories": {
+   "browser/RPA agents": {
+    "km": {
+     "0.5": {
+      "n": 1,
+      "closed": 1,
+      "n_bench": 1,
+      "median": 3.9421813403416555,
+      "s12": 0.0,
+      "ci_lo": 3.9421813403416555,
+      "ci_hi": 3.9421813403416555
+     }
+    },
+    "gap_ratio": 0.8779472954230236,
+    "n_benchmarks": 1,
+    "qualifies": false
+   },
+   "coding tools": {
+    "km": {
+     "0.5": {
+      "n": 13,
+      "closed": 8,
+      "n_bench": 13,
+      "median": 3.416557161629435,
+      "s12": 0.0,
+      "ci_lo": 2.9566360052562417,
+      "ci_hi": 5.387647831800263
+     },
+     "0.75": {
+      "n": 7,
+      "closed": 4,
+      "n_bench": 7,
+      "median": 4.829172141918528,
+      "s12": 0.0,
+      "ci_lo": 3.712220762155059,
+      "ci_hi": NaN
+     },
+     "0.9": {
+      "n": 2,
+      "closed": 0,
+      "n_bench": 2,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.8108584873611233,
+    "n_benchmarks": 13,
+    "qualifies": true,
+    "frontier_dependent": false
+   },
+   "design/creative": {
+    "km": {
+     "0.5": {
+      "n": 2,
+      "closed": 1,
+      "n_bench": 2,
+      "median": 1.4783180026281209,
+      "s12": 0.5,
+      "ci_lo": 1.4783180026281209,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.6793524973736988,
+    "n_benchmarks": 2,
+    "qualifies": false
+   },
+   "education": {
+    "km": {
+     "0.5": {
+      "n": 1,
+      "closed": 1,
+      "n_bench": 1,
+      "median": 12.319316688567673,
+      "s12": 1.0,
+      "ci_lo": 12.319316688567673,
+      "ci_hi": 12.319316688567673
+     },
+     "0.75": {
+      "n": 1,
+      "closed": 0,
+      "n_bench": 1,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     },
+     "0.9": {
+      "n": 1,
+      "closed": 0,
+      "n_bench": 1,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.8123767798466593,
+    "n_benchmarks": 1,
+    "qualifies": false
+   },
+   "productivity/docs": {
+    "km": {
+     "0.5": {
+      "n": 2,
+      "closed": 1,
+      "n_bench": 2,
+      "median": 5.321944809461235,
+      "s12": 0.0,
+      "ci_lo": 5.321944809461235,
+      "ci_hi": NaN
+     },
+     "0.75": {
+      "n": 1,
+      "closed": 0,
+      "n_bench": 1,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.8262411347517732,
+    "n_benchmarks": 2,
+    "qualifies": false
+   },
+   "search/answers": {
+    "km": {
+     "0.5": {
+      "n": 2,
+      "closed": 1,
+      "n_bench": 2,
+      "median": 11.268068331143231,
+      "s12": 0.0,
+      "ci_lo": 11.268068331143231,
+      "ci_hi": NaN
+     },
+     "0.75": {
+      "n": 1,
+      "closed": 0,
+      "n_bench": 1,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     },
+     "0.9": {
+      "n": 1,
+      "closed": 0,
+      "n_bench": 1,
+      "median": null,
+      "s12": 1.0,
+      "ci_lo": NaN,
+      "ci_hi": NaN
+     }
+    },
+    "gap_ratio": 0.6482109191643262,
+    "n_benchmarks": 2,
+    "qualifies": false
+   }
+  },
+  "pooled": {
+   "0.5": {
+    "n": 21,
+    "closed": 13,
+    "n_bench": 21,
+    "median": 4.139290407358739,
+    "s12": 0.13660714285714284,
+    "ci_lo": 2.9894875164257555,
+    "ci_hi": 11.268068331143231
+   },
+   "0.75": {
+    "n": 10,
+    "closed": 4,
+    "n_bench": 10,
+    "median": 4.829172141918528,
+    "s12": 0.2370370370370371,
+    "ci_lo": 3.712220762155059,
+    "ci_hi": NaN
+   },
+   "0.9": {
+    "n": 4,
+    "closed": 0,
+    "n_bench": 4,
+    "median": null,
+    "s12": 1.0,
+    "ci_lo": NaN,
+    "ci_hi": NaN
+   }
+  },
+  "qualifying": [
+   "coding tools"
+  ],
+  "verdict": "STOP: only 1 categories have >=5 crossings at the 50% level; comparison not run (descriptive only)"
+ }
+}

@@ -1,0 +1,84 @@
+benchmark,category
+adversarial_nli,none
+aider_polyglot,coding tools
+ale_bench,coding tools
+algotune,coding tools
+apex_agents,productivity/docs
+arc_agi,none
+arc_agi_2,none
+arc_ai2,none
+balrog,none
+bbh,none
+blueprint_bench_2,design/creative
+bool_q,none
+btf3,none
+cad_eval,design/creative
+chess_puzzles,none
+cl_bench,productivity/docs
+cl_bench_life,productivity/docs
+common_sense_qa_2,none
+critpt,none
+cursorbench,coding tools
+cybench,coding tools
+deepresearchbench,search/answers
+deepswe,coding tools
+dtbench,none
+ebr_bench,none
+enigma_eval,none
+exploitbench,coding tools
+fictionlivebench,none
+forecastbench,data/analytics
+frontiercode,coding tools
+frontiermath_erdos,none
+frontiermath_tier_4_v2,none
+frontiermath_tiers_1_3_v2,none
+frontierswe,coding tools
+furniture_assembly,none
+gbaeval,none
+gdp_pdf,productivity/docs
+gdpval,productivity/docs
+geobench,none
+gpqa_diamond,none
+gsm8k,education
+gso,coding tools
+hella_swag,none
+hle,none
+lambada,none
+lech_mazur_writing,sales/marketing content
+live_bench,none
+lmca,none
+math_level_5,none
+metr_time_horizons,coding tools
+mindcube,none
+mirrorcode,coding tools
+mmlu,education
+mystery_game_puzzles,none
+open_book_qa,education
+os_world,browser/RPA agents
+osworld_2,browser/RPA agents
+otis_mock_aime_2024_2025,none
+piqa,none
+posttrainbench,coding tools
+proofbench,none
+rli,productivity/docs
+scicode,coding tools
+science_qa,education
+simplebench,none
+simpleqa_verified,search/answers
+spatialviz_bench,none
+spireclimb,none
+spireclimb_sts1_a20_heart,none
+spireclimb_sts2_a10,none
+superglue,none
+surface_evolver_bench,none
+swe_bench_verified,coding tools
+terminalbench,coding tools
+the_agent_company,browser/RPA agents
+trivia_qa,search/answers
+vending_bench_2,none
+video_mme,none
+vpct,none
+webdev_arena,design/creative
+weirdml,coding tools
+weirdml_v3,coding tools
+wino_grande,none

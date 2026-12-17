@@ -1,0 +1,17 @@
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.4cm}l}
+\toprule
+Study & Pre-registered rule & Outcome & Section \\
+\midrule
+Q1 harness vs model share & agent share $\geq$25\% or spread $\geq$50\% of model & Met on share only; spread 33\%; read as partial & \S\ref{sec:harness} \\
+Q2 open-weight lag & lag stable or shrinking & Supported & \S\ref{sec:window} \\
+Q3 treadmill split & a family $>$50\% treadmill & Not supported & \S\ref{sec:window} \\
+Q3b corrected split & families $\geq$60\% fixed-bar and treadmill & Not supported & \S\ref{sec:window} \\
+D1 price data & coverage $\geq$70\%, validation $\geq$80\% & Validation STOP; resolved by author & \S\ref{sec:data} \\
+Q4 windows shrinking & HR$>$1, $p<0.05$ & Not identified & \S\ref{sec:window} \\
+Q4b post-2025 change & report & Not robust & \S\ref{sec:prices} \\
+Q5 pass-through & $\geq$15 firms & Weak null (16 firms) & \S\ref{sec:cost} \\
+Harness portability (two tests) & $\geq$8 units & STOP (both) & \S\ref{sec:harness} \\
+Q6 lab-entry event study & permitted price source & Fallback: descriptive & \S\ref{sec:labs} \\
+Q9 valuation & self-checks pass & Descriptive model & \S\ref{sec:val} \\
+\bottomrule
+\end{tabular}

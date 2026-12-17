@@ -1,0 +1,381 @@
+{
+ "terminalbench": {
+  "n_units": 26,
+  "n_with_eci": 19,
+  "units": [
+   {
+    "model": "Kimi-K2-Instruct",
+    "release": "2025-07-12",
+    "eci": 141.2,
+    "ref": 0.278,
+    "n_other": 1,
+    "g_best_logit": -0.0542,
+    "g_typ_logit": -0.0542,
+    "g_best_pts": -1.0743,
+    "g_typ_pts": -1.0743
+   },
+   {
+    "model": "MiniMax-M2.1",
+    "release": "2025-12-23",
+    "eci": NaN,
+    "ref": 0.2921,
+    "n_other": 1,
+    "g_best_logit": 0.3369,
+    "g_typ_logit": 0.3369,
+    "g_best_pts": 7.4157,
+    "g_typ_pts": 7.4157
+   },
+   {
+    "model": "MiniMax-M2.5",
+    "release": "2026-02-12",
+    "eci": NaN,
+    "ref": 0.4225,
+    "n_other": 1,
+    "g_best_logit": 0.0184,
+    "g_typ_logit": 0.0184,
+    "g_best_pts": 0.4494,
+    "g_typ_pts": 0.4494
+   },
+   {
+    "model": "Qwen3-Coder-480B-A35B-Instruct",
+    "release": "2025-07-31",
+    "eci": NaN,
+    "ref": 0.239,
+    "n_other": 2,
+    "g_best_logit": 0.1734,
+    "g_typ_logit": 0.1276,
+    "g_best_pts": 3.2934,
+    "g_typ_pts": 2.3963
+   },
+   {
+    "model": "claude-haiku-4-5-20251001",
+    "release": "2025-10-15",
+    "eci": 142.68,
+    "ref": 0.2831,
+    "n_other": 4,
+    "g_best_logit": 0.3324,
+    "g_typ_logit": 0.0176,
+    "g_best_pts": 7.1983,
+    "g_typ_pts": 0.3576
+   },
+   {
+    "model": "claude-opus-4-1-20250805",
+    "release": "2025-08-05",
+    "eci": 144.7,
+    "ref": 0.3799,
+    "n_other": 3,
+    "g_best_logit": -0.0475,
+    "g_typ_logit": -0.1256,
+    "g_best_pts": -1.1118,
+    "g_typ_pts": -2.9107
+   },
+   {
+    "model": "claude-opus-4-5-20251101",
+    "release": "2025-11-24",
+    "eci": 151.7,
+    "ref": 0.5775,
+    "n_other": 7,
+    "g_best_logit": 0.2249,
+    "g_typ_logit": -0.1392,
+    "g_best_pts": 5.3702,
+    "g_typ_pts": -3.427
+   },
+   {
+    "model": "claude-opus-4-6",
+    "release": "2026-02-05",
+    "eci": 156.21,
+    "ref": 0.6292,
+    "n_other": 10,
+    "g_best_logit": 0.845,
+    "g_typ_logit": 0.4153,
+    "g_best_pts": 16.8787,
+    "g_typ_pts": 9.073
+   },
+   {
+    "model": "claude-sonnet-4-5-20250929",
+    "release": "2025-09-29",
+    "eci": 147.53,
+    "ref": 0.428,
+    "n_other": 7,
+    "g_best_logit": 0.1503,
+    "g_typ_logit": -0.0044,
+    "g_best_pts": 3.7124,
+    "g_typ_pts": -0.1079
+   },
+   {
+    "model": "gemini-2.5-flash",
+    "release": "2025-06-17",
+    "eci": 140.78,
+    "ref": 0.1685,
+    "n_other": 3,
+    "g_best_logit": 0.016,
+    "g_typ_logit": -0.0324,
+    "g_best_pts": 0.2247,
+    "g_typ_pts": -0.4494
+   },
+   {
+    "model": "gemini-2.5-flash-preview-09-2025",
+    "release": "2025-09-25",
+    "eci": 141.89,
+    "ref": 0.169,
+    "n_other": 3,
+    "g_best_logit": 0.0142,
+    "g_typ_logit": -0.036,
+    "g_best_pts": 0.2,
+    "g_typ_pts": -0.5
+   },
+   {
+    "model": "gemini-2.5-pro",
+    "release": "2025-06-17",
+    "eci": 144.86,
+    "ref": 0.3262,
+    "n_other": 3,
+    "g_best_logit": -0.3162,
+    "g_typ_logit": -0.6876,
+    "g_best_pts": -6.5365,
+    "g_typ_pts": -13.0449
+   },
+   {
+    "model": "gemini-3-flash-preview",
+    "release": "2025-12-17",
+    "eci": 152.31,
+    "ref": 0.5169,
+    "n_other": 2,
+    "g_best_logit": 0.5196,
+    "g_typ_logit": 0.2038,
+    "g_best_pts": 12.5843,
+    "g_typ_pts": 5.0534
+   },
+   {
+    "model": "gemini-3-pro-preview",
+    "release": "2025-11-18",
+    "eci": 152.99,
+    "ref": 0.5685,
+    "n_other": 7,
+    "g_best_logit": 0.5442,
+    "g_typ_logit": 0.2222,
+    "g_best_pts": 12.5718,
+    "g_typ_pts": 5.3461
+   },
+   {
+    "model": "glm-4.7",
+    "release": "2025-12-22",
+    "eci": 143.37,
+    "ref": 0.3339,
+    "n_other": 1,
+    "g_best_logit": -0.0059,
+    "g_typ_logit": -0.0059,
+    "g_best_pts": -0.1311,
+    "g_typ_pts": -0.1311
+   },
+   {
+    "model": "gpt-5-2025-08-07",
+    "release": "2025-08-07",
+    "eci": 150.0,
+    "ref": 0.3518,
+    "n_other": 3,
+    "g_best_logit": 0.5951,
+    "g_typ_logit": 0.3621,
+    "g_best_pts": 14.4191,
+    "g_typ_pts": 8.6258
+   },
+   {
+    "model": "gpt-5-codex",
+    "release": "2025-09-15",
+    "eci": NaN,
+    "ref": 0.4341,
+    "n_other": 2,
+    "g_best_logit": 0.0365,
+    "g_typ_logit": -0.0243,
+    "g_best_pts": 0.8994,
+    "g_typ_pts": -0.5949
+   },
+   {
+    "model": "gpt-5-mini-2025-08-07",
+    "release": "2025-08-07",
+    "eci": 146.04,
+    "ref": 0.2402,
+    "n_other": 5,
+    "g_best_logit": 0.525,
+    "g_typ_logit": 0.392,
+    "g_best_pts": 10.809,
+    "g_typ_pts": 7.8545
+   },
+   {
+    "model": "gpt-5-nano-2025-08-07",
+    "release": "2025-08-07",
+    "eci": 139.17,
+    "ref": 0.0788,
+    "n_other": 4,
+    "g_best_logit": 1.1809,
+    "g_typ_logit": 0.3353,
+    "g_best_pts": 13.9152,
+    "g_typ_pts": 2.8045
+   },
+   {
+    "model": "gpt-5.1-codex",
+    "release": "2025-11-12",
+    "eci": NaN,
+    "ref": 0.3688,
+    "n_other": 3,
+    "g_best_logit": 0.8521,
+    "g_typ_logit": 0.8501,
+    "g_best_pts": 20.923,
+    "g_typ_pts": 20.8758
+   },
+   {
+    "model": "gpt-5.2-2025-12-11",
+    "release": "2025-12-11",
+    "eci": 154.46,
+    "ref": 0.5404,
+    "n_other": 3,
+    "g_best_logit": 0.4535,
+    "g_typ_logit": 0.3662,
+    "g_best_pts": 10.877,
+    "g_typ_pts": 8.8657
+   },
+   {
+    "model": "gpt-5.3-codex",
+    "release": "2026-02-05",
+    "eci": NaN,
+    "ref": 0.6472,
+    "n_other": 9,
+    "g_best_logit": 0.684,
+    "g_typ_logit": 0.4949,
+    "g_best_pts": 13.7079,
+    "g_typ_pts": 10.3371
+   },
+   {
+    "model": "gpt-oss-120b",
+    "release": "2025-08-05",
+    "eci": 140.26,
+    "ref": 0.1869,
+    "n_other": 1,
+    "g_best_logit": -0.3306,
+    "g_typ_logit": -0.3306,
+    "g_best_pts": -4.5159,
+    "g_typ_pts": -4.5159
+   },
+   {
+    "model": "gpt-oss-20b",
+    "release": "2025-08-05",
+    "eci": 134.97,
+    "ref": 0.0309,
+    "n_other": 1,
+    "g_best_logit": 0.0958,
+    "g_typ_logit": 0.0958,
+    "g_best_pts": 0.2998,
+    "g_typ_pts": 0.2998
+   },
+   {
+    "model": "grok-4-0709",
+    "release": "2025-07-09",
+    "eci": 146.89,
+    "ref": 0.2312,
+    "n_other": 2,
+    "g_best_logit": 0.2167,
+    "g_typ_logit": 0.1707,
+    "g_best_pts": 4.0725,
+    "g_typ_pts": 3.173
+   },
+   {
+    "model": "grok-code-fast-1",
+    "release": "2025-08-28",
+    "eci": NaN,
+    "ref": 0.1418,
+    "n_other": 1,
+    "g_best_logit": 0.7453,
+    "g_typ_logit": 0.7453,
+    "g_best_pts": 11.6427,
+    "g_typ_pts": 11.6427
+   }
+  ],
+  "g_best_logit_on_eci": {
+   "slope": 0.02709400011154476,
+   "se": 0.017048525094004407,
+   "p_wild": 0.11005502751375688,
+   "n": 19,
+   "mde80": 0.047735870263212334
+  },
+  "g_best_logit_on_date": {
+   "slope": 0.6107932080088573,
+   "se": 0.3740766975070769,
+   "p_wild": 0.112056028014007,
+   "n": 26,
+   "mde80": 1.0474147530198152
+  },
+  "g_typ_logit_on_eci": {
+   "slope": 0.018417452409538782,
+   "se": 0.01011477935646708,
+   "p_wild": 0.08754377188594298,
+   "n": 19,
+   "mde80": 0.028321382198107824
+  },
+  "g_typ_logit_on_date": {
+   "slope": 0.5574935538587988,
+   "se": 0.309010935194935,
+   "p_wild": 0.064032016008004,
+   "n": 26,
+   "mde80": 0.865230618545818
+  },
+  "g_best_pts_on_eci": {
+   "slope": 0.7536823574848575,
+   "se": 0.2358987701410451,
+   "p_wild": 0.015507753876938469,
+   "n": 19,
+   "mde80": 0.6605165563949262
+  },
+  "g_best_pts_on_date": {
+   "slope": 15.28065563900646,
+   "se": 7.156054626481601,
+   "p_wild": 0.048024012006003,
+   "n": 26,
+   "mde80": 20.036952954148482
+  },
+  "g_typ_pts_on_eci": {
+   "slope": 0.4763417908347716,
+   "se": 0.17646352317338235,
+   "p_wild": 0.03551775887943972,
+   "n": 19,
+   "mde80": 0.49409786488547053
+  },
+  "g_typ_pts_on_date": {
+   "slope": 13.075141829155916,
+   "se": 6.122042611900394,
+   "p_wild": 0.030515257628814407,
+   "n": 26,
+   "mde80": 17.1417193133211
+  },
+  "verdict": "NOT IDENTIFIED",
+  "exploratory_control_n_harnesses": {
+   "corr_eci_n": 0.6174602489853751,
+   "eci_slope": 0.010781455485405364,
+   "eci_p": 0.6860308999331242,
+   "n_slope": 0.061386946414431105,
+   "n_p": 0.21190766386480497
+  },
+  "per_harness": {
+   "minisweagent": {
+    "slope": -0.001436493410442657,
+    "se": 0.013725857652379731,
+    "p_wild": 0.8924462231115557,
+    "n": 12,
+    "mde80": 0.038432401426663244
+   },
+   "openhands": {
+    "slope": 0.011541758374511395,
+    "se": 0.03290062569508385,
+    "p_wild": 0.6613306653326664,
+    "n": 12,
+    "mde80": 0.09212175194623477
+   }
+  }
+ },
+ "frontiercode": {
+  "n_units": 0,
+  "n_with_eci": 0,
+  "units": [],
+  "verdict": "STOP (no model has the reference harness plus another)",
+  "per_harness": {}
+ }
+}

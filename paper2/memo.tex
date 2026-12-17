@@ -1,0 +1,56 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlist{leftmargin=1.2em, itemsep=2pt, topsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\input{generated/numbers}
+\pagestyle{empty}
+
+\begin{document}
+{\large\textbf{MEMO --- What the frontier-lab economics imply for investors}}\\[2pt]
+\textbf{From:} Nicholas Fluegel \quad \textbf{Date:} 10 December 2026 \quad \textbf{Basis:} \emph{The Harvest Window} (working paper); Epoch AI benchmark data; Anthropic S-1 and S-1/A; press-reported OpenAI figures.\\[-6pt]
+\rule{\linewidth}{0.4pt}
+
+\textbf{Bottom line.} A frontier model's commercial lead is gone within months. Capability gains leak to rivals at least as fast as they compound inside the lab that made them. And today's valuations are bets on \emph{monetization and cost structure}, not on how long AI keeps improving. On those terms, Anthropic's market price looks undemanding relative to what it has delivered. OpenAI's private price needs its cost structure to change, not just its models to improve.
+
+\textbf{1. Model leadership is a wasting asset. Underwrite the pipeline, not the model.}
+\begin{itemize}
+\item A frontier model's price premium decays at \priceAll--\usageDelta{} a year, a half-life of roughly 1.5--4.5 months. At a fixed capability level, the price of AI falls to about \priceAllMult{} of its level each year. Usage of a model on OpenRouter halves \usageHalf{} days after its peak.
+\item A lab's \emph{next} models recover only about 15--30\% of that decay. OpenAI and Anthropic recover about a third: rivals overtake their running best at \hrOpenAI{} and \hrAnthropic{} times the rate for other labs. Google DeepMind recovers almost nothing.
+\item \textbf{Action:} value labs on release cadence, share of time at the frontier (OpenAI \shareOpenAI, Anthropic \shareAnthropic, Google DeepMind \shareGoogle{} of benchmark-days), and cost per capability. A single model's lead is worth roughly one quarter of excess pricing.
+\end{itemize}
+
+\textbf{2. Capability is a commons. Moats come from elsewhere.}
+\begin{itemize}
+\item Each new model builds on the best \emph{rival} model (elasticity \lamRival) at least as much as on its own lab's prior best (\lamOwnBC). Industry-wide compounding is real but modest: \lamTrend{} once common trends are removed, well below the 0.86 the earlier planner model assumed.
+\item \textbf{Action:} treat raw capability as non-proprietary when underwriting. Durable advantage has to come from distribution, enterprise contracts, cost of compute, and data or product lock-in. This favors the application layer and fast followers, which inherit the frontier almost for free. It cuts against any thesis built on one lab staying permanently ahead.
+\end{itemize}
+
+\textbf{3. Anthropic (\$\mvA{} trillion): priced conservatively relative to what it has delivered.}
+\begin{itemize}
+\item The price is justified if each point of capability progress (on Epoch's Capabilities Index) buys about \thetaOproj{} more revenue, the rate OpenAI's own projections imply, and capability keeps improving for about \dEbaseYrs{} more years (\dEbase{} points). Across single-input changes the requirement is \dEsensLo--\dEsensHi{} points.
+\item Over the last seven quarters Anthropic's revenue rose about \qregPct{} per point. That overstates the durable rate, because enterprise adoption rose alongside capability, but it is far above what the price needs. A reverse DCF with no capability assumptions says the price is covered by \dcfLo--\dcfHi{} more years of recent revenue growth.
+\item \textbf{The real risk is falling behind, not AI stalling.} If the whole frontier stalls, Anthropic keeps its revenue. If only Anthropic stalls while rivals advance, the requirement roughly doubles (\labStopLo--\labStopHi{} points). Cost structure matters too: it ran a \$1.26bn operating loss over the first nine months of 2026, with non-inference compute at 42\% of revenue.
+\item \textbf{Monitor:} quarterly revenue per capability point (the S-1 now makes this trackable), frontier-time share, compute as a share of revenue, and drawdown of its \$\commitTotal{} billion of compute commitments.
+\end{itemize}
+
+\textbf{4. OpenAI (\$\mvO{} billion private): a bet on cost structure first.}
+\begin{itemize}
+\item On reported figures (a 33\% adjusted gross margin and a \$45bn 2026 cash burn), extra revenue doesn't cover OpenAI's own operating costs, and \emph{no} amount of capability progress justifies the price.
+\item The price becomes reachable only under the leanest cost structure OpenAI has reported (an earlier, superseded \$25bn burn forecast). It then needs about \dEopenaiYrs{} years of progress (\dEopenai{} points), or \dEopenaiCommonYrs{} years at Anthropic's discount rate. It is out of reach if training spend grows as fast as OpenAI's own plan (about 71\% a year).
+\item \textbf{Action:} for any OpenAI exposure (secondaries, a reported $\sim$\$1tn IPO, partners), the key diligence variables are the path of gross margin (the reported target is 46\%), operating leverage and training-spend discipline, not model benchmarks. A higher IPO price makes the requirement steeper.
+\end{itemize}
+
+\textbf{5. For early-stage investing (portfolio and diligence).}
+\begin{itemize}
+\item Assume any capability a startup depends on becomes several times cheaper within a year and is matched by another lab within a quarter. Favor businesses whose margins \emph{improve} as models commoditize, and treat ``we have access to the best model'' as a weak claim.
+\item Favor multi-model architectures. Usage migrates to new releases within weeks, and the gap between labs closes quickly.
+\item For bets on infrastructure and the labs themselves, the leading indicators are revenue per capability point and compute spending relative to revenue, both now disclosed quarterly for at least one public lab.
+\end{itemize}
+
+\textbf{Caveats.} This is analysis, not investment advice. All OpenAI inputs are press-reported. Enterprise value is set equal to equity value. Operating costs are held at a constant share of revenue, so operating leverage would ease both labs' requirements. Revenue-per-capability is a time-series association, not a causal estimate. Capability is measured on benchmarks, not market share. The full model, sensitivities and five independent reviews are in the working paper.
+\end{document}

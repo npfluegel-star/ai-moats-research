@@ -1,0 +1,41 @@
+month,index,index_n3,n,top5,q
+2023-09-01,26.9675,26.9675,4,GPT-4 (Mar 2023) | GPT-4 (Jun 2023) | Claude 2 | Claude Instant | PaLM 2-L,2023Q3
+2023-10-01,26.9675,26.9675,4,GPT-4 (Mar 2023) | GPT-4 (Jun 2023) | Claude 2 | Claude Instant | PaLM 2-L,2023Q4
+2023-11-01,24.75,24.75,4,GPT-4 (Mar 2023) | GPT-4 (Jun 2023) | Claude 2 | Claude Instant | PaLM 2-L,2023Q4
+2023-12-01,24.75,24.75,4,GPT-4 (Mar 2023) | GPT-4 (Jun 2023) | Claude 2 | Claude Instant | PaLM 2-L,2023Q4
+2024-01-01,15.000000000000002,15.000000000000002,5,GPT-4 Turbo (Nov 2023) | GPT-4 (Mar 2023) | GPT-4 (Jun 2023) | Claude 2 | Claude Instant,2024Q1
+2024-02-01,29.999999999999996,29.999999999999996,5,Claude 3 Opus | GPT-4 Turbo (Nov 2023) | GPT-4 (Mar 2023) | Mistral Large | GPT-4 (Jun 2023),2024Q1
+2024-03-01,29.999999999999996,29.999999999999996,5,Claude 3 Opus | GPT-4 Turbo (Nov 2023) | GPT-4 (Mar 2023) | Mistral Large | GPT-4 (Jun 2023),2024Q1
+2024-04-01,22.5,22.5,4,GPT-4 Turbo (Apr 2024) | Claude 3 Opus | GPT-4 Turbo (Nov 2023) | GPT-4 (Mar 2023) | Llama 3-70B,2024Q2
+2024-05-01,15.000000000000002,15.000000000000002,5,GPT-4o (May 2024) | GPT-4 Turbo (Apr 2024) | Claude 3 Opus | Gemini 1.5 Pro (May 2024) | GPT-4 Turbo (Nov 2023),2024Q2
+2024-06-01,7.500000000000001,7.500000000000001,5,Claude 3.5 Sonnet | GPT-4o (May 2024) | GPT-4 Turbo (Apr 2024) | Claude 3 Opus | Gemini 1.5 Pro (May 2024),2024Q2
+2024-07-01,6.75,6.75,4,Claude 3.5 Sonnet | GPT-4o (May 2024) | Llama 3.1-405B | Mistral Large 2 (Jul 2024) | GPT-4 Turbo (Apr 2024),2024Q3
+2024-08-01,5.25,5.25,4,Claude 3.5 Sonnet | GPT-4o (May 2024) | Llama 3.1-405B | GPT-4o (Aug 2024) | Mistral Large 2 (Jul 2024),2024Q3
+2024-09-01,6.0,6.0,5,o1-mini | o1-preview | Gemini 1.5 Pro (Sept 2024) | Claude 3.5 Sonnet | GPT-4o (May 2024),2024Q3
+2024-10-01,6.0,6.0,5,o1-mini | o1-preview | Claude 3.5 Sonnet (October 2024) | Gemini 1.5 Pro (Sept 2024) | Claude 3.5 Sonnet,2024Q4
+2024-11-01,6.0,6.0,5,o1-mini | o1-preview | Claude 3.5 Sonnet (October 2024) | Gemini 1.5 Pro (Sept 2024) | Claude 3.5 Sonnet,2024Q4
+2024-12-01,6.0,6.0,5,o1 | o1-mini | o1-preview | Claude 3.5 Sonnet (October 2024) | DeepSeek-V3,2024Q4
+2025-01-01,,5.250000000000001,3,o1 | o3-mini | DeepSeek-R1 | o1-mini | Gemini 2.0 Flash Thinking (Jan 2025),2025Q1
+2025-02-01,16.125,16.125,4,o1 | Claude 3.7 Sonnet | o3-mini | DeepSeek-R1 | GPT-4.5,2025Q1
+2025-03-01,4.25,4.25,5,Gemini 2.5 Pro (Mar 2025) | o1 | Claude 3.7 Sonnet | o3-mini | DeepSeek-R1,2025Q1
+2025-04-01,6.0,6.0,5,o3 | o4-mini | Gemini 2.5 Pro (Mar 2025) | o1 | Claude 3.7 Sonnet,2025Q2
+2025-05-01,6.0,6.0,5,o3 | o4-mini | Gemini 2.5 Pro (Mar 2025) | Claude Opus 4 | Claude Sonnet 4,2025Q2
+2025-06-01,3.4375000000000004,3.4375000000000004,5,o3-pro | o3 | o4-mini | Gemini 2.5 Pro (Jun 2025) | Gemini 2.5 Pro (Mar 2025),2025Q2
+2025-07-01,3.5,3.5,5,o3-pro | o3 | Grok 4 | o4-mini | Gemini 2.5 Pro (Jun 2025),2025Q3
+2025-08-01,3.5,3.5,5,GPT-5 | o3-pro | o3 | Grok 4 | GPT-5 mini,2025Q3
+2025-09-01,6.0,6.0,5,GPT-5 | Claude Sonnet 4.5 | o3-pro | o3 | Grok 4,2025Q3
+2025-10-01,6.0,6.0,5,GPT-5 Pro | GPT-5 | Claude Sonnet 4.5 | o3-pro | o3,2025Q4
+2025-11-01,4.5,4.5,5,Gemini 3 Pro | Claude Opus 4.5 | GPT-5 Pro | GPT-5.1 | GPT-5,2025Q4
+2025-12-01,4.8125,4.8125,5,GPT-5.2 Pro | GPT-5.2 | Gemini 3 Pro | Gemini 3 Flash | Claude Opus 4.5,2025Q4
+2026-01-01,4.8125,4.8125,5,GPT-5.2 Pro | GPT-5.2 | Gemini 3 Pro | Gemini 3 Flash | Claude Opus 4.5,2026Q1
+2026-02-01,4.8125,4.8125,5,GPT-5.2 Pro | Claude Opus 4.6 | Gemini 3.1 Pro | GPT-5.2 | Gemini 3 Pro,2026Q1
+2026-03-01,10.0,10.0,5,GPT-5.4 Pro | GPT-5.4 | GPT-5.2 Pro | Claude Opus 4.6 | Gemini 3.1 Pro,2026Q1
+2026-04-01,11.25,11.25,5,GPT-5.5 Pro | GPT-5.4 Pro | GPT-5.5 | GPT-5.4 | Claude Opus 4.7,2026Q2
+2026-05-01,11.25,11.25,5,GPT-5.5 Pro | GPT-5.4 Pro | GPT-5.5 | Claude Opus 4.8 | GPT-5.4,2026Q2
+2026-06-01,20.0,20.0,5,Claude Fable 5 | GPT-5.5 Pro | GPT-5.4 Pro | GPT-5.5 | Claude Opus 4.8,2026Q2
+2026-07-01,11.25,11.25,5,Claude Opus 5 | Claude Fable 5 | GPT-5.6 Sol | GPT-5.5 Pro | GPT-5.6 Terra,2026Q3
+2026-08-01,10.0,10.0,5,Claude Opus 5 | Claude Fable 5 | GPT-5.6 Sol | GPT-5.5 Pro | GPT-5.6 Terra,2026Q3
+2026-09-01,8.000000000000002,8.000000000000002,5,GPT-6 Astra | GPT-6.1 Sol | Claude Opus 5.5 | Claude Fable 5.1 | Claude Sonnet 5.5,2026Q3
+2026-10-01,8.000000000000002,8.000000000000002,5,GPT-6 Astra | GPT-6.1 Sol | Claude Opus 5.5 | GPT-6.1 Terra | Claude Fable 5.1,2026Q4
+2026-11-01,16.000000000000004,16.000000000000004,5,Claude Fable 5.2 | Gemini 4 Neon | GPT-6.2 Astra | Gemini 4 Carbon | GPT-6 Astra,2026Q4
+2026-12-01,16.000000000000004,16.000000000000004,5,Claude Fable 5.2 | Gemini 4 Neon | GPT-6.2 Astra | Gemini 4 Carbon | GPT-6 Astra,2026Q4

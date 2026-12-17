@@ -1,0 +1,16 @@
+\begin{table}[htbp]\centering\small
+\caption{Horse race between the prior and the future frontier}\label{tab:race}
+\begin{tabular}{lccccc}
+\toprule
+Sample & $h$ (months) & Prior & Future & Prior (trends) & Future (trends) \\
+\midrule
+Primary & 6 & 0.925 (0.090) & -0.257 (0.138) & 0.520 (0.112) & -0.166 (0.151) \\
+ & 12 & 0.841 (0.067) & -0.498 (0.140) & 0.344 (0.133) & -0.366 (0.165) \\
+Strict tie rule & 6 & 0.868 (0.092) & -0.155 (0.144) & 0.405 (0.117) & -0.047 (0.158) \\
+ & 12 & 0.802 (0.070) & -0.369 (0.158) & 0.190 (0.138) & -0.273 (0.183) \\
+Compute-filtered & 6 & 0.896 (0.102) & -0.021 (0.174) & 0.395 (0.144) & -0.121 (0.162) \\
+ & 12 & 1.038 (0.118) & -0.468 (0.240) & -0.053 (0.259) & -0.837 (0.250) \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Both regressors enter jointly; same fixed effects and clustering as Table~\ref{tab:lambda}. Pure co-trending predicts the future frontier to be at least as strong as the prior one.}
+\end{table}

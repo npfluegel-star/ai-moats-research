@@ -1,0 +1,19 @@
+\begin{table}[htbp]\centering\small
+\caption{Leave-one-benchmark-out, primary specification (no trends)}\label{tab:lobo}
+\begin{tabular}{lccc}
+\toprule
+Benchmark dropped & $N$ & $\hat\lambda$ & SE \\
+\midrule
+aider\_polyglot & 1,102 & 0.880 & 0.048 \\
+frontiermath & 1,057 & 0.870 & 0.049 \\
+frontiermath\_tier\_4 & 1,096 & 0.920 & 0.051 \\
+gpqa\_diamond & 696 & 0.681 & 0.055 \\
+math\_level\_5 & 1,033 & 0.906 & 0.048 \\
+otis\_mock\_aime & 729 & 0.932 & 0.086 \\
+simplebench\_external & 1,095 & 0.889 & 0.048 \\
+simpleqa\_verified & 1,046 & 0.886 & 0.048 \\
+swe\_bench\_verified & 1,128 & 0.886 & 0.047 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Baseline $\hat\lambda = 0.884$. Model-clustered standard errors. All nine benchmarks are listed (the companion paper's table omitted one).}
+\end{table}

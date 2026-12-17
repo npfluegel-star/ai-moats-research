@@ -1,0 +1,898 @@
+{
+ "inputs": {
+  "Anthropic": {
+   "R0": [
+    33.242,
+    44.32266666666666,
+    55.40333333333333
+   ],
+   "m": [
+    0.64125,
+    0.855,
+    1.0
+   ],
+   "S0": [
+    9.8475,
+    13.13,
+    16.4125
+   ],
+   "r": [
+    0.08,
+    0.11,
+    0.15
+   ],
+   "o": [
+    0.27594563979216336,
+    0.36792751972288446,
+    0.45990939965360556
+   ],
+   "theta_eci": 0.14867012473081734,
+   "theta": 15.303200196437261
+  },
+  "OpenAI": {
+   "R0": [
+    35.0,
+    35.5,
+    36.0
+   ],
+   "m": [
+    0.2475,
+    0.33,
+    0.41250000000000003
+   ],
+   "S0": [
+    24.0,
+    32.0,
+    40.0
+   ],
+   "r": [
+    0.12,
+    0.16,
+    0.22
+   ],
+   "o": [
+    0.13281690140845073,
+    0.36792751972288446,
+    0.6961971830985916
+   ],
+   "theta_eci": 0.02144982593096239,
+   "theta": 2.207914878625286
+  }
+ },
+ "market_value": {
+  "Anthropic": [
+   1270.0,
+   1430.0,
+   1720.0
+  ],
+  "Anthropic_fd": 2277.10843373494,
+  "OpenAI": [
+   639.0,
+   852.0,
+   1065.0
+  ]
+ },
+ "premium": {
+  "Anthropic": {
+   "share": 0.18354345792310778,
+   "pi": [
+    0.01408130382805002,
+    0.03441221341317605,
+    0.045814635921772325
+   ]
+  },
+  "OpenAI": {
+   "share": 0.5649530004009444,
+   "pi": [
+    0.04334273167364474,
+    0.1059219622328136,
+    0.14101900617523194
+   ]
+  }
+ },
+ "frontier_share": {
+  "OpenAI": 0.5649530004009444,
+  "Anthropic": 0.18354345792310778,
+  "Google DeepMind": 0.11086113957321692,
+  "Microsoft": 0.052724194769902435,
+  "Meta": 0.025950015592284048,
+  "EleutherAI": 0.01975765135652871,
+  "xAI": 0.012986145141889786,
+  "DeepSeek": 0.01031318216242705,
+  "Technology Innovation Institute": 0.007038802512585201,
+  "Alibaba": 0.004989530894997104,
+  "Unknown": 0.0029625339689045307,
+  "Mistral": 0.0017819753196418229,
+  "Inflection AI": 0.0016928765536597318,
+  "Stability AI": 0.0004454938299104557
+ },
+ "lambda_band": [
+  0.28800000000000003,
+  0.497,
+  0.6990000000000001
+ ],
+ "eci": {
+  "b": 102.93392989442425,
+  "K_now": 27.861834768957834,
+  "t_now": 3.9397672826830936,
+  "eci_per_year": 15.295561287029932
+ },
+ "eci_forecast_next_year": 22.58455593651393,
+ "results": {
+  "Anthropic|5|0.45": {
+   "V1": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V2": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V1_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ]
+  },
+  "Anthropic|5|0.71": {
+   "V1": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V2": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V1_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ]
+  },
+  "Anthropic|5|parity": {
+   "V1": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V2": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V1_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ]
+  },
+  "Anthropic|10|0.45": {
+   "V1": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V2": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V1_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ]
+  },
+  "Anthropic|10|0.71": {
+   "V1": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V2": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V1_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ]
+  },
+  "Anthropic|10|parity": {
+   "V1": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V2": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V1_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ]
+  },
+  "Anthropic|15|0.45": {
+   "V1": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V2": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V1_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ]
+  },
+  "Anthropic|15|0.71": {
+   "V1": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V2": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V1_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ]
+  },
+  "Anthropic|15|parity": {
+   "V1": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V2": {
+    "years": 0.0,
+    "status": "ok"
+   },
+   "V1_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 0.0,
+     "status": "ok"
+    },
+    {
+     "years": 0.0,
+     "status": "ok"
+    }
+   ]
+  },
+  "OpenAI|5|0.45": {
+   "V1": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V2": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V1_band": [
+    {
+     "years": 5.41501474948946,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 5.070575836567214,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ]
+  },
+  "OpenAI|5|0.71": {
+   "V1": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V2": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V1_band": [
+    {
+     "years": null,
+     "status": "unattainable"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": null,
+     "status": "unattainable"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ]
+  },
+  "OpenAI|5|parity": {
+   "V1": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V2": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V1_band": [
+    {
+     "years": 6.057803305748792,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 5.476468195299212,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ]
+  },
+  "OpenAI|10|0.45": {
+   "V1": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V2": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V1_band": [
+    {
+     "years": 3.3019239868681356,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 3.810046363830228,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ]
+  },
+  "OpenAI|10|0.71": {
+   "V1": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V2": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V1_band": [
+    {
+     "years": 6.283980278619754,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 6.279558161056466,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ]
+  },
+  "OpenAI|10|parity": {
+   "V1": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V2": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V1_band": [
+    {
+     "years": 3.533345545602176,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 4.006074210044896,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ]
+  },
+  "OpenAI|15|0.45": {
+   "V1": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V2": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V1_band": [
+    {
+     "years": 3.458855525978059,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 4.221876080699956,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ]
+  },
+  "OpenAI|15|0.71": {
+   "V1": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V2": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V1_band": [
+    {
+     "years": 7.074281245744608,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 7.108382869433325,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ]
+  },
+  "OpenAI|15|parity": {
+   "V1": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V2": {
+    "years": null,
+    "status": "unattainable"
+   },
+   "V1_band": [
+    {
+     "years": 3.6622921385245806,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ],
+   "V2_band": [
+    {
+     "years": 4.37086975242603,
+     "status": "ok"
+    },
+    {
+     "years": null,
+     "status": "unattainable"
+    }
+   ]
+  }
+ },
+ "implied_theta_eci": {
+  "Anthropic|1": 0.04198995111905446,
+  "Anthropic|2": 0.03626904711878809,
+  "Anthropic|3": 0.030302323114259844,
+  "Anthropic|5": 0.02135743330281037,
+  "Anthropic|8": 0.015478558555414468,
+  "Anthropic|12": 0.013616528082118107,
+  "OpenAI|1": null,
+  "OpenAI|2": null,
+  "OpenAI|3": null,
+  "OpenAI|5": null,
+  "OpenAI|8": null,
+  "OpenAI|12": null
+ },
+ "grid": {
+  "Anthropic": [
+   {
+    "theta": 7.651600098218631,
+    "mu_S": 0.225,
+    "V1": "0.0",
+    "V2": "0.0"
+   },
+   {
+    "theta": 7.651600098218631,
+    "mu_S": 0.45,
+    "V1": "0.0",
+    "V2": "0.0"
+   },
+   {
+    "theta": 7.651600098218631,
+    "mu_S": 0.71,
+    "V1": "0.0",
+    "V2": "0.0"
+   },
+   {
+    "theta": 11.477400147327947,
+    "mu_S": 0.225,
+    "V1": "0.0",
+    "V2": "0.0"
+   },
+   {
+    "theta": 11.477400147327947,
+    "mu_S": 0.45,
+    "V1": "0.0",
+    "V2": "0.0"
+   },
+   {
+    "theta": 11.477400147327947,
+    "mu_S": 0.71,
+    "V1": "0.0",
+    "V2": "0.0"
+   },
+   {
+    "theta": 15.303200196437261,
+    "mu_S": 0.225,
+    "V1": "0.0",
+    "V2": "0.0"
+   },
+   {
+    "theta": 15.303200196437261,
+    "mu_S": 0.45,
+    "V1": "0.0",
+    "V2": "0.0"
+   },
+   {
+    "theta": 15.303200196437261,
+    "mu_S": 0.71,
+    "V1": "0.0",
+    "V2": "0.0"
+   },
+   {
+    "theta": 19.129000245546578,
+    "mu_S": 0.225,
+    "V1": "0.0",
+    "V2": "0.0"
+   },
+   {
+    "theta": 19.129000245546578,
+    "mu_S": 0.45,
+    "V1": "0.0",
+    "V2": "0.0"
+   },
+   {
+    "theta": 19.129000245546578,
+    "mu_S": 0.71,
+    "V1": "0.0",
+    "V2": "0.0"
+   }
+  ],
+  "OpenAI": [
+   {
+    "theta": 1.103957439312643,
+    "mu_S": 0.225,
+    "V1": "never",
+    "V2": "never"
+   },
+   {
+    "theta": 1.103957439312643,
+    "mu_S": 0.45,
+    "V1": "never",
+    "V2": "never"
+   },
+   {
+    "theta": 1.103957439312643,
+    "mu_S": 0.71,
+    "V1": "never",
+    "V2": "never"
+   },
+   {
+    "theta": 1.6559361589689645,
+    "mu_S": 0.225,
+    "V1": "never",
+    "V2": "never"
+   },
+   {
+    "theta": 1.6559361589689645,
+    "mu_S": 0.45,
+    "V1": "never",
+    "V2": "never"
+   },
+   {
+    "theta": 1.6559361589689645,
+    "mu_S": 0.71,
+    "V1": "never",
+    "V2": "never"
+   },
+   {
+    "theta": 2.207914878625286,
+    "mu_S": 0.225,
+    "V1": "never",
+    "V2": "never"
+   },
+   {
+    "theta": 2.207914878625286,
+    "mu_S": 0.45,
+    "V1": "never",
+    "V2": "never"
+   },
+   {
+    "theta": 2.207914878625286,
+    "mu_S": 0.71,
+    "V1": "never",
+    "V2": "never"
+   },
+   {
+    "theta": 2.7598935982816073,
+    "mu_S": 0.225,
+    "V1": "never",
+    "V2": "never"
+   },
+   {
+    "theta": 2.7598935982816073,
+    "mu_S": 0.45,
+    "V1": "never",
+    "V2": "never"
+   },
+   {
+    "theta": 2.7598935982816073,
+    "mu_S": 0.71,
+    "V1": "never",
+    "V2": "never"
+   }
+  ]
+ },
+ "fd_runway": {
+  "years": 0.0,
+  "status": "ok"
+ },
+ "flags": [
+  [
+   "Anthropic",
+   "R0 recognized revenue (9M_2026 \u00d7 4/3)",
+   "default \u00b125% band; source: filing-derived: Anthropic S-1/A No. 3 (2026-11-17), read directly; 9M annualized"
+  ],
+  [
+   "Anthropic",
+   "gross margin (inference-only)",
+   "default \u00b125% band; upper band capped at 1.0; source: filing-derived: Derived from S-1/A; excludes training compute, which enters as S0"
+  ],
+  [
+   "Anthropic",
+   "S0 training spend (H1_2026 proxy \u00d7 2)",
+   "default \u00b125% band; source: filing-derived: Derived: compute_total minus cost_of_revenue; UPPER-BOUND proxy (compute_total \u2212 COGS includes some S&M compute); Q3 split NOT verified"
+  ],
+  [
+   "Anthropic",
+   "other opex share o",
+   "CALIBRATED so the t=0 operating margin = Q2_2026 operating margin 0.084 (0.974/11.6, filing-derived): o = m \u2212 (H1 training proxy / H1 revenue = 0.403) \u2212 margin = 0.368; default \u00b125% band"
+  ],
+  [
+   "OpenAI",
+   "R0 recognized revenue (FY2026 projection)",
+   "source: PRESS (med): The Information via Stocktwits (35); FT presentation via The Next Web (36); company PROJECTION, not actual"
+  ],
+  [
+   "OpenAI",
+   "adjusted gross margin FY2025",
+   "default \u00b125% band; source: PRESS (med): The Information via The Decoder"
+  ],
+  [
+   "OpenAI",
+   "S0 training spend FY2026 (plan)",
+   "default \u00b125% band; source: PRESS (med): The Information via The Decoder; PLAN"
+  ],
+  [
+   "OpenAI",
+   "other opex share o",
+   "NO OpenAI opex figure. Mid = Anthropic's calibrated share 0.368 (proxy). Band = share implied by OpenAI's own FY2026 cash burn (PRESS (med)): burn 25bn \u2192 o = 0.133; burn 45bn \u2192 o = 0.696. Cash burn may include capex, so the high end overstates opex. With o > m, extra revenue loses money and no runway helps"
+  ],
+  [
+   "Anthropic",
+   "\u03b8 (revenue\u2013capability elasticity)",
+   "CALIBRATED on observed ECI: ln(R0 / FY2025 revenue 4.585) = 2.27 while the ECI frontier rose 15.3 points (2025-07 \u2192 2026-05) \u2192 0.1487 log-revenue per ECI point (\u224816.0% per point); \u00d7 b = 102.9 ECI per ln K \u2192 \u03b8 = 15.30. FY2025 revenue is filing-derived ('approximate')"
+  ],
+  [
+   "OpenAI",
+   "\u03b8 (revenue\u2013capability elasticity)",
+   "CALIBRATED: ln(FY2030/FY2026 projected revenue 350.0/35.5) = 2.29 over the model's forecast 107 ECI points in 4 yr \u2192 0.0214 per ECI point (\u22482.2%); \u03b8 = 2.21. PRESS (med); a projection"
+  ],
+  [
+   "Anthropic",
+   "market value",
+   "financials.csv market_cap band (USD tn \u2192 bn), PRESS (med): Motley Fool (1.27 public shares only); Public.com (1.43 at 2026-11-30); Seeking Alpha (1.72 at 2026-12-04). Share-count basis differs across sources. EV is set equal to equity value (no net cash in the CSV), which biases implied runway UP"
+  ],
+  [
+   "Anthropic",
+   "FD market value (sensitivity only)",
+   "$126.00 (2026-12-04 close, quote site) \u00d7 18.07bn shares DERIVED from the $1.5tn FD IPO valuation \u00f7 $83 (press) = $2277bn. The S-1/A was not read directly (>10 MB for the fetch tool; EDGAR needs a declared UA)"
+  ],
+  [
+   "OpenAI",
+   "market value (private valuation)",
+   "default \u00b125% band; source: PRESS (med): Dealroom (CNBC)"
+  ]
+ ]
+}

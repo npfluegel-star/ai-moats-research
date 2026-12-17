@@ -1,0 +1,17 @@
+\begin{table}[h]
+\caption{Specification hierarchy and causal interpretation}
+\label{tab:hierarchy}
+\centering
+\begin{tabular}{lccl}
+\toprule
+Specification & $\hat{\lambda}$ & 95\% CI & Interpretation \\
+\midrule
+Spec C (first diffs) & 0.072 & [0.003, 0.141] & Lower bound; staircase artifact biases toward zero/negative \\
+Spec B (levels + time) & -0.073 & [-0.388, 0.242] & Attenuated; collinearity between $\bar{K}$ and $t$ \\
+Spec D (event study) & 0.774 & [0.379, 1.168] & Quasi-experimental; clean but wide CI \\
+\textbf{Spec E (TWFE, primary)} & 0.849 & [0.733, 0.965] & \textbf{Preferred; model + benchmark FE absorbed} \\
+Spec A (levels OLS) & 0.649 & [0.516, 0.782] & Upper bound; time trend biases upward \\
+IV (frontier compute) & 7.069 & [-6.399, 20.536] & Endogeneity-corrected upper bound \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,84 @@
+benchmark,category,runner_up,confidence,justification
+adversarial_nli,none,,high,Adversarially collected natural language inference; general language understanding
+aider_polyglot,coding tools,,high,Editing code to solve Exercism exercises across six programming languages via Aider
+ale_bench,coding tools,none,medium,AtCoder heuristic contest optimization problems solved by writing programs
+algotune,coding tools,none,medium,Writing faster code to speed up numerical/algorithmic functions
+apex_agents,productivity/docs,browser/RPA agents,medium,Long-horizon professional services tasks (banking/consulting/law) producing work deliverables in workplace apps
+arc_agi,none,,high,Abstract visual grid puzzles testing fluid reasoning
+arc_agi_2,none,,high,Harder abstract grid puzzles testing fluid reasoning
+arc_ai2,none,education,low,Grade-school multiple-choice science questions; general science QA
+balrog,none,,high,Agentic play in text/grid games (NetHack Crafter etc.)
+bbh,none,,high,BIG-Bench Hard mixed reasoning tasks
+blueprint_bench_2,design/creative,none,low,Converting apartment photos into 2D floor-plan blueprints; spatial reasoning with design output
+bool_q,none,search/answers,low,Yes/no reading comprehension questions over Wikipedia passages
+btf3,data/analytics,search/answers,low,Bench To the Future forecasting of real-world questions using research over frozen web snapshots
+cad_eval,design/creative,coding tools,high,Generating CAD models (code-based 3D parts) from specifications
+chess_puzzles,none,,high,Solving chess tactics puzzles
+cl_bench,none,productivity/docs,low,Context learning: applying novel rules/knowledge/procedures supplied in long context
+cl_bench_life,none,productivity/docs,low,Context learning over personal-life material (messages fragmented info activity logs)
+common_sense_qa_2,none,,high,Commonsense yes/no questions
+critpt,none,,high,Research-level physics reasoning problems
+cursorbench,coding tools,,high,Cursor's eval of agentic coding on real developer requests in codebases
+cybench,none,coding tools,low,Capture-the-flag cybersecurity challenges; offensive security not a listed category
+deepresearchbench,search/answers,productivity/docs,high,Web deep-research tasks requiring finding and synthesizing information
+deepswe,coding tools,,high,Agentic repository-level software engineering tasks
+dtbench,none,,medium,Decision-theory conceptual reasoning problems
+ebr_bench,none,,low,Unfamiliar Epoch-run eval; no evidence it measures a commercial application task
+enigma_eval,none,,high,Multi-step puzzle-hunt style puzzles
+exploitbench,none,coding tools,low,Developing exploits against vulnerable environments; offensive security not a listed category
+fictionlivebench,none,productivity/docs,medium,Long-context comprehension of fiction stories
+forecastbench,data/analytics,search/answers,low,Forecasting future real-world events and data-series outcomes
+frontiercode,coding tools,,high,Cognition's eval of hard real-world software engineering tasks
+frontiermath_erdos,none,,high,Research-level open math problems
+frontiermath_tier_4_v2,none,,high,Extremely hard research mathematics
+frontiermath_tiers_1_3_v2,none,,high,Advanced mathematics problems
+frontierswe,coding tools,,high,Long-horizon frontier software engineering (implementation/performance/research)
+furniture_assembly,none,,medium,Spatial/procedural reasoning about assembling furniture
+gbaeval,coding tools,,medium,Autonomously building a Game Boy Advance emulator (build/replay/audio correctness)
+gdp_pdf,productivity/docs,,high,Producing professional PDF document deliverables
+gdpval,productivity/docs,,high,Economically valuable professional knowledge-work deliverables across occupations
+geobench,none,,high,Geolocating photographs
+gpqa_diamond,none,,high,Graduate-level science multiple-choice questions
+gsm8k,none,education,low,Grade-school math word problems; math reasoning
+gso,coding tools,,high,Optimizing performance of real software repositories
+hella_swag,none,,high,Commonsense sentence completion
+hle,none,,high,Humanity's Last Exam expert-level academic questions
+lambada,none,,high,Word prediction requiring broad discourse context
+lech_mazur_writing,design/creative,sales/marketing content,medium,Creative short-story writing meeting required elements
+live_bench,none,coding tools,medium,Contamination-limited mix of math/reasoning/coding/language/data tasks
+lmca,none,,medium,Conceptual reasoning eval from conceptualreasoning.ai
+math_level_5,none,,high,Hardest-level competition math (MATH dataset)
+metr_time_horizons,coding tools,none,medium,Length of software/ML engineering tasks agents can complete autonomously
+mindcube,none,,high,Spatial mental modeling from limited views
+mirrorcode,coding tools,,medium,Reimplementing software programs to match observed behavior
+mmlu,none,,high,Multitask academic/general knowledge multiple choice
+mystery_game_puzzles,none,,high,Mystery/game logic puzzles
+open_book_qa,none,education,low,Elementary-level science questions with an open book of facts
+os_world,browser/RPA agents,,high,Operating real desktop OS and apps via GUI to complete tasks
+osworld_2,browser/RPA agents,,high,Harder multi-app computer-use tasks in a real OS
+otis_mock_aime_2024_2025,none,,high,Competition math (AIME-style)
+piqa,none,,high,Physical commonsense reasoning
+posttrainbench,coding tools,data/analytics,medium,Agents post-training LLMs (ML engineering code work) to improve benchmarks
+proofbench,none,,high,Formal/informal mathematical proof writing
+rli,productivity/docs,design/creative,medium,Remote Labor Index: real freelance project deliverables across professions
+scicode,coding tools,none,medium,Writing code to solve scientific research problems
+science_qa,education,none,medium,Multimodal K-12 curriculum science questions with lectures/explanations
+simplebench,none,,high,Trick commonsense/spatial/social reasoning questions
+simpleqa_verified,search/answers,none,medium,Short fact-seeking questions testing factual accuracy
+spatialviz_bench,none,,high,Spatial visualization reasoning
+spireclimb,none,,high,Playing Slay the Spire
+spireclimb_sts1_a20_heart,none,,high,Playing Slay the Spire (A20 heart)
+spireclimb_sts2_a10,none,,high,Playing Slay the Spire 2 (A10)
+superglue,none,,high,General natural language understanding suite
+surface_evolver_bench,none,coding tools,low,Physics/geometry problems solved by scripting the Surface Evolver simulator
+swe_bench_verified,coding tools,,high,Resolving real GitHub issues in Python repositories
+terminalbench,coding tools,,high,Terminal/devops tasks in a shell environment
+the_agent_company,browser/RPA agents,productivity/docs,medium,Simulated company workplace tasks across browser/apps (GitLab chat docs)
+trivia_qa,none,search/answers,medium,Trivia question answering
+vending_bench_2,none,data/analytics,low,Long-horizon simulated vending business management
+video_mme,none,design/creative,medium,Multiple-choice video understanding
+vpct,none,,high,Visual physics comprehension (predicting ball trajectory into buckets)
+webdev_arena,coding tools,design/creative,medium,Building web apps from prompts judged by human preference
+weirdml,coding tools,data/analytics,medium,Writing ML code to solve unusual machine-learning tasks
+weirdml_v3,coding tools,data/analytics,medium,Writing ML code to solve unusual machine-learning tasks (v3)
+wino_grande,none,,high,Pronoun-resolution commonsense reasoning

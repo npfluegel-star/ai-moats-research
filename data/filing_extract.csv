@@ -1,0 +1,12 @@
+item,value,unit,period,source,location
+revenue,4585,USD_m,FY2025,Anthropic S-1/A No.3 (2026-11-17),Consolidated Statements of Operations Data
+revenue,33242,USD_m,9M_2026,Anthropic S-1/A No.3 (2026-11-17),Consolidated Statements of Operations Data
+compute_and_infrastructure,18808,USD_m,9M_2026,Anthropic S-1/A No.3 (2026-11-17),Consolidated Statements of Operations Data (operating expenses by nature)
+total_operating_expenses,34502,USD_m,9M_2026,Anthropic S-1/A No.3 (2026-11-17),Consolidated Statements of Operations Data
+operating_loss,-1260,USD_m,9M_2026,Anthropic S-1/A No.3 (2026-11-17),Consolidated Statements of Operations Data
+cost_of_revenue,4812,USD_m,9M_2026,Anthropic S-1/A No.3 (2026-11-17),Operating expenses grouped by function (note: substantially all compute for customer-serving workloads)
+research_and_development,19240,USD_m,9M_2026,Anthropic S-1/A No.3 (2026-11-17),Operating expenses grouped by function
+sales_and_marketing,6619,USD_m,9M_2026,Anthropic S-1/A No.3 (2026-11-17),Operating expenses grouped by function
+general_and_administrative,3831,USD_m,9M_2026,Anthropic S-1/A No.3 (2026-11-17),Operating expenses grouped by function
+shares_outstanding_post_offering,13086672593,shares,IPO,Anthropic S-1/A No.3 (2026-11-17),The Offering (all classes; after offering and concurrent private placement)
+fully_diluted_shares,16936819200,shares,2026-06-30,Anthropic S-1/A No.3 (2026-11-17),Derived: 846840960 Class N shares stated as 5% of fully diluted shares as of 2026-06-30 (assuming Amazon Notes conversion)

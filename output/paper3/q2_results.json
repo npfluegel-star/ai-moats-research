@@ -1,0 +1,97 @@
+{
+ "n_open_post2023": 114,
+ "eci": {
+  "all open weights": {
+   "latest_gap": 11.950000000000017,
+   "latest_lag_months": 7.293035479632063,
+   "median_lag_months_2024on": 6.110381077529566,
+   "median_lag_months_last12": 6.521024967148488,
+   "trend": {
+    "slope_months_per_year": -1.0109388569849678,
+    "se": 0.9224281914129085,
+    "n": 36
+   },
+   "median_lag_at_release_2024on": 5.174113009198423,
+   "latest_lag_at_release": 6.011826544021025
+  },
+  "unrestricted open weights only": {
+   "latest_gap": 13.640000000000015,
+   "latest_lag_months": 8.902759526938238,
+   "median_lag_months_2024on": 6.586727989487517,
+   "median_lag_months_last12": 7.720105124835742,
+   "trend": {
+    "slope_months_per_year": -0.7384691276786713,
+    "se": 0.9270640333462876,
+    "n": 36
+   },
+   "median_lag_at_release_2024on": 5.568331143232588,
+   "latest_lag_at_release": 7.424441524310118
+  }
+ },
+ "domains": {
+  "coding (Terminal-Bench)": {
+   "latest_lag_months": 12.614980289093298,
+   "median_lag_months": 5.5847568988173455,
+   "latest_gap_pct": 0.3812997347477915,
+   "n_open_models": 18,
+   "months": 17,
+   "at_ceiling": false
+  },
+  "math (OTIS AIME)": {
+   "latest_lag_months": 7.293035479632063,
+   "median_lag_months": 3.54796320630749,
+   "latest_gap_pct": 0.0,
+   "n_open_models": 110,
+   "months": 36,
+   "at_ceiling": true
+  },
+  "science QA (GPQA)": {
+   "latest_lag_months": 9.362680683311432,
+   "median_lag_months": 5.371222076215505,
+   "latest_gap_pct": 0.027379400260756054,
+   "n_open_models": 128,
+   "months": 36,
+   "at_ceiling": false
+  },
+  "agents (OSWorld)": {
+   "latest_lag_months": 12.220762155059132,
+   "median_lag_months": 6.2089356110381075,
+   "latest_gap_pct": 0.12205270457697638,
+   "n_open_models": 2,
+   "months": 22,
+   "at_ceiling": false
+  },
+  "reasoning (SimpleBench)": {
+   "latest_lag_months": 12.417871222076215,
+   "median_lag_months": 9.559789750328514,
+   "latest_gap_pct": 0.29715489989462585,
+   "n_open_models": 34,
+   "months": 29,
+   "at_ceiling": false
+  },
+  "long-context (Fiction.LiveBench)": {
+   "latest_lag_months": 19.513797634691194,
+   "median_lag_months": 10.4796320630749,
+   "latest_gap_pct": 0.11419753086419752,
+   "n_open_models": 24,
+   "months": 24,
+   "at_ceiling": false
+  },
+  "chess puzzles": {
+   "latest_lag_months": 13.797634691195794,
+   "median_lag_months": 12.138633377135347,
+   "latest_gap_pct": 0.4216867469879518,
+   "n_open_models": 28,
+   "months": 12,
+   "at_ceiling": false
+  }
+ },
+ "domains_dropped": [
+  "coding (SWE-bench Verified)",
+  "math (FrontierMath)",
+  "web dev (WebDev Arena)"
+ ],
+ "verdict": "SUPPORTED",
+ "definitions_consistent": true,
+ "stop": false
+}

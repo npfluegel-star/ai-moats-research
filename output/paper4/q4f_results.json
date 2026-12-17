@@ -1,0 +1,44 @@
+{
+ "primary_high_exposure": {
+  "c": -0.010973336453769772,
+  "se": 0.010909801902623816,
+  "p_cluster": 0.31450042257633537,
+  "p_wild": 0.2911455727863932,
+  "mde80": 0.030547445327346684,
+  "n_obs": 2358,
+  "n_firms": 224
+ },
+ "rank_exposure": {
+  "c": -0.01492301448127633,
+  "se": 0.017735233342957547,
+  "p_cluster": 0.40010528217718544,
+  "p_wild": 0.3706853426713357,
+  "mde80": 0.04965865336028113,
+  "n_obs": 2358,
+  "n_firms": 224
+ },
+ "verdict": "NO DIFFERENTIAL (savings not detectably kept by exposed firms)",
+ "n_firms": 224,
+ "exposure_median": 0.005181347150259,
+ "placebo": {
+  "n": 500,
+  "pct": 13.8
+ },
+ "robustness": {
+  "heading_aware_exposure_from_verifier": {
+   "c": -0.0123,
+   "se": 0.0102,
+   "p_cluster": 0.23,
+   "p_wild": 0.19,
+   "n_firms": 236,
+   "n_obs": 2496,
+   "source": "output/paper4/r2_verification/f6.py (independent re-derivation; B=499); copied, not computed here"
+  },
+  "quarter_clustered": {
+   "c": -0.010973336453769772,
+   "se": 0.008509148290290645,
+   "p": 0.19719207345625644
+  },
+  "distinct_price_changes": 13
+ }
+}

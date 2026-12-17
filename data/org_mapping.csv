@@ -1,0 +1,57 @@
+raw_organization,standardized,rule
+01.AI,01.AI,identity
+Alibaba,Alibaba,identity
+"Allen Institute for AI,University of Washington",Allen Institute for AI,first-listed non-academic org
+Amazon,Amazon,identity
+Anthropic,Anthropic,identity
+Arcee AI,Arcee AI,identity
+Baichuan,Baichuan,identity
+ByteDance,ByteDance,identity
+Cerebras Systems,Cerebras Systems,identity
+Cognition,Cognition,identity
+Cohere,Cohere,identity
+"Cohere,Cohere Labs (formerly Cohere for AI)",Cohere,"multi-string, same lab after aliasing"
+Cursor,Cursor,identity
+Databricks,Databricks,identity
+DeepMind,Google DeepMind,canonical alias
+DeepSeek,DeepSeek,identity
+"DeepSeek,Peking University",DeepSeek,first-listed non-academic org
+EleutherAI,EleutherAI,identity
+"EleutherAI,LAION",EleutherAI,first-listed non-academic org
+Google,Google DeepMind,canonical alias
+Google DeepMind,Google DeepMind,identity
+"Google DeepMind,Google",Google DeepMind,"multi-string, same lab after aliasing"
+Google Research,Google DeepMind,canonical alias
+"Google,Google DeepMind",Google DeepMind,"multi-string, same lab after aliasing"
+"Hugging Face,BigScience",Hugging Face,first-listed non-academic org
+"Hugging Face,ServiceNow,Nvidia,BigCode",Hugging Face,AMBIGUOUS: open consortium (StarCoder); first-listed
+Inception Labs,Inception Labs,identity
+Inflection AI,Inflection AI,identity
+"Large Model Systems Organization,University of California (UC) Berkeley",Large Model Systems Organization,AMBIGUOUS: all-academic collaboration; first-listed
+Meta AI,Meta,canonical alias
+Microsoft,Microsoft,identity
+Microsoft Research,Microsoft,canonical alias
+"Microsoft,Nvidia",Microsoft,AMBIGUOUS: joint (Megatron-Turing NLG); first-listed
+MiniMax,MiniMax,identity
+Mistral AI,Mistral,canonical alias
+Moonshot,Moonshot,identity
+MosaicML,MosaicML,identity
+"Nous Research,Arcee AI",Nous Research,AMBIGUOUS: joint release; first-listed
+Nvidia,Nvidia,identity
+OpenAI,OpenAI,identity
+Poolside,Poolside,identity
+"Prime Intellect,Hugging Face,Arcee AI",Prime Intellect,AMBIGUOUS: consortium; first-listed
+Recursive,Recursive,identity
+Reflection,Reflection,identity
+Reka AI,Reka AI,identity
+Salesforce,Salesforce,identity
+Stability AI,Stability AI,identity
+StepFun,StepFun,identity
+Technology Innovation Institute,Technology Innovation Institute,identity
+Tencent,Tencent,identity
+Thinking Machines,Thinking Machines,identity
+"Tsinghua University,University of Illinois Urbana-Champaign (UIUC),Shanghai AI Lab,Peking University,Shanghai Jiao Tong University,CUHK Shenzhen Research Institute",Tsinghua University,AMBIGUOUS: all-academic collaboration; first-listed
+Xiaomi Corp,Xiaomi Corp,identity
+Z.ai (Zhipu AI),Zhipu,canonical alias
+"Z.ai (Zhipu AI),Tsinghua University",Zhipu,first-listed non-academic org
+xAI,xAI,identity

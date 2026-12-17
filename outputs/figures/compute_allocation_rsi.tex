@@ -1,0 +1,1019 @@
+% =====================================================================
+%  The Meta-Allocation of Compute
+%  Optimal Investment in Recursive Self-Improvement under Uncertainty
+%
+%  Working draft. Compile with pdflatex (run twice for cross-references).
+%  All figure PNG files must be in the same directory as this .tex file.
+% =====================================================================
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\onehalfspacing
+\setlength{\parindent}{1.5em}
+
+\title{\vspace{-2em}\textbf{The Meta-Allocation of Compute:\\
+Optimal Investment in Recursive Self-Improvement\\ under Uncertainty}}
+
+\author{[Author Name]\\
+\small Robert Day School of Economics and Finance\\
+\small Claremont McKenna College}
+
+\date{\small This draft: May 2026}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+\noindent
+As computational capacity becomes the binding constraint on the rate of
+artificial-intelligence progress, a distinctive allocation problem emerges:
+each unit of compute may be spent either deploying current models against
+socially valuable problems or improving the models themselves. The latter
+use is recursive --- investment in capability raises the productivity of
+all subsequent investment, including subsequent investment in capability.
+This paper formalizes the resulting trade-off as a continuous-time optimal
+control problem in which a social planner allocates an exogenously growing
+compute budget between meta-investment and welfare generation. The model is
+calibrated against published scaling-law and compute-trend estimates and
+solved numerically. Three results characterize the deterministic problem.
+First, the welfare-maximizing constant allocation is a smooth, convex,
+increasing function of the rate at which recursive self-improvement
+compounds; coarse allocation grids of the kind common in policy discussion
+manufacture spurious discrete ``regimes'' that the continuous solution does
+not exhibit. Second, time-varying allocation strictly dominates any constant
+rule, and the optimal path follows an invest-then-harvest structure: capability
+is accumulated early and converted to welfare near the terminal date, with
+welfare gains rising sharply --- to roughly forty percent --- as compounding
+strengthens. Third, introducing uncertainty over the compounding rate through
+a five-hundred-draw Monte Carlo experiment yields a regret-minimizing fixed
+policy that allocates eighty percent of compute to meta-investment, far above
+the modal draw-specific optimum, because the welfare foregone by
+under-investing in a high-compounding world is asymmetrically larger than the
+welfare foregone by over-investing in a low-compounding one. That robustness,
+however, is costly: the regret-robust policy sacrifices a median of roughly
+twenty-four percent of achievable welfare relative to the policy that would be
+chosen with perfect parameter knowledge. The findings provide a quantitative
+case that fixed compute-allocation rules are inadequate and that the value of
+adaptive, learning-responsive governance is large and measurable.
+\end{abstract}
+
+\vspace{1em}
+
+% =====================================================================
+\section{Introduction}
+
+The economics of artificial intelligence is increasingly the economics of a
+single scarce factor. Algorithmic ideas and trained personnel matter, but the
+quantity that most directly bounds what can be built, and how quickly, is
+computational capacity --- the stock of specialized hardware, the energy to run
+it, and the capital to acquire both. As the marginal returns to scale in
+machine learning have proven durable, compute has moved from a background
+input to the central rationed resource of the field. Any serious account of
+how artificial intelligence will develop is therefore, in part, an account of
+how compute is allocated.
+
+What makes compute allocation analytically distinctive is that the resource is
+fungible between two fundamentally different uses. A unit of compute may be
+spent \emph{using} an existing model --- directing today's capabilities at a
+concrete problem in medicine, materials science, logistics, or scientific
+discovery --- thereby generating welfare directly. Or it may be spent
+\emph{improving} the model: training a more capable successor, searching for
+better architectures, or running the experiments that advance the research
+frontier. The second use is recursive. Capability accumulated today raises the
+productivity of all compute deployed tomorrow, including the compute deployed
+tomorrow on further capability accumulation. This is the structure that
+discussions of recursive self-improvement (RSI) gesture toward: a system that
+becomes better, in part, at the task of making itself better.
+
+Stripped to its economic core, this is a consumption-versus-investment problem
+of a familiar kind --- but with an unfamiliar twist. In the canonical growth
+model, investment augments a capital stock that produces a consumption good;
+the investment technology itself is fixed. Here, investment augments a
+capability stock that is \emph{also} an input to the production of further
+capability. The planner is not merely choosing how much to save; the planner
+is choosing how much to spend improving the savings technology. Informally,
+the problem resembles a game in which progress can be cashed out for immediate
+reward or reinvested to make all future cash-outs larger, and the central
+question is one of timing and proportion: how much, and for how long, should a
+society spend bootstrapping the tool rather than using it?
+
+The difficulty is that the answer depends almost entirely on a quantity that is
+not currently known. If recursive returns are weak --- if accumulated
+capability does little to accelerate the production of further capability ---
+then meta-investment is an expensive detour, and compute is better spent on
+direct welfare generation. If recursive returns are strong, then early
+meta-investment compounds into a capability stock so productive that the
+welfare foregone during the investment phase is repaid many times over. The
+strength of that compounding is the pivotal parameter of the problem, and it
+is precisely the parameter on which informed observers most sharply disagree.
+
+This paper takes that disagreement as its point of departure. It formalizes
+the meta-allocation problem as a continuous-time optimal control model in
+which a social planner allocates an exogenously growing compute budget between
+recursive capability investment and direct welfare generation, calibrates the
+model against published scaling-law and compute-trend estimates, and solves it
+numerically. It then treats the compounding rate not as known but as
+uncertain, and asks what allocation policy a planner should adopt who must
+commit before that uncertainty is resolved. The contribution is not a new
+theoretical mechanism --- the model is a deliberately conventional extension of
+R\&D-based growth theory --- but a clean, quantitative formalization of a
+trade-off that current policy discussion treats only verbally, together with
+an explicit measurement of what uncertainty about recursive returns costs.
+
+Five findings emerge. The optimal constant allocation rises smoothly and
+convexly with the compounding rate, and discrete allocation grids manufacture
+artificial regime boundaries. Time-varying allocation strictly dominates any
+constant rule and follows an invest-then-harvest path. The welfare value of
+that dynamic flexibility grows sharply with the compounding rate. Under
+uncertainty, the regret-minimizing fixed policy is heavily weighted toward
+meta-investment because the regret structure is asymmetric. And that
+robust policy, while defensible, imposes a large and measurable welfare cost
+relative to the fully informed optimum.
+
+The remainder of the paper proceeds as follows. Section~2 situates the model in
+the literatures on endogenous growth, optimal saving, the economics of compute,
+and decision-making under uncertainty. Section~3 develops the theoretical
+framework and derives the optimality conditions. Section~4 describes the
+calibration and the numerical methods. Section~5 presents the deterministic
+and stochastic results. Section~6 interprets the findings and states their
+governance implications. Section~7 concludes and identifies directions for
+further work.
+
+% =====================================================================
+\section{Related Literature}
+
+The model developed here sits at the intersection of four literatures, and its
+contribution is best understood as a synthesis of elements drawn from each.
+
+\paragraph{R\&D-based growth.}
+The recursive structure at the heart of the model is the structure of
+endogenous growth theory. \citet{romer1990} established the framework in which
+deliberate investment in knowledge shifts the production frontier outward, and
+in which knowledge, being non-rival, generates increasing returns at the level
+of the economy. \citet{aghion1992} formalized growth as a sequence of
+quality-improving innovations. Most directly relevant is \citet{jones1995},
+who interrogated the returns-to-scale assumptions embedded in first-generation
+endogenous growth models and introduced an explicit parameter governing how
+strongly the existing stock of knowledge raises the productivity of current
+research effort. That parameter --- the degree to which researchers ``stand on
+the shoulders'' of past discovery rather than ``stepping on toes'' through
+duplication --- is the direct theoretical ancestor of the compounding exponent
+studied here. The present paper applies this apparatus not to an economy's
+knowledge stock but to the capability of an artificial system, and to a
+resource, compute, that is allocated rather than a population of researchers
+that grows demographically.
+
+\paragraph{Optimal saving and growth.}
+The allocation problem itself is a descendant of the optimal-saving tradition
+initiated by \citet{ramsey1928} and developed by \citet{cass1965} and
+\citet{koopmans1965}. Ramsey's planner chooses, at each instant, how to divide
+output between consumption and capital accumulation so as to maximize
+discounted utility over time. The control variable in this paper --- the share
+of compute directed to meta-investment --- plays exactly the role of Ramsey's
+saving rate, and the solution method, the Pontryagin maximum principle
+\citep{pontryagin1962}, is the standard instrument of that tradition. The
+departure from the canonical model is that the accumulated stock feeds back
+into its own production technology, which rules out the closed-form
+characterization available in the textbook case and motivates the numerical
+treatment adopted below.
+
+\paragraph{The economics of compute.}
+A young empirical literature supplies the quantitative discipline for the
+model's calibration. \citet{kaplan2020} documented smooth power-law
+relationships between compute, model size, and predictive loss;
+\citet{hoffmann2022} refined these scaling relationships and characterized the
+compute-optimal frontier. \citet{sevilla2022} assembled the historical series
+on training-compute growth that pins down the rate at which the compute budget
+expands. These studies provide defensible empirical anchors for two of the
+model's parameters --- the elasticity of capability with respect to invested
+compute, and the growth rate of the compute budget --- and are used for that
+purpose in Section~4. On the governance side, \citet{sastry2024} argued that
+the physical concreteness and supply-chain concentration of compute make it an
+unusually governable input, and surveyed the policy mechanisms that this
+governability enables. The contribution here is complementary: that literature
+establishes that compute \emph{can} be governed, whereas this paper asks how it
+\emph{should} be allocated once the levers exist.
+
+\paragraph{Decision-making under uncertainty.}
+Because the central parameter is not empirically identified, the paper's
+stochastic component draws on the theory of decision under uncertainty. The
+notion of regret --- the welfare lost relative to the choice that would have
+been optimal had the true state been known --- originates with
+\citet{savage1951}, and the minimax criterion with \citet{wald1950}.
+\citet{hansen2008} developed the modern treatment of robust control, in which a
+decision-maker who distrusts a single model seeks policies that perform
+acceptably across a set of models. The portfolio-selection framework of
+\citet{markowitz1952} supplies the complementary intuition that the relevant
+object of choice is not a single best bet but a position evaluated jointly by
+its expected return and its exposure to adverse outcomes. The regret frontier
+constructed in Section~5 is, in this sense, an efficient frontier for compute
+allocation under parameter uncertainty.
+
+\paragraph{The gap.}
+Each of these literatures supplies a necessary component, yet their
+intersection is empty. Growth theory provides the recursive production
+structure but is not posed in terms of a fungible, allocable computational
+resource. The optimal-saving tradition provides the allocation calculus but
+not the self-referential investment technology. The compute literature provides
+calibration but stops short of a normative allocation model. The governance
+literature establishes feasibility but not the optimization problem. And the
+discussion of recursive self-improvement itself --- traceable to
+\citet{good1965} --- remains, even in its contemporary form, largely
+qualitative, lacking a formal object on which quantitative claims can be
+tested. This paper builds that object: a calibrated, numerically solved
+optimal control model of the meta-versus-object allocation of compute, extended
+to deliver explicit regret-robust policy recommendations under uncertainty
+about the rate of recursive return.
+
+% =====================================================================
+\section{Theoretical Framework}
+
+\subsection{Environment}
+
+Consider a social planner who, over a finite horizon $[0,T]$, allocates a
+computational resource between two uses. Let $C(t)$ denote the total compute
+available at instant $t$. The compute budget is taken as exogenous and growing
+at a constant proportional rate $\mu$,
+\begin{equation}
+C(t) = C_0\,e^{\mu t},
+\label{eq:compute}
+\end{equation}
+a specification consistent with the historically observed exponential trend in
+training compute \citep{sevilla2022}. Treating the budget as exogenous is a
+simplification --- in reality compute is itself produced, and its growth depends
+on energy and semiconductor investment --- but it isolates the allocation
+problem that is the paper's subject. Section~7 discusses endogenizing $C(t)$.
+
+The planner controls a single variable, the fraction $\alpha(t)\in[0,1]$ of
+compute directed to \emph{meta-investment}. The complementary fraction
+$1-\alpha(t)$ is directed to \emph{object-level} use. Two state variables
+evolve in response. The first, $K(t)$, is the capability stock --- a scalar
+index of how productive the system is. The second, $W(t)$, is cumulative
+welfare, the running total of socially valuable output.
+
+\subsection{Capability accumulation}
+
+Capability evolves according to
+\begin{equation}
+\dot{K}(t) \;=\; \gamma\,\bigl[\alpha(t)\,C(t)\bigr]^{\beta}\,K(t)^{\lambda}
+\;-\;\delta\,K(t).
+\label{eq:capability}
+\end{equation}
+The first term is the production of new capability. It is increasing in the
+compute devoted to meta-investment, $\alpha C$, with elasticity $\beta$; the
+concavity $\beta<1$ encodes diminishing returns to compute within a single
+period, consistent with the sub-linear scaling relationships of
+\citet{kaplan2020} and \citet{hoffmann2022}. The factor $K^{\lambda}$ is the
+recursive term and the analytical core of the model. It states that the
+existing capability stock raises the productivity of meta-investment: a more
+capable system extracts more capability from a given quantity of compute. The
+exponent $\lambda$ governs the strength of this feedback. When $\lambda$ is
+small, recursive self-improvement is weak and capability production depends
+chiefly on raw compute. As $\lambda$ rises, the feedback intensifies; as
+$\lambda\to 1$ from below, capability growth becomes nearly explosive. The
+parameter $\lambda$ is the formal counterpart of the knowledge-spillover
+exponent of \citet{jones1995} and, throughout, is referred to as the
+\emph{recursive returns} or \emph{compounding} exponent. The final term
+$-\delta K$ represents depreciation: capability erodes, through obsolescence of
+methods and hardware, at rate $\delta$.
+
+\subsection{Welfare generation}
+
+Object-level compute generates welfare according to
+\begin{equation}
+\dot{W}(t) \;=\; A\,K(t)^{\theta}\,
+\bigl[(1-\alpha(t))\,C(t)\bigr]^{\phi}.
+\label{eq:welfare}
+\end{equation}
+The welfare flow is increasing in two arguments. It rises with the compute
+directed to object-level use, $(1-\alpha)C$, with elasticity $\phi$, and it
+rises with the capability stock $K$, with elasticity $\theta$. The second
+dependence is essential: it is what makes meta-investment valuable. Compute
+spent improving the system is not consumed welfare but deferred welfare,
+because a larger $K$ raises the welfare yield of every subsequent unit of
+object-level compute. The constant $A$ scales the welfare units and the
+concavities $\theta,\phi<1$ impose diminishing returns.
+
+\subsection{The planner's problem}
+
+The planner chooses the allocation path $\alpha(\cdot)$ to maximize the present
+value of the welfare flow,
+\begin{equation}
+\max_{\alpha(\cdot)}\;\;
+V \;=\; \int_{0}^{T} e^{-\rho t}\,\dot{W}(t)\,dt,
+\label{eq:objective}
+\end{equation}
+subject to the dynamics \eqref{eq:capability} and \eqref{eq:welfare}, the
+initial conditions $K(0)=K_0$ and $W(0)=0$, and the control constraint
+$\alpha(t)\in[0,1]$. The discount rate $\rho$ expresses the planner's
+preference for welfare delivered sooner.
+
+\subsection{Optimality conditions}
+
+The problem is solved by the Pontryagin maximum principle. Because cumulative
+welfare $W$ does not itself enter the dynamics, only the capability stock $K$
+requires a costate variable; let $p(t)$ denote the present-value shadow price
+of capability. The Hamiltonian is
+\begin{equation}
+\mathcal{H} \;=\;
+e^{-\rho t} A\,K^{\theta}\bigl[(1-\alpha)C\bigr]^{\phi}
+\;+\;
+p\,\Bigl(\gamma\bigl[\alpha C\bigr]^{\beta}K^{\lambda} - \delta K\Bigr).
+\label{eq:hamiltonian}
+\end{equation}
+For an interior allocation, the first-order condition
+$\partial\mathcal{H}/\partial\alpha = 0$ yields
+\begin{equation}
+\underbrace{e^{-\rho t}\,A\,\phi\,K^{\theta}\bigl[(1-\alpha)C\bigr]^{\phi-1}}_{\text{discounted marginal welfare of object compute}}
+\;=\;
+\underbrace{p\,\gamma\,\beta\,\bigl[\alpha C\bigr]^{\beta-1}K^{\lambda}}_{\text{shadow value of capability produced by meta compute}}.
+\label{eq:foc}
+\end{equation}
+Condition \eqref{eq:foc} is the economic content of the model. At an optimum,
+the planner allocates the marginal unit of compute so that its immediate,
+discounted welfare contribution exactly equals the value of the additional
+capability it would produce, where that capability is priced at its shadow
+value $p$. The costate evolves according to
+$\dot{p} = -\partial\mathcal{H}/\partial K$,
+\begin{equation}
+\dot{p} \;=\;
+-\,e^{-\rho t} A\,\theta\,K^{\theta-1}\bigl[(1-\alpha)C\bigr]^{\phi}
+\;-\;
+p\,\Bigl(\gamma\,\lambda\,\bigl[\alpha C\bigr]^{\beta}K^{\lambda-1} - \delta\Bigr),
+\label{eq:costate}
+\end{equation}
+subject to the transversality condition $p(T)=0$.
+
+The transversality condition has an immediate and consequential interpretation.
+Because capability has no value beyond the horizon, its shadow price falls to
+zero at $T$. Capability accumulated very late in the horizon cannot be
+converted into enough welfare to justify the object-level compute it displaces.
+The optimal policy should therefore concentrate meta-investment earlier, when
+the shadow value of capability is high and the remaining horizon long enough to
+harvest it, and shift toward object-level use as $T$ approaches. This
+qualitative prediction --- an invest-then-harvest allocation path --- is
+confirmed quantitatively in Section~5.
+
+For general parameter values the system \eqref{eq:capability},
+\eqref{eq:costate} together with \eqref{eq:foc} constitutes a two-point boundary
+value problem with no closed-form solution. The analysis therefore proceeds
+numerically.
+
+% =====================================================================
+\section{Calibration and Methods}
+
+\subsection{Nature of the exercise}
+
+This is a calibrated computational study rather than an econometric estimation.
+No parameter is estimated from a sample; instead, parameters are fixed at values
+drawn from, or normalized consistently with, the published empirical
+literature, and the model's behavior is then characterized by simulation and
+numerical optimization. The claims the paper defends are correspondingly
+qualitative and structural --- the \emph{shape} of the optimal policy as a
+function of recursive returns, the \emph{direction} of the dynamic gain, the
+\emph{sign and rough magnitude} of the cost of robustness --- rather than point
+predictions about the real economy. The credibility of those claims rests on
+two safeguards: anchoring the empirically meaningful parameters to external
+estimates, and, more importantly, treating the pivotal parameter as uncertain
+and reporting results across its full plausible range.
+
+\subsection{Calibration}
+
+Table~\ref{tab:params} reports the baseline parameter values and, for the
+parameters carried into the stochastic analysis, the distributions from which
+they are drawn. Three calibration choices warrant comment. The compute
+elasticity $\beta$ is set near $0.45$, consistent with the sub-linear scaling
+exponents reported by \citet{kaplan2020} and \citet{hoffmann2022}. The compute
+growth rate $\mu$ is set near $0.45$ per period, reproducing the historical
+regularity that training compute has doubled roughly every eighteen months
+\citep{sevilla2022}. The discount rate $\rho$ is set at $0.05$, the
+conventional value in applied dynamic analysis. The remaining constants ---
+$\gamma$, $A$, $C_0$, and $K_0$ --- are pure normalizations that fix the units
+of capability and welfare and carry no empirical content; they are held at
+unity. The horizon is set to $T=10$ periods. The depreciation rate $\delta$
+and the welfare elasticities $\theta,\phi$ are not tightly identified by
+existing evidence and are set to central, conservative values, with $\delta$
+carried into the sensitivity analysis.
+
+\begin{table}[t]
+\centering
+\caption{Model parameters: baseline values and Monte Carlo distributions.}
+\label{tab:params}
+\small
+\begin{tabular}{llcl}
+\toprule
+Symbol & Interpretation & Baseline & Monte Carlo distribution \\
+\midrule
+$\lambda$ & Recursive returns (compounding) exponent & $0.50$ & $\mathrm{Uniform}(0.10,\,0.95)$ \\
+$\beta$   & Elasticity of capability w.r.t.\ meta compute & $0.45$ & $\mathrm{Uniform}(0.40,\,0.50)$ \\
+$\mu$     & Growth rate of the compute budget & $0.45$ & $\mathrm{Uniform}(0.35,\,0.55)$ \\
+$\rho$    & Social discount rate & $0.05$ & $\mathrm{Uniform}(0.02,\,0.10)$ \\
+$\delta$  & Capability depreciation rate & $0.10$ & $\mathrm{Uniform}(0.05,\,0.20)$ \\
+$\theta$  & Elasticity of welfare w.r.t.\ capability & $0.50$ & fixed \\
+$\phi$    & Elasticity of welfare w.r.t.\ object compute & $0.50$ & fixed \\
+$\gamma$  & Capability productivity scale & $1.00$ & fixed (normalization) \\
+$A$       & Welfare productivity scale & $1.00$ & fixed (normalization) \\
+$C_0$     & Initial compute budget & $1.00$ & fixed (normalization) \\
+$K_0$     & Initial capability stock & $1.00$ & fixed (normalization) \\
+$T$       & Planning horizon (periods) & $10$ & fixed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Numerical methods}
+
+The analysis comprises three numerical experiments of increasing generality.
+
+\paragraph{Deterministic simulation.}
+For a fixed allocation $\alpha$ and a fixed parameter vector, the state
+equations \eqref{eq:capability} and \eqref{eq:welfare} are integrated forward
+on a five-hundred-point time grid using an adaptive-step solver for stiff
+ordinary differential equations. The discounted welfare integral
+\eqref{eq:objective} is then evaluated by trapezoidal quadrature. This
+procedure delivers the welfare value $V(\alpha)$ of any candidate constant
+policy and is the building block for all that follows.
+
+\paragraph{Optimization.}
+Two optimal policies are computed. The optimal \emph{constant} allocation is
+found by bounded scalar minimization of $-V(\alpha)$ over $\alpha\in[0.01,0.99]$,
+yielding the welfare-maximizing single number $\alpha^{*}$ for a given parameter
+vector. The optimal \emph{time-varying} allocation relaxes the restriction to a
+constant. The path $\alpha(\cdot)$ is parameterized by its values on $N=50$
+equally spaced nodes, interpolated linearly between nodes, and the resulting
+fifty-dimensional vector is optimized by sequential least-squares quadratic
+programming subject to the box constraint on each node. Because the welfare
+surface is flat in some regions of the parameter space, the raw optimizer
+produces high-frequency oscillation in the policy path that reflects numerical
+indifference rather than economic content. A smoothness penalty is therefore
+added to the objective,
+\begin{equation}
+\widetilde{V}(\boldsymbol{\alpha})
+\;=\;
+V(\boldsymbol{\alpha})
+\;-\;
+\eta \sum_{k=1}^{N-1}\bigl(\alpha_{k+1}-\alpha_{k}\bigr)^{2},
+\label{eq:regularization}
+\end{equation}
+with regularization weight $\eta=0.01$. The penalty suppresses
+economically meaningless oscillation while leaving the welfare values and the
+qualitative shape of the policy path materially unchanged; the appendix
+documents robustness to the choice of $\eta$.
+
+\paragraph{Monte Carlo and regret analysis.}
+The third experiment treats the parameter vector as uncertain. Five hundred
+parameter vectors are drawn independently from the joint distribution in
+Table~\ref{tab:params}, in which the compounding exponent $\lambda$ ranges
+across its full plausible interval and the remaining uncertain parameters vary
+within empirically motivated bounds. For each draw $i$ the optimal constant
+allocation $\alpha^{*}_{i}$ and the associated maximized welfare
+$V^{*}_{i}=V(\alpha^{*}_{i};\theta_{i})$ are computed. The \emph{regret} of an
+arbitrary candidate policy $\alpha$ on draw $i$ is the welfare it forgoes
+relative to that draw's own optimum,
+\begin{equation}
+R_{i}(\alpha) \;=\; V^{*}_{i} - V(\alpha;\theta_{i}).
+\label{eq:regret}
+\end{equation}
+Two robust policies are then identified. The \emph{mean-regret} policy
+minimizes average regret across draws,
+$\alpha_{\text{robust}} = \arg\min_{\alpha}\,N^{-1}\sum_{i}R_{i}(\alpha)$,
+and is the natural choice for a planner who weights all scenarios equally. The
+\emph{minimax-regret} policy minimizes the worst case,
+$\alpha_{\text{minimax}} = \arg\min_{\alpha}\,\max_{i}R_{i}(\alpha)$, and is the
+choice of a planner concerned above all to avoid catastrophic misallocation.
+
+\subsection{Threats to validity}
+
+Four limitations bound the interpretation of the results and are stated here in
+the interest of candour. First, the model is structurally stylized: the
+constant-elasticity production functions \eqref{eq:capability} and
+\eqref{eq:welfare} are tractable approximations, and the qualitative results,
+while robust within this functional family, are not guaranteed to survive
+arbitrary respecification. Second, the compounding exponent $\lambda$ is not
+empirically identified; the Monte Carlo design responds to this directly by
+reporting results across its entire plausible range rather than conditioning on
+a single value. Third, welfare is represented as a scalar accumulator, which
+abstracts from the composition of the problems compute is directed at and from
+the non-rivalry of many scientific outputs. Fourth, and most consequentially
+for the stochastic results, regret in \eqref{eq:regret} is measured in absolute
+welfare units. Because high-$\lambda$ worlds generate vastly larger maximized
+welfare than low-$\lambda$ worlds, absolute regret is dominated by the
+high-compounding draws. This is a substantive modeling choice rather than an
+artifact, and its implications are examined explicitly in Sections~5 and~6.
+
+% =====================================================================
+\section{Results}
+
+\subsection{The baseline trade-off}
+
+Figure~\ref{fig:trajectories} displays the model's central tension under the
+baseline calibration. Each curve corresponds to a fixed allocation. The
+right panel shows that capability accumulates monotonically faster the larger
+the share of compute devoted to meta-investment: the most aggressive policy
+builds a terminal capability stock several times that of the most
+welfare-focused policy. The left panel shows that this capability advantage
+does not translate into a welfare advantage. Cumulative discounted welfare is
+maximized by an intermediate allocation; both the welfare-focused and the
+capability-focused extremes are dominated. The capability-focused policy in
+particular forgoes so much object-level output that its superior terminal
+capability cannot recover the loss within the horizon.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{trajectories.png}
+\caption{Capability and welfare trajectories under fixed allocations at the
+baseline calibration ($\lambda=0.5$). Higher meta-investment shares build
+larger capability stocks (right) but do not maximize cumulative discounted
+welfare (left), which is greatest at an interior allocation.}
+\label{fig:trajectories}
+\end{figure}
+
+The interior optimum is not, however, a fixed feature of the model. It is a
+function of the compounding exponent. Figure~\ref{fig:heatmap} maps terminal
+welfare across the full $(\alpha,\lambda)$ plane. Two features are salient. The
+welfare-maximizing allocation, traced by the ridge of the surface, shifts
+steadily toward higher meta-investment as $\lambda$ rises. And the scale of
+welfare itself is extraordinarily sensitive to $\lambda$: the welfare
+attainable in the highest-compounding worlds exceeds that of the
+lowest-compounding worlds by roughly two orders of magnitude. This scale
+asymmetry is not incidental. It is the feature that, in Section~5.5, drives the
+structure of the regret-robust policy.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{lambda_sweep_heatmap.png}
+\caption{Terminal discounted welfare across the allocation--compounding plane.
+The welfare-maximizing allocation rises with $\lambda$, and attainable welfare
+itself rises by roughly two orders of magnitude across the range of $\lambda$.}
+\label{fig:heatmap}
+\end{figure}
+
+\subsection{The optimal constant policy is smooth in recursive returns}
+
+Figure~\ref{fig:contdisc} reports the welfare-maximizing constant allocation as
+a function of $\lambda$, computed two ways. The step function is the best
+allocation when the planner is restricted to a coarse five-point grid; the
+smooth curve is the true continuous optimum. The continuous optimum is a
+smooth, monotonically increasing, and convex function of the compounding
+exponent, rising from approximately $0.31$ when recursive returns are weak to
+approximately $0.83$ when they are strong. The convexity is itself
+informative: the marginal value of additional meta-investment accelerates as
+compounding intensifies.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{solver_continuous_vs_discrete.png}
+\caption{Optimal constant allocation as a function of the compounding exponent.
+The continuous optimum (smooth curve) is a monotone, convex function of
+$\lambda$. A coarse allocation grid (step function) manufactures discrete
+``regime'' boundaries that the continuous solution does not exhibit.}
+\label{fig:contdisc}
+\end{figure}
+
+The comparison carries a methodological warning. The grid-restricted solution
+appears to exhibit discrete regimes --- intervals of $\lambda$ over which the
+``optimal'' allocation is constant, separated by sharp jumps. These regimes are
+artifacts of the discretization. The underlying relationship is continuous, and
+the apparent thresholds are an illusion produced by forcing a smooth function
+onto a coarse grid. Because allocation targets in policy discussion are
+routinely stated as round fractions, this is a practically relevant caution:
+analysis conducted on coarse grids will systematically misrepresent both the
+optimal allocation and the structure of its dependence on the underlying
+uncertainty.
+
+\subsection{Time-varying allocation dominates, and follows an invest-then-harvest path}
+
+Relaxing the restriction to a constant allocation produces a strict welfare
+improvement at every value of $\lambda$. Figure~\ref{fig:paths} displays the
+optimal time-varying paths for four representative compounding rates, each
+against the best constant allocation for the same parameters. The paths confirm
+the qualitative prediction of the transversality condition derived in
+Section~3.5. In every regime the optimal path directs an above-average share of
+compute to meta-investment through the early and middle portions of the
+horizon, then drops sharply to a low allocation in the final periods. Capability
+is accumulated while the remaining horizon is long enough to harvest it, and is
+converted into welfare as the horizon closes. This is the invest-then-harvest
+structure: build the tool, then use it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{solver_policy_paths_smoothed.png}
+\caption{Optimal time-varying allocation paths for four compounding regimes,
+each compared with the best constant allocation (dashed). Every path front-loads
+meta-investment and drops to object-level use as the terminal date approaches.
+The pattern is most pronounced when recursive returns are strong.}
+\label{fig:paths}
+\end{figure}
+
+The welfare value of this dynamic flexibility is reported in
+Figure~\ref{fig:gain}. When recursive returns are moderate, the gain from
+optimal time variation over the best constant rule is modest --- on the order of
+five to eight percent. When recursive returns are strong, the gain is large:
+at $\lambda=0.9$ the optimal time-varying policy delivers roughly forty percent
+more discounted welfare than the best achievable constant allocation. The
+intuition is that strong compounding makes the timing of investment
+disproportionately consequential. When capability amplifies its own production
+powerfully, accumulating it early rather than uniformly compounds through the
+entire remaining horizon, and the welfare value of getting the schedule right
+rises accordingly.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{solver_welfare_gain.png}
+\caption{Welfare gain from optimal time-varying allocation relative to the best
+constant allocation, by compounding regime. The value of dynamic flexibility
+rises sharply with the strength of recursive returns.}
+\label{fig:gain}
+\end{figure}
+
+\subsection{Under uncertainty, recursive returns dominate the optimal policy}
+
+The remaining results introduce uncertainty over the parameter vector through
+the five-hundred-draw Monte Carlo experiment.
+Figure~\ref{fig:dist} reports the distribution of the optimal constant
+allocation across draws, with the draws partitioned into quartiles of the
+compounding exponent. The distribution is distinctly multimodal, and the modes
+order cleanly by $\lambda$ quartile: draws with weak recursive returns
+concentrate at low allocations, draws with strong recursive returns at high
+allocations, with the intermediate quartiles between. The optimal policy is, in
+effect, almost entirely a function of the single uncertain quantity $\lambda$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{mc_alpha_distribution.png}
+\caption{Distribution of the optimal constant allocation across 500 Monte Carlo
+draws, partitioned by quartile of the compounding exponent. The multimodal
+structure orders cleanly by $\lambda$.}
+\label{fig:dist}
+\end{figure}
+
+Figure~\ref{fig:scatter} makes this dependence explicit, plotting the optimal
+allocation for every draw against that draw's compounding exponent, with point
+shading indicating the compute growth rate. The relationship between
+$\lambda$ and the optimal allocation is tight, smooth, and convex --- the
+scatter around the locally weighted trend is small --- and no comparable
+pattern is visible in the compute growth rate. A formal decomposition confirms
+the visual impression: the optimal allocation is strongly and positively
+associated with the compounding exponent, weakly associated with the compute
+growth rate, and essentially uncorrelated with the compute elasticity
+$\beta$.\footnote{The precise correlation coefficients are reported in the
+console output of the Monte Carlo routine and may be inserted here; the
+qualitative ordering --- $\lambda$ dominant, $\mu$ secondary, $\beta$
+negligible --- is unambiguous in Figure~\ref{fig:scatter} and stable across
+specifications.} The practical implication is sharp. For a planner deciding how
+to allocate compute, learning the value of $\lambda$ is worth far more than
+refining any other parameter. The recursive-returns exponent is not merely
+\emph{one} uncertain input; it is, for allocation purposes, very nearly the
+\emph{only} one that matters.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{mc_lambda_vs_alpha.png}
+\caption{Optimal constant allocation against the compounding exponent across
+500 Monte Carlo draws; shading indicates the compute growth rate. The
+$\lambda$--allocation relationship is tight and convex; the compute growth rate
+shows no comparable structure.}
+\label{fig:scatter}
+\end{figure}
+
+\subsection{The regret-robust policy is heavily weighted toward meta-investment}
+
+If the planner must commit to a single allocation before $\lambda$ is known,
+which should it be? Figure~\ref{fig:regret} answers by plotting mean regret and
+worst-case regret against the candidate fixed allocation. Both curves decline
+over most of the range and reach their minima at high allocations: the
+mean-regret-minimizing policy is $\alpha_{\text{robust}}=0.80$, and the
+minimax-regret-minimizing policy is $\alpha_{\text{minimax}}=0.85$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{mc_regret_frontier.png}
+\caption{Regret frontier. Mean regret (left axis) and worst-case regret (right
+axis) as functions of the candidate fixed allocation. Both are minimized at
+allocations far above the modal draw-specific optimum.}
+\label{fig:regret}
+\end{figure}
+
+This result is, at first sight, surprising. The modal draw-specific optimum in
+Figure~\ref{fig:dist} lies well below $0.80$; most individual scenarios call for
+a substantially lower allocation. Why, then, does the regret-robust policy sit
+so high? The answer is the asymmetry of regret, and it follows directly from
+the scale property documented in Figure~\ref{fig:heatmap}. High-compounding
+worlds generate maximized welfare orders of magnitude larger than
+low-compounding worlds. Consequently, the absolute welfare forgone by
+under-investing in meta-capability when $\lambda$ turns out to be high is far
+larger than the absolute welfare forgone by over-investing when $\lambda$ turns
+out to be low. A planner minimizing absolute regret is therefore pulled toward
+the high-allocation policy that performs well in the high-stakes worlds, even
+though that policy is too aggressive for the majority of scenarios. Under
+genuine uncertainty about recursive returns, the arithmetic of regret
+recommends erring toward capability investment.
+
+\subsection{Robustness is costly}
+
+That recommendation, however, is not free, and Figure~\ref{fig:loss} measures
+its price. For each Monte Carlo draw it reports the welfare the regret-robust
+policy forgoes, expressed as a percentage of that draw's own attainable
+optimum. The robust policy sacrifices a median of roughly twenty-four percent
+of achievable welfare, with a ninetieth-percentile loss near thirty-two percent
+and a maximum near thirty-five percent. The loss distribution is visibly
+bimodal: a spike near zero, corresponding to the high-compounding draws for
+which an aggressive allocation is close to optimal, and a broad mass in the
+twenty-five-to-thirty-five-percent range, corresponding to the lower-compounding
+draws for which $\alpha_{\text{robust}}=0.80$ is far too aggressive.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{mc_welfare_loss.png}
+\caption{Welfare cost of the regret-robust policy. For each Monte Carlo draw,
+the welfare forgone by committing to $\alpha_{\text{robust}}=0.80$ rather than
+the draw-specific optimum, as a percentage of attainable welfare. The
+distribution is bimodal: near-zero loss in high-compounding worlds, substantial
+loss elsewhere.}
+\label{fig:loss}
+\end{figure}
+
+Table~\ref{tab:results} consolidates the quantitative findings. Two numbers
+frame the paper's central message. The value of \emph{dynamic} flexibility,
+under strong compounding, is on the order of forty percent of welfare. The cost
+of \emph{static} robustness, in the face of uncertainty about compounding, is
+on the order of twenty-four percent of welfare. Both magnitudes are large, and
+both point in the same direction: a planner constrained to a single fixed
+allocation rule, chosen once and held, leaves a great deal of welfare on the
+table regardless of how that rule is selected.
+
+\begin{table}[t]
+\centering
+\caption{Summary of quantitative results.}
+\label{tab:results}
+\small
+\begin{tabular}{lc}
+\toprule
+Quantity & Value \\
+\midrule
+Optimal constant allocation, weak recursive returns ($\lambda=0.10$) & $\approx 0.31$ \\
+Optimal constant allocation, strong recursive returns ($\lambda=0.95$) & $\approx 0.83$ \\
+Welfare gain from dynamic allocation, $\lambda=0.3$ & $\approx +8\%$ \\
+Welfare gain from dynamic allocation, $\lambda=0.5$ & $\approx +5\%$ \\
+Welfare gain from dynamic allocation, $\lambda=0.7$ & $\approx +8\%$ \\
+Welfare gain from dynamic allocation, $\lambda=0.9$ & $\approx +40\%$ \\
+Mean-regret-robust fixed allocation & $0.80$ \\
+Minimax-regret-robust fixed allocation & $0.85$ \\
+Welfare cost of robust policy --- median & $\approx 24\%$ \\
+Welfare cost of robust policy --- 90th percentile & $\approx 32\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Discussion}
+
+\subsection{Timing is the heart of the problem}
+
+The deterministic results identify timing, rather than proportion alone, as the
+crux of compute allocation. The optimal path is not a constant; it is an
+invest-then-harvest schedule that accumulates capability while the horizon is
+long and converts it to welfare as the horizon closes. The economic logic is
+the logic of the transversality condition: capability is valuable only insofar
+as there remains time to use it, so its shadow price declines as the terminal
+date approaches, and the optimal allocation declines with it. The welfare at
+stake in getting this schedule right is not marginal. When recursive returns
+are strong, optimal timing is worth roughly forty percent of total welfare
+relative to the best constant rule. A governance regime that fixes a compute
+allocation as a permanent fraction --- however well that fraction is chosen ---
+forfeits this entire gain.
+
+\subsection{Uncertainty about recursive returns argues for caution-as-investment}
+
+The stochastic results address the planner who cannot observe the compounding
+exponent. The regret-robust allocation is heavily weighted toward
+meta-investment, at $0.80$, well above the optimum for the typical scenario.
+This is a genuine and somewhat counterintuitive conclusion: when the strength
+of recursive self-improvement is uncertain, the allocation that minimizes
+expected regret is one that invests aggressively in capability. The reason is
+the asymmetry of consequences. Under-investing in a world where compounding
+turns out to be strong forfeits an enormous welfare prize; over-investing in a
+world where compounding turns out to be weak forfeits a comparatively small
+one. Faced with that asymmetry, the regret calculus recommends building
+capability --- not because strong compounding is the most likely outcome, but
+because failing to prepare for it is the most expensive mistake.
+
+This conclusion must be stated with a precise and important qualification.
+Regret here is measured in absolute welfare units, and the high-compounding
+worlds, which generate welfare orders of magnitude larger, therefore dominate
+the calculation. Had regret instead been normalized --- each scenario weighted
+by its own attainable welfare, so that a given \emph{percentage} shortfall
+counted equally regardless of the scenario's scale --- the regret-robust
+allocation would be lower. The choice between absolute and normalized regret is
+not a technical detail; it is a value judgment about whether the planner should
+weight scenarios by their stakes or treat them as equally important
+irrespective of stakes. The model does not adjudicate that judgment. What it
+does is make the judgment explicit and quantify its consequence: a
+stakes-weighted planner is led to aggressive capability investment, and the
+twenty-four-percent median welfare cost documented in Figure~\ref{fig:loss} is
+the price that planner knowingly pays for insuring against the high-stakes
+tail.
+
+\subsection{The case for adaptive governance}
+
+The two central magnitudes of the paper --- a forty-percent value of dynamic
+flexibility and a twenty-four-percent cost of static robustness --- converge on
+a single implication. No fixed allocation rule is adequate. A rule chosen to
+perform well in expectation across the uncertainty leaves roughly a quarter of
+attainable welfare unrealized; a rule that ignores timing leaves a comparable
+or larger amount unrealized in the high-compounding case. The welfare these
+rigidities forfeit is the measurable value of an alternative: an allocation
+mechanism that adjusts as evidence about the compounding exponent accumulates.
+Because the optimal policy depends so overwhelmingly on $\lambda$, and because
+$\lambda$ is in principle learnable from observed capability trajectories, a
+governance regime that updates its allocation as that parameter is estimated
+can capture much of what fixed rules forgo. The contribution of the model to
+the governance discussion is to convert a general intuition --- that
+flexibility is desirable --- into a quantity: the cost of its absence, under
+this calibration, is on the order of a quarter to two-fifths of welfare.
+
+\subsection{Limitations}
+
+The conclusions are bounded by the model's abstractions, and four deserve
+emphasis. The compute budget is exogenous; in reality it is produced, and its
+growth depends on energy and semiconductor capacity, so that a sufficiently
+important breakthrough could relax the constraint the model holds fixed.
+Welfare is a scalar accumulator, abstracting from the composition of the
+problems compute addresses and from the non-rivalry of scientific output. The
+planner is unitary, whereas real compute is allocated by many actors --- firms,
+states, laboratories --- whose objectives diverge from collective welfare, so
+that the model characterizes a normative benchmark rather than a positive
+prediction. And the horizon $T$ is finite and exogenous, which is what
+generates the terminal harvest; a different horizon assumption would alter the
+late-stage policy, though not the central comparative-static result that
+optimal meta-investment rises with recursive returns. These limitations do not
+undermine the qualitative findings, which are stable within the model's
+functional family, but they do delimit the claims: the paper offers a
+structural characterization of a benchmark problem, not a forecast.
+
+% =====================================================================
+\section{Conclusion}
+
+This paper asked how a social planner should allocate a scarce and growing
+computational budget between improving an artificial system and using it, when
+the improvement is recursive --- when capability raises the productivity of its
+own production --- and when the strength of that recursion is uncertain. It
+formalized the question as a continuous-time optimal control problem, calibrated
+the model against published scaling-law and compute-trend evidence, and solved
+it numerically, both for known parameters and across a five-hundred-draw
+distribution over the uncertain ones.
+
+Five findings result. The welfare-maximizing constant allocation is a smooth,
+convex, increasing function of the recursive-returns exponent, and coarse
+allocation grids manufacture spurious regime boundaries that the continuous
+solution does not contain. Time-varying allocation strictly dominates any
+constant rule and follows an invest-then-harvest path, accumulating capability
+early and converting it to welfare as the horizon closes. The welfare value of
+that dynamic flexibility rises steeply with the strength of recursive returns,
+reaching roughly forty percent under strong compounding. Under uncertainty, the
+regret-minimizing fixed allocation is heavily weighted toward meta-investment,
+because the welfare lost by under-investing in a high-compounding world is
+asymmetrically larger than the welfare lost by over-investing in a
+low-compounding one. And that robust policy, though defensible, is costly,
+sacrificing a median of roughly a quarter of attainable welfare relative to the
+fully informed optimum. Taken together, the results make a quantitative case
+that fixed compute-allocation rules are inadequate and that the value of
+adaptive, evidence-responsive governance is both large and measurable.
+
+Three extensions would strengthen the framework. The first is empirical:
+the recursive-returns exponent is the parameter that governs every result, yet
+it is not currently identified, and estimating it from observed capability
+trajectories and scaling data is the single most valuable next step. The second
+is structural: endogenizing the compute budget --- modeling energy and hardware
+as produced inputs, and representing a constraint-relaxing breakthrough as a
+stochastic jump in the budget process --- would let the model speak to the
+interaction between compute allocation and the physical economy that supplies
+it. The third is institutional: replacing the unitary planner with multiple
+strategic actors whose objectives diverge from collective welfare would convert
+the normative benchmark into a positive model of how compute is actually
+allocated, and would allow the gap between the two to be measured. Each
+extension builds on the same object developed here --- a formal, calibrated,
+solvable model of the meta-allocation of compute --- and each would sharpen the
+central message: that under recursive self-improvement, when and how much to
+invest in the tool, rather than simply how much to use it, is among the
+consequential economic decisions of the period ahead.
+
+% =====================================================================
+\clearpage
+\begin{thebibliography}{99}
+\small
+
+\bibitem[Aghion and Howitt(1992)]{aghion1992}
+Aghion, Philippe, and Peter Howitt. 1992. ``A Model of Growth Through Creative
+Destruction.'' \textit{Econometrica} 60 (2): 323--351.
+
+\bibitem[Cass(1965)]{cass1965}
+Cass, David. 1965. ``Optimum Growth in an Aggregative Model of Capital
+Accumulation.'' \textit{Review of Economic Studies} 32 (3): 233--240.
+
+\bibitem[Good(1965)]{good1965}
+Good, Irving John. 1965. ``Speculations Concerning the First Ultraintelligent
+Machine.'' \textit{Advances in Computers} 6: 31--88.
+
+\bibitem[Hansen and Sargent(2008)]{hansen2008}
+Hansen, Lars Peter, and Thomas J. Sargent. 2008. \textit{Robustness}.
+Princeton: Princeton University Press.
+
+\bibitem[Hoffmann et al.(2022)]{hoffmann2022}
+Hoffmann, Jordan, Sebastian Borgeaud, Arthur Mensch, et al. 2022. ``Training
+Compute-Optimal Large Language Models.'' arXiv:2203.15556.
+
+\bibitem[Jones(1995)]{jones1995}
+Jones, Charles I. 1995. ``R\&D-Based Models of Economic Growth.''
+\textit{Journal of Political Economy} 103 (4): 759--784.
+
+\bibitem[Kaplan et al.(2020)]{kaplan2020}
+Kaplan, Jared, Sam McCandlish, Tom Henighan, et al. 2020. ``Scaling Laws for
+Neural Language Models.'' arXiv:2001.08361.
+
+\bibitem[Koopmans(1965)]{koopmans1965}
+Koopmans, Tjalling C. 1965. ``On the Concept of Optimal Economic Growth.'' In
+\textit{The Econometric Approach to Development Planning}. Amsterdam:
+North-Holland.
+
+\bibitem[Markowitz(1952)]{markowitz1952}
+Markowitz, Harry. 1952. ``Portfolio Selection.'' \textit{Journal of Finance}
+7 (1): 77--91.
+
+\bibitem[Pontryagin et al.(1962)]{pontryagin1962}
+Pontryagin, Lev S., Vladimir G. Boltyanskii, Revaz V. Gamkrelidze, and
+Evgenii F. Mishchenko. 1962. \textit{The Mathematical Theory of Optimal
+Processes}. New York: Interscience.
+
+\bibitem[Ramsey(1928)]{ramsey1928}
+Ramsey, Frank P. 1928. ``A Mathematical Theory of Saving.''
+\textit{Economic Journal} 38 (152): 543--559.
+
+\bibitem[Romer(1990)]{romer1990}
+Romer, Paul M. 1990. ``Endogenous Technological Change.''
+\textit{Journal of Political Economy} 98 (5, Part 2): S71--S102.
+
+\bibitem[Sastry et al.(2024)]{sastry2024}
+Sastry, Girish, Lennart Heim, Haydn Belfield, et al. 2024. ``Computing Power
+and the Governance of Artificial Intelligence.'' arXiv:2402.08797.
+
+\bibitem[Savage(1951)]{savage1951}
+Savage, Leonard J. 1951. ``The Theory of Statistical Decision.''
+\textit{Journal of the American Statistical Association} 46 (253): 55--67.
+
+\bibitem[Sevilla et al.(2022)]{sevilla2022}
+Sevilla, Jaime, Lennart Heim, Anson Ho, et al. 2022. ``Compute Trends Across
+Three Eras of Machine Learning.'' arXiv:2202.05924.
+
+\bibitem[Wald(1950)]{wald1950}
+Wald, Abraham. 1950. \textit{Statistical Decision Functions}. New York: Wiley.
+
+\end{thebibliography}
+
+% =====================================================================
+\clearpage
+\appendix
+\section*{Appendix A. Numerical Detail and Robustness}
+\addcontentsline{toc}{section}{Appendix A}
+
+\paragraph{Solver settings.}
+The state equations are integrated with an adaptive solver for stiff systems
+(relative tolerance $10^{-8}$, absolute tolerance $10^{-10}$) on a 500-point
+time grid. The constant-allocation optimum is located by bounded scalar
+minimization to a tolerance of $10^{-6}$. The time-varying policy is optimized
+over 50 nodes by sequential least-squares quadratic programming. The Monte
+Carlo experiment uses 500 draws under a fixed random seed for reproducibility;
+the regret matrix is evaluated on a coarser 200-point time grid to control
+computational cost, a refinement that affects regret levels negligibly.
+
+\paragraph{Robustness to the smoothness penalty.}
+The time-varying results in Section~5.3 use a smoothness weight $\eta=0.01$ in
+the regularized objective \eqref{eq:regularization}. Re-solving with
+$\eta=0.05$ leaves the qualitative invest-then-harvest structure and the
+ordering of welfare gains across regimes unchanged; the headline gain at
+$\lambda=0.9$ moves only modestly. The penalty therefore suppresses numerical
+oscillation on flat regions of the welfare surface without distorting the
+economic content of the optimal path. Figure~\ref{fig:appendix} reproduces the
+four-panel summary of the principal results.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{paper_figure_main.png}
+\caption{Summary of the four principal results: the continuous optimal policy
+as a function of recursive returns (a); the invest-then-harvest policy path
+under strong compounding (b); the regret frontier (c); and the dominance of the
+compounding exponent across Monte Carlo draws (d).}
+\label{fig:appendix}
+\end{figure}
+
+\end{document}

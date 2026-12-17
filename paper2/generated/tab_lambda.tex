@@ -1,0 +1,16 @@
+\begin{table}[htbp]\centering\small
+\caption{Refreshed estimates of $\lambda$}\label{tab:lambda}
+\resizebox{\linewidth}{!}{\begin{tabular}{p{5.2cm}ccccc}
+\toprule
+Sample / frontier & $N$ & TWFE & + benchmark trends & Placebo $+6$m & Placebo $+12$m \\
+\midrule
+Paper 1 (May 2026 data, published) & 205 & 0.857 (0.064)$^{a}$ & -- & -- & -- \\
+Compute-filtered frontier (paper 1 rule) & 293 & 0.873 (0.072) & 0.560 (0.105) & 0.880 (0.155) & 0.996 (0.180) \\
+Compute-filtered, $\geq$15 rows & 280 & 0.918 (0.073) & 0.630 (0.119) & 0.894 (0.159) & 0.996 (0.180) \\
+All scored models, $\geq$15 rows (primary) & 1,157 & 0.884 (0.047) & 0.526 (0.071) & 1.080 (0.118) & 1.112 (0.268) \\
+All scored, strict tie rule & 1,157 & 0.870 (0.046) & 0.465 (0.074) & 1.080 (0.118) & 1.112 (0.268) \\
+All 47 Epoch benchmarks, all scored & 4,208 & 0.871 (0.038) & 0.387 (0.052) & 0.862 (0.065) & 0.523 (0.160) \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Dependent variable: log benchmark score. Model and benchmark fixed effects. Model-clustered standard errors in parentheses (CR1, model fixed effects nested in clusters excluded from the degrees-of-freedom count). Placebo columns replace the prior frontier with the best score by other models released up to 6 or 12 months after the model; observations whose window passes the data end are dropped. $^{a}$Paper 1's HC3 standard error with leverage computed from the demeaned regressor only; the same point estimate has exact HC3 SE 0.101 and clustered SE 0.074.}
+\end{table}

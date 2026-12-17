@@ -1,0 +1,963 @@
+model_version,key,rule
+flint,,unmapped
+flint-int4-gguf,,unmapped
+glm-5.4_max,,unmapped
+Ergo,,unmapped
+qwen3.8-27b_xhigh,,unmapped
+gpt-6.2-sol_max,gpt-6-2-sol,normalised match
+inkling-2-mini_xhigh,inkling-2-mini,normalised match
+qwen4-max_xhigh,qwen4-max,normalised match
+gemini-4-neon_xhigh,gemini-4-neon,normalised match
+gemini-4-hydrogen_xhigh,gemini-4-hydrogen,normalised match
+seed-1.8_high,,unmapped
+claude-fable-5-2_max,claude-fable-5-2,normalised match
+claude-fable-5-2-fallback_max,,unmapped
+kimi-k3.1-pro-together_max,,unmapped
+gemini-4-carbon_high,gemini-4-carbon,normalised match
+doubao-seed-evolving_high,,unmapped
+mistral-large-4-0-oss_high,,unmapped
+seed-1.6,,unmapped
+doubao-seed-2.1-turbo-260628_high,,unmapped
+doubao-seed-2.0-lite-260428_high,,unmapped
+doubao-seed-2.0-pro-260215_high,,unmapped
+doubao-seed-2.1-pro-260628_high,,unmapped
+gpt-6.2-astra_max,gpt-6-2-astra,normalised match
+gpt-6.1-terra_max,gpt-6-1-terra,normalised match
+deepseek-v4.1-flash-1017_max,deepseek-v4-1-flash-1017,normalised match
+Muse-Spark-Open-816B-A42B_xhigh,muse-spark-open-816b-a42b,normalised match
+gemini-4-argon_high,gemini-4-argon,normalised match
+mistral-large-4-0_high,mistral-large-4-0,normalised match
+deepseek-v4.1-flash_max,deepseek-v4-1-flash,normalised match
+claude-haiku-5-5_max,claude-haiku-5-5,normalised match
+gpt-6.1-sol_max,gpt-6-1-sol,normalised match
+claude-sonnet-5-5_max,claude-sonnet-5-5,normalised match
+gpt-6-luna_max,gpt-6-luna,normalised match
+grok-4.7_xhigh,grok-4-7,normalised match
+gpt-6-sol_max,gpt-6-sol,normalised match
+claude-opus-5-5_max,claude-opus-5-5,normalised match
+claude-opus-5-5-fallback_max,,unmapped
+qwen3.8-max-0902_xhigh,,unmapped
+gemini-3.8-flash_high,gemini-3-8-flash,normalised match
+granite-4.0-micro,,unmapped
+seed-oss-36b-instruct,,unmapped
+Qwen3-32B_none,qwen3-32b,normalised match
+qwen3-30b-a3b-thinking-2507,qwen3-30b-a3b-thinking-2507,normalised match
+qwen3-30b-a3b-instruct-2507,qwen3-30b-a3b-instruct-2507,normalised match
+Qwen3-30B-A3B_none,qwen3-30b-a3b,normalised match
+Qwen3-30B-A3B,qwen3-30b-a3b,normalised match
+qwen2.5-7b-instruct,qwen2-5-7b-instruct,normalised match
+mistral-small-3.1-2503,,unmapped
+mistral-small-3-2501,,unmapped
+magistral-small-2509,,unmapped
+Llama-3.2-1B-Instruct,llama-3-2-1b-instruct,normalised match
+glm-4.7-flash_none,,unmapped
+glm-4.7-flash,,unmapped
+gpt-6-astra_max,gpt-6-astra,normalised match
+granite-4.0-1b,,unmapped
+qwen3.5-35b-a3b_none,,unmapped
+qwen3.5-35b-a3b,,unmapped
+qwen3-4b-instruct-2507,qwen3-4b-instruct-2507,normalised match
+qwen3-4b_none,qwen3-4b,normalised match
+qwen3-4b,qwen3-4b,normalised match
+Qwen3-32B,qwen3-32b,normalised match
+qwen3-14b_none,qwen3-14b,normalised match
+qwen3-14b,qwen3-14b,normalised match
+qwen3-1.7b_none,qwen3-1-7b,normalised match
+qwen3-1.7b,qwen3-1-7b,normalised match
+mistral-small-3.2-2506,mistral-small-3-2-2506,normalised match
+granite-4.0-350m,,unmapped
+gemma-3-4b-it,,unmapped
+gemma-3-1b-it,,unmapped
+gemma-3-12b-it,,unmapped
+DeepSeek-R1-Distill-Qwen-32B,deepseek-r1-distill-qwen-32b,normalised match
+DeepSeek-R1-Distill-Qwen-1.5B,deepseek-r1-distill-qwen-1-5b,normalised match
+deepseek-r1-0528-qwen3-8b,,unmapped
+QwQ-32B,qwq-32b,normalised match
+Llama-3.1-8B-Instruct,llama-3-1-8b-instruct,normalised match
+qwen3.5-9B_none,qwen3-5-9b,normalised match
+qwen3.5-9B,qwen3-5-9b,normalised match
+qwen3-8b_none,qwen3-8b,normalised match
+qwen3-8b,qwen3-8b,normalised match
+gemma-3-27b-it,gemma-3-27b-it,normalised match
+gpt-oss-20b_medium,gpt-oss-20b,normalised match
+gpt-oss-20b_low,gpt-oss-20b,normalised match
+glm-5.3-flash_max,glm-5-3-flash,normalised match
+glm-5.3_max,glm-5-3,normalised match
+deepseek-v4-pro-0813_max,deepseek-v4-pro-0813,normalised match
+gemini-3.7-flash_high,gemini-3-7-flash,normalised match
+inkling-small_xhigh,inkling-small,normalised match
+grok-4.6_xhigh,grok-4-6,normalised match
+grok-4.6_high,grok-4-6,normalised match
+nemotron-3-ultra,nemotron-3-ultra-550b-a55b,normalised match
+MiniMax-M3_none,minimax-m3,normalised match
+MiniMax-M3,minimax-m3,normalised match
+glm-5.2_none,glm-5-2,normalised match
+glm-5.2_low,glm-5-2,normalised match
+glm-5.1,glm-5-1,normalised match
+gpt-5.4-mini-2026-03-17_xhigh,gpt-5-4-mini-2026-03-17,normalised match
+gpt-5.6-sol_none,gpt-5-6-sol,normalised match
+gpt-5.5_none,gpt-5-5,normalised match
+kimi-k3_low,kimi-k3,normalised match
+kimi-k3_high,kimi-k3,normalised match
+gpt-5.6-terra_none,gpt-5-6-terra,normalised match
+gpt-5.4-mini-2026-03-17_none,gpt-5-4-mini-2026-03-17,normalised match
+qwen3.6-max-preview,,unmapped
+gpt-5.6-sol_low,gpt-5-6-sol,normalised match
+qwen3.7-max,qwen3-7-max,normalised match
+o3-2025-04-16_medium,o3-2025-04-16,normalised match
+gpt-5.1-2025-11-13_none,gpt-5-1-2025-11-13,normalised match
+kimi-k2.7-code,kimi-k2-7-code,normalised match
+gpt-5.6-luna_none,gpt-5-6-luna,normalised match
+gpt-5.6-terra_low,gpt-5-6-terra,normalised match
+qwen3.6-plus,qwen3-6-plus,normalised match
+o4-mini-2025-04-16_medium,o4-mini-2025-04-16,normalised match
+qwen3.6-27b,,unmapped
+qwen3.6-27b_none,,unmapped
+qwen3.5-397b-a17b,qwen3-5-397b-a17b,normalised match
+qwen3.5-397b-a17b_none,qwen3-5-397b-a17b,normalised match
+qwen3.5-plus,,unmapped
+gemini-3.6-flash_minimal,gemini-3-6-flash,normalised match
+qwen3.6-35b-a3b,,unmapped
+qwen3.6-35b-a3b_none,,unmapped
+qwen3.6-flash,,unmapped
+gpt-5.6-luna_low,gpt-5-6-luna,normalised match
+qwen3.7-plus,qwen3-7-plus,normalised match
+qwen3.7-plus_none,qwen3-7-plus,normalised match
+qwen3.7-flash,,unmapped
+qwen3.7-flash_none,,unmapped
+gpt-5.4-nano-2026-03-17_none,gpt-5-4-nano-2026-03-17,normalised match
+qwen3.5-flash,,unmapped
+gpt-5-mini-2025-08-07_minimal,gpt-5-mini-2025-08-07,normalised match
+gpt-5.4-nano-2026-03-17_low,gpt-5-4-nano-2026-03-17,normalised match
+gemma-4-31b-it_minimal,gemma-4-31b-it,normalised match
+gemma-4-26b-a4b-it_minimal,gemma-4-26b-a4b-it,normalised match
+deepseek-v4-pro_none,deepseek-v4-pro,normalised match
+deepseek-v4-pro_high,deepseek-v4-pro,normalised match
+claude-opus-4-6_max,claude-opus-4-6,normalised match
+gpt-oss-20b_high,gpt-oss-20b,normalised match
+gemini-3.6-flash_low,gemini-3-6-flash,normalised match
+gemini-3.5-flash-lite_low,gemini-3-5-flash-lite,normalised match
+gemini-3.5-flash-lite_minimal,gemini-3-5-flash-lite,normalised match
+gemini-3.5-flash-lite_high,gemini-3-5-flash-lite,normalised match
+gemini-3.5-flash_low,gemini-3-5-flash,normalised match
+gemini-3.1-pro-preview_high,gemini-3-1-pro-preview,normalised match
+gemini-3.1-flash-lite_minimal,gemini-3-1-flash-lite,normalised match
+gemini-3.1-flash-lite_high,gemini-3-1-flash-lite,normalised match
+gemini-3.1-flash-lite_low,gemini-3-1-flash-lite,normalised match
+gemini-3-flash-preview_high,gemini-3-flash-preview,normalised match
+claude-sonnet-5_max,claude-sonnet-5,normalised match
+claude-sonnet-4-6_max,claude-sonnet-4-6,normalised match
+claude-opus-5,claude-opus-5,normalised match
+claude-opus-5_low,claude-opus-5,normalised match
+claude-opus-4-8_none,claude-opus-4-8,normalised match
+claude-opus-4-8_low,claude-opus-4-8,normalised match
+claude-opus-4-7_max,claude-opus-4-7,normalised match
+claude-fable-5_max,claude-fable-5,normalised match
+claude-fable-5-fallback_max,,unmapped
+claude-fable-5_low,claude-fable-5,normalised match
+claude-fable-5_high,claude-fable-5,normalised match
+magistral-small-2506,magistral-small-2506,normalised match
+Inkling_xhigh,inkling,normalised match
+qwen3.8-max_xhigh,qwen3-8-max,normalised match
+gpt-5.5-instant,,unmapped
+deepseek-v4-flash-0731_max,deepseek-v4-flash-0731,normalised match
+gemini-3.6-flash_high,gemini-3-6-flash,normalised match
+claude-opus-5_max,claude-opus-5,normalised match
+o1-2024-12-17_low,o1-2024-12-17,normalised match
+gpt-5-2025-08-07_minimal,gpt-5-2025-08-07,normalised match
+o3-mini-2025-01-31_low,o3-mini-2025-01-31,normalised match
+kimi-k3_max,kimi-k3,normalised match
+deepseek-chat,deepseek-chat,normalised match
+o3-2025-04-16_low,o3-2025-04-16,normalised match
+gpt-5.4-2026-03-05_medium,gpt-5-4-2026-03-05,normalised match
+gpt-5.4-2026-03-05_none,gpt-5-4-2026-03-05,normalised match
+gpt-5.4-2026-03-05_high,gpt-5-4-2026-03-05,normalised match
+gpt-5.4-2026-03-05_low,gpt-5-4-2026-03-05,normalised match
+gemini-3.5-flash_minimal,gemini-3-5-flash,normalised match
+gpt-5-nano-2025-08-07_low,gpt-5-nano-2025-08-07,normalised match
+claude-sonnet-4-6_high,claude-sonnet-4-6,normalised match
+gpt-5-nano-2025-08-07_minimal,gpt-5-nano-2025-08-07,normalised match
+gpt-5.2-2025-12-11_none,gpt-5-2-2025-12-11,normalised match
+claude-sonnet-4-6_medium,claude-sonnet-4-6,normalised match
+grok-4.20-0309-reasoning,grok-4-20-0309-reasoning,normalised match
+o4-mini-2025-04-16_low,o4-mini-2025-04-16,normalised match
+gpt-5.6-terra_max,gpt-5-6-terra,normalised match
+gpt-5.6-luna_max,gpt-5-6-luna,normalised match
+gpt-5.6-sol_max,gpt-5-6-sol,normalised match
+grok-4.5_high,grok-4-5,normalised match
+claude-sonnet-5_xhigh,claude-sonnet-5,normalised match
+glm-5.2_max,glm-5-2,normalised match
+grok-4.3_high,grok-4-3,normalised match
+deepseek-v4-pro_max,deepseek-v4-pro,normalised match
+claude-opus-4-8_max,claude-opus-4-8,normalised match
+gemini-3.5-flash_high,gemini-3-5-flash,normalised match
+gpt-5.5_low,gpt-5-5,normalised match
+kimi-k2.6,kimi-k2-6,normalised match
+gpt-5.5-pro-pre-release_xhigh,,unmapped
+gpt-5.5-pre-release_xhigh,,unmapped
+claude-opus-4-7_xhigh,claude-opus-4-7,normalised match
+gpt-5.4-mini-2026-03-17_high,gpt-5-4-mini-2026-03-17,normalised match
+gpt-5.4-nano-2026-03-17_high,gpt-5-4-nano-2026-03-17,normalised match
+muse-spark,,unmapped
+gpt-5.4-pro-2026-03-05_xhigh,gpt-5-4-pro-2026-03-05,normalised match
+gpt-5.4-2026-03-05_xhigh,gpt-5-4-2026-03-05,normalised match
+claude-sonnet-4-6_32K,claude-sonnet-4-6,normalised match
+gemini-3.1-pro-preview,gemini-3-1-pro-preview,normalised match
+glm-5,glm-5,normalised match
+claude-opus-4-6_32K,claude-opus-4-6,normalised match
+claude-opus-4-6_64K,claude-opus-4-6,normalised match
+fireworks/kimi-k2p5,,unmapped
+glm-4.7,glm-4-7,normalised match
+gemini-3-flash-preview,gemini-3-flash-preview,normalised match
+deepseek-reasoner,deepseek-reasoner,normalised match
+gpt-5.2-2025-12-11_xhigh,gpt-5-2-2025-12-11,normalised match
+Qwen3-235B-A22B-Thinking-2507,qwen3-235b-a22b-thinking-2507,normalised match
+openai/gpt-oss-120b_high,gpt-oss-120b,normalised match
+gpt-5.2-2025-12-11_high,gpt-5-2-2025-12-11,normalised match
+gpt-5.2-2025-12-11_medium,gpt-5-2-2025-12-11,normalised match
+gpt-5.2-2025-12-11_low,gpt-5-2-2025-12-11,normalised match
+claude-opus-4-5-20251101_16K,claude-opus-4-5-20251101,normalised match
+claude-opus-4-5-20251101_32K,claude-opus-4-5-20251101,normalised match
+claude-opus-4-5-20251101,claude-opus-4-5-20251101,normalised match
+gemini-3-pro-preview,gemini-3-pro-preview,normalised match
+gpt-5.1-2025-11-13_medium,gpt-5-1-2025-11-13,normalised match
+gemini-2.5-pro,gemini-2-5-pro,normalised match
+gpt-5.1-2025-11-13_high,gpt-5-1-2025-11-13,normalised match
+kimi-k2-thinking-turbo,,unmapped
+gpt-5-nano-2025-08-07_high,gpt-5-nano-2025-08-07,normalised match
+gpt-5-mini-2025-08-07_high,gpt-5-mini-2025-08-07,normalised match
+gpt-5-2025-08-07_high,gpt-5-2025-08-07,normalised match
+claude-sonnet-4-5-20250929_16K,claude-sonnet-4-5-20250929,normalised match
+claude-sonnet-4-5-20250929_59K,claude-sonnet-4-5-20250929,normalised match
+gpt-4-0314,gpt-4-0314,normalised match
+claude-haiku-4-5-20251001_32K,claude-haiku-4-5-20251001,normalised match
+claude-sonnet-4-5-20250929_32K,claude-sonnet-4-5-20250929,normalised match
+claude-haiku-4-5-20251001,claude-haiku-4-5-20251001,normalised match
+qwen3-max-2025-09-23,,unmapped
+claude-sonnet-4-5-20250929,claude-sonnet-4-5-20250929,normalised match
+gpt-5-mini-2025-08-07_medium,gpt-5-mini-2025-08-07,normalised match
+gpt-5-2025-08-07_medium,gpt-5-2025-08-07,normalised match
+gpt-5-nano-2025-08-07_medium,gpt-5-nano-2025-08-07,normalised match
+claude-opus-4-1-20250805_27K,claude-opus-4-1-20250805,normalised match
+claude-opus-4-1-20250805_16K,claude-opus-4-1-20250805,normalised match
+claude-opus-4-1-20250805,claude-opus-4-1-20250805,normalised match
+gemini-2.5-pro-preview-06-05,gemini-2-5-pro-preview-06-05,normalised match
+qwen3-235b-a22b,qwen3-235b-a22b,normalised match
+gemini-2.5-pro-preview-05-06,gemini-2-5-pro-preview-05-06,normalised match
+DeepSeek-R1-0528,deepseek-r1-0528,normalised match
+claude-3-7-sonnet-20250219_64K,claude-3-7-sonnet-20250219,normalised match
+grok-3-mini-beta_high,grok-3-mini-beta,normalised match
+DeepSeek-R1,deepseek-r1,normalised match
+claude-sonnet-4-20250514_59K,claude-sonnet-4-20250514,normalised match
+grok-3-beta,grok-3-beta,normalised match
+claude-sonnet-4-20250514_32K,claude-sonnet-4-20250514,normalised match
+claude-opus-4-20250514_16K,claude-opus-4-20250514,normalised match
+claude-sonnet-4-20250514_16K,claude-sonnet-4-20250514,normalised match
+claude-sonnet-4-20250514,claude-sonnet-4-20250514,normalised match
+claude-opus-4-20250514,claude-opus-4-20250514,normalised match
+mistral-medium-2505,mistral-medium-2505,normalised match
+o4-mini-2025-04-16_high,o4-mini-2025-04-16,normalised match
+o3-2025-04-16_high,o3-2025-04-16,normalised match
+gpt-4.1-mini-2025-04-14,gpt-4-1-mini-2025-04-14,normalised match
+gpt-4.1-nano-2025-04-14,gpt-4-1-nano-2025-04-14,normalised match
+gpt-4.1-2025-04-14,gpt-4-1-2025-04-14,normalised match
+qwq-plus,,unmapped
+grok-3-mini-beta_low,grok-3-mini-beta,normalised match
+Llama-4-Scout-17B-16E-Instruct,llama-4-scout-17b-16e-instruct,normalised match
+Llama-4-Maverick-17B-128E-Instruct-FP8,,unmapped
+qwen-turbo-2024-11-01,,unmapped
+qwen-plus-2025-01-25,,unmapped
+qwen-max-2025-01-25,,unmapped
+DeepSeek-V3-0324,deepseek-v3-0324,normalised match
+gemini-2.5-pro-exp-03-25,gemini-2-5-pro-exp-03-25,normalised match
+mistral-small-2503,,unmapped
+claude-3-5-haiku-20241022,claude-3-5-haiku-20241022,normalised match
+gemini-1.5-flash-8b-001,,unmapped
+DeepSeek-R1-Distill-Qwen-14B,deepseek-r1-distill-qwen-14b,normalised match
+claude-3-7-sonnet-20250219_32K,claude-3-7-sonnet-20250219,normalised match
+DeepSeek-R1-Distill-Llama-70B,deepseek-r1-distill-llama-70b,normalised match
+gpt-4.5-preview-2025-02-27,gpt-4-5-preview-2025-02-27,normalised match
+gpt-4-turbo-2024-04-09,gpt-4-turbo-2024-04-09,normalised match
+claude-3-7-sonnet-20250219_16K,claude-3-7-sonnet-20250219,normalised match
+mistral-large-2411,mistral-large-2411,normalised match
+claude-3-7-sonnet-20250219,claude-3-7-sonnet-20250219,normalised match
+o1-2024-12-17_high,o1-2024-12-17,normalised match
+o1-mini-2024-09-12_high,o1-mini-2024-09-12,normalised match
+o3-mini-2025-01-31_high,o3-mini-2025-01-31,normalised match
+gemini-2.0-pro-exp-02-05,gemini-2-0-pro-exp-02-05,normalised match
+gemini-2.0-flash-thinking-exp-01-21,,unmapped
+gemini-2.0-flash-001,gemini-2-0-flash-001,normalised match
+gpt-4o-2024-11-20,gpt-4o-2024-11-20,normalised match
+phi-4,,unmapped
+Phi-3-medium-128k-instruct,,unmapped
+o3-mini-2025-01-31_medium,o3-mini-2025-01-31,normalised match
+mistral-small-2501,,unmapped
+qwen2.5-32b-instruct,qwen2-5-32b-instruct,normalised match
+gemini-1.5-flash-001,gemini-1-5-flash-001,normalised match
+claude-2.0,claude-2,normalised match
+claude-3-opus-20240229,claude-3-opus-20240229,normalised match
+o1-mini-2024-09-12_medium,o1-mini-2024-09-12,normalised match
+gpt-4o-2024-08-06,gpt-4o-2024-08-06,normalised match
+o1-preview-2024-09-12,o1-preview-2024-09-12,normalised match
+claude-3-sonnet-20240229,claude-3-sonnet-20240229,normalised match
+claude-3-5-sonnet-20241022,claude-3-5-sonnet-20241022,normalised match
+gpt-4-0125-preview,gpt-4-0125-preview,normalised match
+claude-2.1,claude-2-1,normalised match
+gemma-2-27b-it,gemma-2-27b-it,normalised match
+claude-3-haiku-20240307,claude-3-haiku-20240307,normalised match
+claude-3-5-sonnet-20240620,claude-3-5-sonnet-20240620,normalised match
+gpt-4o-2024-05-13,gpt-4o-2024-05-13,normalised match
+gemini-1.5-flash-002,gemini-1-5-flash-002,normalised match
+gpt-4-0613,gpt-4-0613,normalised match
+gemma-2-9b-it,,unmapped
+gpt-3.5-turbo-1106,gpt-3-5-turbo-1106,normalised match
+gemini-1.5-pro-001,gemini-1-5-pro-001,normalised match
+gpt-4-1106-preview,gpt-4-1106-preview,normalised match
+gpt-4o-mini-2024-07-18,gpt-4o-mini-2024-07-18,normalised match
+gemini-1.5-pro-002,gemini-1-5-pro-002,normalised match
+gpt-3.5-turbo-0125,gpt-3-5-turbo-0125,normalised match
+Llama-3.1-70B-Instruct,llama-3-1-70b-instruct,normalised match
+Llama-3.1-405B-Instruct,llama-3-1-405b-instruct,normalised match
+Yi-1.5-34B-Chat,,unmapped
+Yi-34B-Chat,yi-34b-chat,normalised match
+grok-2-1212,grok-2-1212,normalised match
+qwen2-72b-instruct,qwen2-72b-instruct,normalised match
+qwen1.5-72b-chat,qwen1-5-72b-chat,normalised match
+qwen1.5-32b-chat,,unmapped
+Hermes-2-Theta-Llama-3-70B,,unmapped
+Llama-2-70b-chat-hf,,unmapped
+Meta-Llama-3-70B-Instruct,,unmapped
+Meta-Llama-3-8B-Instruct,,unmapped
+Mistral-7B-Instruct-v0.3,mistral-7b-instruct-v0-3,normalised match
+deepseek-llm-67b-chat,,unmapped
+Mixtral-8x7B-Instruct-v0.1,mixtral-8x7b-instruct-v0-1,normalised match
+qwen2.5-72b-instruct,qwen2-5-72b-instruct,normalised match
+WizardLM-2-8x22B,,unmapped
+dbrx-instruct,dbrx-instruct,normalised match
+gemini-1.0-pro-001,gemini-1-0-pro-001,normalised match
+ministral-3b-2410,,unmapped
+mistral-large-2402,mistral-large-2402,normalised match
+open-mixtral-8x22b,open-mixtral-8x22b,normalised match
+ministral-8b-2410,,unmapped
+mistral-large-2407,mistral-large-2407,normalised match
+open-mixtral-8x7b,open-mixtral-8x7b,normalised match
+open-mistral-7b,open-mistral-7b,normalised match
+open-mistral-nemo-2407,open-mistral-nemo-2407,normalised match
+Llama-3.2-90B-Vision-Instruct,llama-3-2-90b-vision-instruct,normalised match
+Llama-3.1-Tulu-3-70B-DPO,,unmapped
+Eurus-2-7B-PRIME,,unmapped
+Llama-3.3-70B-Instruct,llama-3-3-70b-instruct,normalised match
+o1-2024-12-17_medium,o1-2024-12-17,normalised match
+DeepSeek-V3,deepseek-v3,normalised match
+grok-4-0709,grok-4-0709,normalised match
+muse-ember-1.0_max,,unmapped
+muse-wonder-1.0_max,,unmapped
+muse-spark-1.3_max,,unmapped
+muse-spark-1.3_xhigh,,unmapped
+claude-fable-5-1_max,claude-fable-5-1,normalised match
+qwen3.6-flash_none,,unmapped
+qwen3.6-plus_none,qwen3-6-plus,normalised match
+glm-5.1_none,glm-5-1,normalised match
+gpt-5.4-mini-2026-03-17_low,gpt-5-4-mini-2026-03-17,normalised match
+qwen3.5-flash_none,,unmapped
+gpt-5-2025-08-07_low,gpt-5-2025-08-07,normalised match
+gpt-5-mini-2025-08-07_low,gpt-5-mini-2025-08-07,normalised match
+gpt-5.2-pro-2025-12-11_xhigh,gpt-5-2-pro-2025-12-11,normalised match
+gpt-5.5-pro_xhigh,gpt-5-5-pro,normalised match
+gpt-5-pro-2025-10-06_high,gpt-5-pro-2025-10-06,normalised match
+claude-opus-4-1-20250805_32K,claude-opus-4-1-20250805,normalised match
+gpt-5.5_xhigh,gpt-5-5,normalised match
+gpt-6-astra_none,gpt-6-astra,normalised match
+gpt-6-astra_low,gpt-6-astra,normalised match
+gpt-6-astra_medium,gpt-6-astra,normalised match
+gpt-6-astra_high,gpt-6-astra,normalised match
+gpt-6-astra_xhigh,gpt-6-astra,normalised match
+gpt-5.6-sol_promax,,unmapped
+gdm-ai-co-mathematician,,unmapped
+gemini-2.5-pro-preview-03-25,gemini-2-5-pro-preview-03-25,normalised match
+claude-haiku-5-5_xhigh,claude-haiku-5-5,normalised match
+claude-haiku-5-5_high,claude-haiku-5-5,normalised match
+qwen3.5-4b_none,,unmapped
+gpt-5.1-2025-11-13_low,gpt-5-1-2025-11-13,normalised match
+claude-opus-4-20250514_27K,claude-opus-4-20250514,normalised match
+gemini-2.5-flash-preview-05-20,gemini-2-5-flash-preview-05-20,normalised match
+gemini-2.5-flash-preview-04-17,gemini-2-5-flash-preview-04-17,normalised match
+muse-spark-1.1,,unmapped
+muse-spark-1.2_xhigh,,unmapped
+kimi-k2.5,kimi-k2-5,normalised match
+gemma-4-31b-it,gemma-4-31b-it,normalised match
+claude-fable-5_xhigh,claude-fable-5,normalised match
+gpt-6-astra_promax,,unmapped
+gpt-5.4-nano-2026-03-17_xhigh,gpt-5-4-nano-2026-03-17,normalised match
+claude-haiku-4-5-20251001_59K,claude-haiku-4-5-20251001,normalised match
+claude-opus-4-5-20251101_59K,claude-opus-4-5-20251101,normalised match
+claude-opus-4-7_low,claude-opus-4-7,normalised match
+muse-spark-1.1_xhigh,,unmapped
+claude-haiku-5-5_low,claude-haiku-5-5,normalised match
+claude-opus-4-5-20251101_48K,claude-opus-4-5-20251101,normalised match
+claude-sonnet-4-5-20250929_48K,claude-sonnet-4-5-20250929,normalised match
+claude-opus-4-1-20250805_24K,claude-opus-4-1-20250805,normalised match
+kimi-k2.6_none,kimi-k2-6,normalised match
+gpt-5.6-terra_medium,gpt-5-6-terra,normalised match
+qwen3.6-max-preview_none,,unmapped
+qwen3.7-max_none,qwen3-7-max,normalised match
+gpt-5.6-luna_medium,gpt-5-6-luna,normalised match
+glm-5.2_medium,glm-5-2,normalised match
+qwen3.5-122b-a10b_none,,unmapped
+gpt-5.4-mini-2026-03-17_medium,gpt-5-4-mini-2026-03-17,normalised match
+qwen3.5-plus_none,,unmapped
+gpt-5.4-nano-2026-03-17_medium,gpt-5-4-nano-2026-03-17,normalised match
+gpt-oss-120b_high,gpt-oss-120b,normalised match
+glm-5.2_minimal,glm-5-2,normalised match
+gpt-oss-120b_medium,gpt-oss-120b,normalised match
+claude-sonnet-4-6,claude-sonnet-4-6,normalised match
+claude-sonnet-4-6_low,claude-sonnet-4-6,normalised match
+claude-opus-4-7,claude-opus-4-7,normalised match
+claude-opus-4-6,claude-opus-4-6,normalised match
+claude-opus-4-6_low,claude-opus-4-6,normalised match
+gemini-3.1-pro-preview_medium,gemini-3-1-pro-preview,normalised match
+gemini-3.1-pro-preview_low,gemini-3-1-pro-preview,normalised match
+claude-sonnet-5,claude-sonnet-5,normalised match
+gemini-3-flash-preview_minimal,gemini-3-flash-preview,normalised match
+gemini-3-flash-preview_low,gemini-3-flash-preview,normalised match
+gpt-5.5_high,gpt-5-5,normalised match
+claude-opus-4-8_xhigh,claude-opus-4-8,normalised match
+claude-opus-5-5_high,claude-opus-5-5,normalised match
+claude-fable-5-1_high,claude-fable-5-1,normalised match
+claude-opus-4-7_high,claude-opus-4-7,normalised match
+gpt-5.6-sol_high,gpt-5-6-sol,normalised match
+Qwen3-235B-A22B,qwen3-235b-a22b,normalised match
+DeepSeek-V3.2-Exp,deepseek-v3-2,normalised match
+DeepSeek-V3.2-Exp_thinking,deepseek-v3-2,normalised match
+openhands-lm-32b-v0.1,,unmapped
+Kimi-K2-Instruct,kimi-k2-instruct,normalised match
+o3-pro-2025-06-10_high,o3-pro-2025-06-10,normalised match
+gemini-2.5-pro-preview-06-05_32K,gemini-2-5-pro-preview-06-05,normalised match
+gemini-2.5-flash-preview-05-20_23K,gemini-2-5-flash-preview-05-20,normalised match
+claude-opus-4-20250514_32K,claude-opus-4-20250514,normalised match
+Llama-4-Maverick-17B-128E-Instruct,llama-4-maverick-17b-128e-instruct,normalised match
+chatgpt-4o-03-27-2025,,unmapped
+Qwen2.5-Coder-32B-Instruct,qwen2-5-coder-32b-instruct,normalised match
+gemini-exp-1206,gemini-exp-1206,normalised match
+c4ai-command-a-03-2025,,unmapped
+gemini-2.0-flash-exp,gemini-2-0-flash-exp,normalised match
+DeepSeek-V2.5,deepseek-v2-5,normalised match
+chatgpt-4o-01-29-2025,,unmapped
+codestral-2501,,unmapped
+yi-lightning,,unmapped
+o1-mini-2024-09-12_unknown,o1-mini-2024-09-12,normalised match
+Qwen3-235B-A22B-Instruct-2507,qwen3-235b-a22b-instruct-2507,normalised match
+o3-2025-04-16_unknown,o3-2025-04-16,normalised match
+grok-4-0709_high,grok-4-0709,normalised match
+moonshotai/kimi-k2-0905,,unmapped
+Phi-3-mini-4k-instruct,,unmapped
+Phi-3-small-8k-instruct,,unmapped
+phi-2,phi-2-3b,normalised match
+Mistral-7B-v0.1,,unmapped
+gemma-7b,gemma-7b,normalised match
+Mixtral-8x7B-v0.1,,unmapped
+text-davinci-001,,unmapped
+Megatron-Turing NLG 530B,,unmapped
+gpt-6.1-sol_xhigh,gpt-6-1-sol,normalised match
+gpt-6.1-sol_high,gpt-6-1-sol,normalised match
+gemini-4-argon_medium,gemini-4-argon,normalised match
+claude-fable-5-2_xhigh,claude-fable-5-2,normalised match
+gemini-4-carbon_medium,gemini-4-carbon,normalised match
+gpt-6.2-astra_high,gpt-6-2-astra,normalised match
+gpt-6.2-astra_xhigh,gpt-6-2-astra,normalised match
+gpt-6.2-astra_low,gpt-6-2-astra,normalised match
+gpt-6.2-astra_medium,gpt-6-2-astra,normalised match
+gemini-4-hydrogen_high,gemini-4-hydrogen,normalised match
+gemini-4-neon_medium,gemini-4-neon,normalised match
+gemini-4-neon_low,gemini-4-neon,normalised match
+gpt-5.6-sol_xhigh,gpt-5-6-sol,normalised match
+claude-opus-5_high,claude-opus-5,normalised match
+claude-opus-5-5_xhigh,claude-opus-5-5,normalised match
+claude-opus-5-5_medium,claude-opus-5-5,normalised match
+gemini-3.8-flash_medium,gemini-3-8-flash,normalised match
+claude-fable-5-2_medium,claude-fable-5-2,normalised match
+claude-fable-5-2_high,claude-fable-5-2,normalised match
+gpt-6.2-sol_high,gpt-6-2-sol,normalised match
+gpt-6.2-sol_xhigh,gpt-6-2-sol,normalised match
+gpt-5.5-pro_high,gpt-5-5-pro,normalised match
+claude-fable-5-1_xhigh,claude-fable-5-1,normalised match
+claude-sonnet-5-5_xhigh,claude-sonnet-5-5,normalised match
+inkling-2-small_xhigh,inkling-2-small,normalised match
+gemini-4-neon_high,gemini-4-neon,normalised match
+gemini-3-deep-think-preview,,unmapped
+gpt-6.1-sol_medium,gpt-6-1-sol,normalised match
+gemini-4-hydrogen_medium,gemini-4-hydrogen,normalised match
+claude-fable-5-1_medium,claude-fable-5-1,normalised match
+deepseek-v4.1-flash-1017_high,deepseek-v4-1-flash-1017,normalised match
+claude-fable-5-2_low,claude-fable-5-2,normalised match
+gpt-6.2-sol_medium,gpt-6-2-sol,normalised match
+gpt-5.6-terra_xhigh,gpt-5-6-terra,normalised match
+claude-opus-4-6_120K,claude-opus-4-6,normalised match
+gpt-6.1-sol_low,gpt-6-1-sol,normalised match
+gpt-6-sol_xhigh,gpt-6-sol,normalised match
+gpt-5.6-sol_medium,gpt-5-6-sol,normalised match
+claude-fable-5_medium,claude-fable-5,normalised match
+gpt-5.5_medium,gpt-5-5,normalised match
+claude-opus-4-8_high,claude-opus-4-8,normalised match
+gpt-5.6-terra_high,gpt-5-6-terra,normalised match
+claude-sonnet-5-5_high,claude-sonnet-5-5,normalised match
+claude-opus-4-8_medium,claude-opus-4-8,normalised match
+deepseek-v4.1-flash-1017_low,deepseek-v4-1-flash-1017,normalised match
+gemini-3.7-flash_medium,gemini-3-7-flash,normalised match
+claude-opus-4-7_medium,claude-opus-4-7,normalised match
+gpt-6-sol_high,gpt-6-sol,normalised match
+deepseek-v4-pro-0813_low,deepseek-v4-pro-0813,normalised match
+gemini-3.8-flash_low,gemini-3-8-flash,normalised match
+deepseek-v4.1-flash_low,deepseek-v4-1-flash,normalised match
+grok-4.7_high,grok-4-7,normalised match
+claude-fable-5-1_low,claude-fable-5-1,normalised match
+grok-4.7_medium,grok-4-7,normalised match
+grok-4-20,grok-4-20,normalised match
+claude-opus-5-5_low,claude-opus-5-5,normalised match
+deepseek-v4.1-flash_high,deepseek-v4-1-flash,normalised match
+Muse-Spark-Open-816B-A42B_high,muse-spark-open-816b-a42b,normalised match
+gpt-5.6-luna_xhigh,gpt-5-6-luna,normalised match
+grok-4.6_medium,grok-4-6,normalised match
+grok-4.5_medium,grok-4-5,normalised match
+deepseek-v4-pro-0813_high,deepseek-v4-pro-0813,normalised match
+deepseek-v4-flash-0731_high,deepseek-v4-flash-0731,normalised match
+gemini-4-hydrogen_low,gemini-4-hydrogen,normalised match
+gpt-5.2-pro-2025-12-11_high,gpt-5-2-pro-2025-12-11,normalised match
+gemini-4-carbon_low,gemini-4-carbon,normalised match
+gemini-3.7-flash_low,gemini-3-7-flash,normalised match
+deepseek-v4-flash-0731_low,deepseek-v4-flash-0731,normalised match
+gpt-6.2-sol_low,gpt-6-2-sol,normalised match
+gpt-6-sol_medium,gpt-6-sol,normalised match
+gemini-3.6-flash_medium,gemini-3-6-flash,normalised match
+gpt-5.2-pro-2025-12-11_medium,gpt-5-2-pro-2025-12-11,normalised match
+claude-opus-4-5-20251101_64K,claude-opus-4-5-20251101,normalised match
+Inkling,inkling,normalised match
+grok-4.5_low,grok-4-5,normalised match
+inkling-small_high,inkling-small,normalised match
+Muse-Spark-Open-816B-A42B_medium,muse-spark-open-816b-a42b,normalised match
+glm-5.2_unknown,glm-5-2,normalised match
+gpt-5.6-luna_high,gpt-5-6-luna,normalised match
+gemini-4-argon_low,gemini-4-argon,normalised match
+grok-4.6_low,grok-4-6,normalised match
+beam-1.0_xhigh,beam-1-0-501b-a23b,normalised match
+gpt-6-luna_xhigh,gpt-6-luna,normalised match
+gpt-6-sol_low,gpt-6-sol,normalised match
+glm-5.3-flash_high,glm-5-3-flash,normalised match
+gpt-6-luna_high,gpt-6-luna,normalised match
+gpt-5-pro-2025-10-06_unknown,gpt-5-pro-2025-10-06,normalised match
+claude-sonnet-5-5_medium,claude-sonnet-5-5,normalised match
+qwen3.8-27b_low,,unmapped
+qwen3.8-27b_medium,,unmapped
+beam-1.0_high,beam-1-0-501b-a23b,normalised match
+inkling-small_medium,inkling-small,normalised match
+claude-sonnet-5-5_low,claude-sonnet-5-5,normalised match
+MiniMax-M2.5,,unmapped
+grok-4.7_low,grok-4-7,normalised match
+gpt-6-luna_medium,gpt-6-luna,normalised match
+claude-opus-4-5-20251101_8K,claude-opus-4-5-20251101,normalised match
+Muse-Spark-Open-816B-A42B_low,muse-spark-open-816b-a42b,normalised match
+claude-haiku-5-5_medium,claude-haiku-5-5,normalised match
+o3-pro-2025-06-10_medium,o3-pro-2025-06-10,normalised match
+deepseek/deepseek-v3.2,deepseek-v3-2,normalised match
+beam-1.0_medium,beam-1-0-501b-a23b,normalised match
+inkling-small_low,inkling-small,normalised match
+grok-4-fast,,unmapped
+inkling-small_minimal,inkling-small,normalised match
+glm-5.3-flash_low,glm-5-3-flash,normalised match
+claude-sonnet-4-5-20250929_8K,claude-sonnet-4-5-20250929,normalised match
+beam-1.0_low,beam-1-0-501b-a23b,normalised match
+o3-pro-2025-06-10_low,o3-pro-2025-06-10,normalised match
+gemini-2.5-pro_16K,gemini-2-5-pro,normalised match
+tiny-recursion-model,,unmapped
+gpt-6-luna_low,gpt-6-luna,normalised match
+claude-haiku-4-5-20251001_16K,claude-haiku-4-5-20251001,normalised match
+gemini-2.5-pro_32K,gemini-2-5-pro,normalised match
+qwen3.8-27b_none,,unmapped
+gemini-2.5-flash-preview-05-20_16K,gemini-2-5-flash-preview-05-20,normalised match
+gemini-3.5-flash-lite_medium,gemini-3-5-flash-lite,normalised match
+gemini-2.5-flash-preview-04-17 (24K thinking),gemini-2-5-flash,normalised match
+gemini-2.5-pro-preview-06-05_1K,gemini-2-5-pro-preview-06-05,normalised match
+claude-sonnet-4-5-20250929_1K,claude-sonnet-4-5-20250929,normalised match
+claude-opus-4-20250514_8K,claude-opus-4-20250514,normalised match
+gemini-2.5-pro_8K,gemini-2-5-pro,normalised match
+gpt-6-sol_none,gpt-6-sol,normalised match
+claude-sonnet-4-20250514_8K,claude-sonnet-4-20250514,normalised match
+claude-sonnet-4-20250514_1K,claude-sonnet-4-20250514,normalised match
+codex-mini-2025-05-16,,unmapped
+claude-opus-4-20250514_1K,claude-opus-4-20250514,normalised match
+gemini-2.5-flash-preview-05-20_8K,gemini-2-5-flash-preview-05-20,normalised match
+claude-haiku-4-5-20251001_8K,claude-haiku-4-5-20251001,normalised match
+o1-pro-2025-03-19_low,o1-pro-2025-03-19,normalised match
+claude-3-7-sonnet-20250219_8K,claude-3-7-sonnet-20250219,normalised match
+claude-haiku-4-5-20251001_1K,claude-haiku-4-5-20251001,normalised match
+grok-3-mini_low,grok-3-mini,normalised match
+gemini-2.5-flash-preview-05-20_1K,gemini-2-5-flash-preview-05-20,normalised match
+deepseek-v4-pro-0813_none,deepseek-v4-pro-0813,normalised match
+gpt-5.2-2025-12-11_unknown,gpt-5-2-2025-12-11,normalised match
+deepseek-v4-flash-0731_none,deepseek-v4-flash-0731,normalised match
+claude-3-7-sonnet-20250219_1K,claude-3-7-sonnet-20250219,normalised match
+gpt-6-luna_none,gpt-6-luna,normalised match
+deepseek-v4.1-flash_none,deepseek-v4-1-flash,normalised match
+magistral-medium-2506,magistral-medium-2506,normalised match
+deepseek-v4.1-flash-1017_none,deepseek-v4-1-flash-1017,normalised match
+grok-3,grok-3,normalised match
+inkling-small_none,inkling-small,normalised match
+Yi-6B,yi-6b,normalised match
+Yi-9B,,unmapped
+PaLM 540B,,unmapped
+PaLM 2-S,,unmapped
+PaLM 2-M,,unmapped
+PaLM 2-L,,unmapped
+falcon-180B,,unmapped
+Llama-2-7b,llama-2-7b,normalised match
+Llama-2-13b,llama-2-13b,normalised match
+Llama-2-34b,,unmapped
+Llama-2-70b-hf ,,unmapped
+falcon-7b,,unmapped
+falcon-40b,,unmapped
+mpt-7b,,unmapped
+chatglm2-6b,,unmapped
+internlm-7b,,unmapped
+internlm-20b,,unmapped
+Baichuan-2-7B-Base,,unmapped
+Baichuan-2-13B-Base,,unmapped
+LLaMA-7B,,unmapped
+LLaMA-13B,,unmapped
+LLaMA-33B,,unmapped
+LLaMA-65B,,unmapped
+StableBeluga2,,unmapped
+Qwen-1_8B,,unmapped
+Qwen-7B,,unmapped
+Qwen-14B,,unmapped
+Nemotron-4 15B,,unmapped
+mpt-30b,,unmapped
+PaLM 62B,,unmapped
+DeepSeek-V2,,unmapped
+Qwen2.5-72B,qwen2-5-72b,normalised match
+Llama-3.1-405B,,unmapped
+gemma-2b,gemma-2b-it,normalised match
+Qwen2.5-Coder-0.5B,qwen2-5-coder-0-5b,normalised match
+deepseek-coder-1.3b-base,,unmapped
+Qwen2.5-Coder-1.5B,qwen2-5-coder-1-5b,normalised match
+starcoder2-3b,starcoder2-3b,normalised match
+Qwen2.5-Coder-3B,qwen2-5-coder-3b,normalised match
+starcoder2-7b,starcoder2-7b,normalised match
+deepseek-coder-6.7b-base,,unmapped
+DeepSeek-Coder-V2-Lite-Base,deepseek-coder-v2-lite-base,normalised match
+CodeQwen1.5-7B,,unmapped
+Qwen2.5-Coder-7B,qwen2-5-coder-7b,normalised match
+starcoder2-15b,starcoder2-15b,normalised match
+Qwen2.5-Coder-14B,qwen2-5-coder-14b,normalised match
+deepseek-coder-33b-base,,unmapped
+DeepSeek-Coder-V2-Base,,unmapped
+Qwen2.5-Coder-32B,qwen2-5-coder-32b,normalised match
+vicuna-13b-v1.1,,unmapped
+opt-1.3b,,unmapped
+gpt2-xl,,unmapped
+phi-1_5,,unmapped
+text-davinci-002,,unmapped
+claude-instant-1.1,,unmapped
+claude-instant-1.2,claude-instant-1-2,normalised match
+xgen-7b-8k-base,,unmapped
+open_llama_7b,,unmapped
+RedPajama-INCITE-7B-Base,,unmapped
+gpt-neox-20b,,unmapped
+opt-13b,,unmapped
+gpt-j-6b,,unmapped
+dolly-v2-12b,,unmapped
+Cerebras-GPT-13B,,unmapped
+stablelm-tuned-alpha-7b,,unmapped
+INTELLECT-1-Instruct,,unmapped
+claude-opus-4-5-20251101_unknown,claude-opus-4-5-20251101,normalised match
+gemini-2.5-flash,gemini-2-5-flash,normalised match
+reka-flash-3,,unmapped
+Mistral-Nemo-Instruct-2407,mistral-nemo-instruct-2407,normalised match
+Llama-3.2-11B-Vision-Instruct,llama-3-2-11b-vision-instruct,normalised match
+Qwen2-VL-72B-Instruct,qwen2-vl-72b-instruct,normalised match
+Llama-3.2-3B-Instruct,llama-3-2-3b-instruct,normalised match
+Qwen2-VL-7B-Instruct,qwen2-vl-7b-instruct,normalised match
+Yi-34B,yi-34b,normalised match
+gpt-3.5-turbo-0613,gpt-3-5-turbo-0613,normalised match
+Baichuan-7B,,unmapped
+Baichuan-13B-Base,,unmapped
+Llama-2-13b-chat,llama-2-13b-chat,normalised match
+Llama-2-70b-chat,llama-2-70b-chat,normalised match
+Baichuan2-13B-Chat,,unmapped
+Qwen-14B-Chat,,unmapped
+internlm-chat-20b,,unmapped
+Yi-6B-Chat,,unmapped
+gemini-1.5-pro-001-feb24,,unmapped
+ml-elephant,,unmapped
+claude-opus-4-6_unknown,claude-opus-4-6,normalised match
+claude-sonnet-4-5-20250929_unknown,claude-sonnet-4-5-20250929,normalised match
+grok-4-1,,unmapped
+Mixtral-8x22B-Instruct-v0.1,,unmapped
+claude-opus-4-6_high,claude-opus-4-6,normalised match
+claude-opus-4-5-20251101_high,claude-opus-4-5-20251101,normalised match
+claude-opus-4-5-20251101_low,claude-opus-4-5-20251101,normalised match
+claude-opus-4-6_medium,claude-opus-4-6,normalised match
+claude-sonnet-4-5-20250929_2K,claude-sonnet-4-5-20250929,normalised match
+claude-sonnet-4-5-20250929_low,claude-sonnet-4-5-20250929,normalised match
+claude-opus-4-20250514_2K,claude-opus-4-20250514,normalised match
+claude-sonnet-4-20250514_2K,claude-sonnet-4-20250514,normalised match
+gemini-3-pro-preview_low,gemini-3-pro-preview,normalised match
+claude-haiku-4-5-20251001_low,claude-haiku-4-5-20251001,normalised match
+claude-3-7-sonnet-20250219_2K,claude-3-7-sonnet-20250219,normalised match
+gemini-3.1-flash-lite,gemini-3-1-flash-lite,normalised match
+chutes/DeepSeek-R1-0528,,unmapped
+chutes/GLM-4.5-FP8,,unmapped
+chutes/gpt-oss-120b,,unmapped
+chutes/gpt-oss-120b_high,,unmapped
+chutes/Llama-4-Maverick-17B-128E-Instruct,,unmapped
+chutes/Qwen3-8B,,unmapped
+chutes/Qwen3-235B-A22B,,unmapped
+chutes/Qwen3-235B-A22B-Thinking-2507,,unmapped
+chutes/QwQ-32B,,unmapped
+deepinfra/Qwen3-Next-80B-A3B-Instruct,,unmapped
+DeepSeek-V3.2-Exp_high,deepseek-v3-2,normalised match
+gemini-2.5-flash-lite-preview-06-17-thinking,gemini-2-5-flash-lite,normalised match
+chutes/DeepSeek-V3-0324,,unmapped
+chutes/Gemma-3-27b-It,,unmapped
+DeepSeek-V3.1,deepseek-v3-1,normalised match
+fireworks/Kimi-K2-Instruct-0905,,unmapped
+grok-3-mini-beta_medium,grok-3-mini-beta,normalised match
+MiniMax-M1-80k,minimax-m1-80k,normalised match
+nvidia-nemotron-nano-9b-v2,nvidia-nemotron-nano-9b-v2,normalised match
+parasail-qwen3-235b-a22b-instruct-2507,,unmapped
+chutes/Qwen3-30B-A3B,,unmapped
+chutes/Qwen3-14B,,unmapped
+chutes/Qwen3-32B,,unmapped
+chutes/Qwen3-Next-80B-A3B-Instruct,,unmapped
+chutes/Llama-4-Scout-17B-16E Instruct,,unmapped
+gemini-3.8-flash_unknown,gemini-3-8-flash,normalised match
+gemini-3.5-flash_unknown,gemini-3-5-flash,normalised match
+muse-spark-1.3_unknown,,unmapped
+claude-sonnet-5_high,claude-sonnet-5,normalised match
+claude-3-7-sonnet-20250219_15K,claude-3-7-sonnet-20250219,normalised match
+grok-4.7_unknown,grok-4-7,normalised match
+Qwen2.5-VL-72B-Instruct,qwen2-5-vl-72b-instruct,normalised match
+grok-4.3_unknown,grok-4-3,normalised match
+qwen3.8-27b,,unmapped
+Pixtral-12B-2409,pixtral-12b-2409,normalised match
+code-davinci-002,,unmapped
+text-davinci-003,,unmapped
+mpt-30b-instruct,,unmapped
+falcon-40b-instruct,,unmapped
+vicuna-13b-v1.3,,unmapped
+bloom,,unmapped
+davinci,,unmapped
+opt-175b,,unmapped
+opt-66b,,unmapped
+curie,,unmapped
+babbage,,unmapped
+ada,,unmapped
+text-curie-001,,unmapped
+text-ada-001,,unmapped
+text-babbage-001,,unmapped
+Mistral-7B-Instruct-v0.2,mistral-7b-instruct-v0-2,normalised match
+Phi-3.5-mini-instruct,,unmapped
+Phi-3.5-MoE-instruct,,unmapped
+Mistral-Nemo-Base-2407,mistral-nemo-base-2407,normalised match
+gemma-2-9b,,unmapped
+DeepSeek-Coder-V2-Lite-Instruct,deepseek-coder-v2-lite-instruct,normalised match
+DeepSeek-Coder-V2-Instruct,deepseek-coder-v2-instruct,normalised match
+Qwen2.5-Coder-3B-Instruct,qwen2-5-coder-3b-instruct,normalised match
+Qwen2.5-Coder-7B-Instruct,qwen2-5-coder-7b-instruct,normalised match
+Qwen2.5-Coder-14B-Instruct,qwen2-5-coder-14b-instruct,normalised match
+falcon-11b,,unmapped
+claude-fable-5-1_unknown,claude-fable-5-1,normalised match
+gpt-6-astra_unknown,gpt-6-astra,normalised match
+claude-fable-5_unknown,claude-fable-5,normalised match
+gpt-5.6-sol_unknown,gpt-5-6-sol,normalised match
+claude-opus-4-8_unknown,claude-opus-4-8,normalised match
+claude-sonnet-5_unknown,claude-sonnet-5,normalised match
+gpt-5.1-2025-11-13_unknown,gpt-5-1-2025-11-13,normalised match
+claude-opus-4-20250514_unknown,claude-opus-4-20250514,normalised match
+Qwen3-Coder-480B-A35B-Instruct,qwen3-coder-480b-a35b-instruct,normalised match
+claude-sonnet-4-20250514_unknown,claude-sonnet-4-20250514,normalised match
+claude-3-7-sonnet-20250219_unknown,claude-3-7-sonnet-20250219,normalised match
+GLM-4.5-Air,glm-4-5-air,normalised match
+GLaM (MoE),,unmapped
+Gopher (280B),,unmapped
+gpt-4-32k-0314,gpt-4-32k-0314,normalised match
+gpt-neo-2.7B,,unmapped
+Chinchilla (70B),,unmapped
+Inflection-1,,unmapped
+amazon.nova-lite-v1:0,,unmapped
+amazon.nova-micro-v1:0,,unmapped
+amazon.nova-pro-v1:0,,unmapped
+claude-1.3,,unmapped
+c4ai-command-r-08-2024,,unmapped
+c4ai-command-r-plus-08-2024,,unmapped
+gemini-1.5-flash-0514,,unmapped
+gpt-4-turbo,gpt-4-turbo,normalised match
+mistral-small-2402,,unmapped
+Mixtral-8x22B-v0.1,,unmapped
+Qwen1.5-7B,,unmapped
+qwen1.5-14B,,unmapped
+qwen1.5-32B,,unmapped
+qwen2.5-14b-instruct,qwen2-5-14b-instruct,normalised match
+Yi-large,yi-large,normalised match
+computer-use-preview-2025-03-11,computer-use-preview-2025-03-11,normalised match
+DeepSeek-V3-Base,,unmapped
+Mistral-7B-Instruct-v0.1,mistral-7b-instruct-v0-1,normalised match
+claude-fable-5-2_unknown,claude-fable-5-2,normalised match
+gemini-4-neon_unknown,gemini-4-neon,normalised match
+gemini-4-carbon_unknown,gemini-4-carbon,normalised match
+gemini-4-argon_unknown,gemini-4-argon,normalised match
+gemini-4-hydrogen_unknown,gemini-4-hydrogen,normalised match
+claude-opus-5-5_unknown,claude-opus-5-5,normalised match
+gpt-6.1-sol_unknown,gpt-6-1-sol,normalised match
+claude-opus-5_unknown,claude-opus-5,normalised match
+gpt-6.2-astra_promax,,unmapped
+gpt-6.2-astra_unknown,gpt-6-2-astra,normalised match
+gpt-5.5-pro_unknown,gpt-5-5-pro,normalised match
+grok-4.6_unknown,grok-4-6,normalised match
+claude-sonnet-5-5_unknown,claude-sonnet-5-5,normalised match
+muse-spark-1.2,,unmapped
+gpt-5.4-pro-2026-03-05_unknown,gpt-5-4-pro-2026-03-05,normalised match
+gpt-6-sol_unknown,gpt-6-sol,normalised match
+muse-ember-1.0_unknown,,unmapped
+gpt-6.1-terra_unknown,gpt-6-1-terra,normalised match
+gpt-5.6-sol_proxhigh,,unmapped
+gpt-5.6-sol_prounknown,,unmapped
+grok-4.5_unknown,grok-4-5,normalised match
+gpt-6.2-sol_unknown,gpt-6-2-sol,normalised match
+gpt-5.5_unknown,gpt-5-5,normalised match
+deepseek-v4.1-flash_unknown,deepseek-v4-1-flash,normalised match
+glm-5.3_unknown,glm-5-3,normalised match
+claude-opus-4-7_unknown,claude-opus-4-7,normalised match
+deepseek-v4-flash-0731_unknown,deepseek-v4-flash-0731,normalised match
+claude-opus-4-1-20250805_unknown,claude-opus-4-1-20250805,normalised match
+claude-haiku-5-5_unknown,claude-haiku-5-5,normalised match
+claude-opus-4-20250514_12K,claude-opus-4-20250514,normalised match
+gpt-5.2-pro-2025-12-11,gpt-5-2-pro-2025-12-11,normalised match
+grok-4-1-fast-non-reasoning,grok-4-1-fast-non-reasoning,normalised match
+grok-4-1-fast-reasoning,grok-4-1-fast-reasoning,normalised match
+claude-sonnet-4-5-20250929_12K,claude-sonnet-4-5-20250929,normalised match
+DeepSeek-V3.2-Speciale,,unmapped
+gpt-5.6-terra_unknown,gpt-5-6-terra,normalised match
+zai-org/glm-4.7,glm-4-7,normalised match
+gpt-5.6-luna_unknown,gpt-5-6-luna,normalised match
+claude-3-7-sonnet-20250219_12K,claude-3-7-sonnet-20250219,normalised match
+deepseek-v4-flash_unknown,deepseek-v4-flash,normalised match
+claude-sonnet-4-20250514_12K,claude-sonnet-4-20250514,normalised match
+kimi-k2-thinking,kimi-k2-thinking,normalised match
+MiniMax-M2.1,minimax-m2-1,normalised match
+MiniMax-M2,minimax-m2,normalised match
+gpt-oss-120b,gpt-oss-120b,normalised match
+mistral-large-2512,mistral-large-2512,normalised match
+T5-Base,,unmapped
+Switch-Base,,unmapped
+T5-Large,,unmapped
+Switch-Large,,unmapped
+T5-Small,,unmapped
+T5-3B,,unmapped
+T5-11B,,unmapped
+gpt-5.4-2026-03-05_unknown,gpt-5-4-2026-03-05,normalised match
+gpt-5.3-codex,gpt-5-3-codex,normalised match
+gpt-5.2-codex,gpt-5-2-codex,normalised match
+gpt-5.1-codex-mini,gpt-5-1-codex-mini,normalised match
+gpt-5.1-codex-max,gpt-5-1-codex-max,normalised match
+claude-opus-4-5-20251101_128K,claude-opus-4-5-20251101,normalised match
+gpt-5.1-codex,gpt-5-1-codex,normalised match
+claude-sonnet-4-6_unknown,claude-sonnet-4-6,normalised match
+gpt-5-2025-08-07_unknown,gpt-5-2025-08-07,normalised match
+MiniMax-M2.7,minimax-m2-7,normalised match
+gpt-5-codex,gpt-5-codex,normalised match
+claude-haiku-4-5-20251001_unknown,claude-haiku-4-5-20251001,normalised match
+gpt-5-mini-2025-08-07_unknown,gpt-5-mini-2025-08-07,normalised match
+grok-code-fast-1,grok-code-fast-1,normalised match
+glm-4.6,glm-4-6,normalised match
+gpt-5-nano-2025-08-07_unknown,gpt-5-nano-2025-08-07,normalised match
+gpt-oss-120b_unknown,gpt-oss-120b,normalised match
+gemini-2.5-flash-preview-09-2025,gemini-2-5-flash-preview-09-2025,normalised match
+gpt-oss-20b,gpt-oss-20b,normalised match
+gpt-oss-20b_unknown,gpt-oss-20b,normalised match
+gemini-robotics-er-1.5-preview,gemini-robotics-er-1-5-preview,normalised match
+gemini-2.5-flash-lite-preview-09-2025,gemini-2-5-flash-lite-preview-09-2025,normalised match
+gpt-5.3-codex_xhigh,gpt-5-3-codex,normalised match
+glm-5.2_high,glm-5-2,normalised match
+gpt-5.4-pro-2026-03-05_none,gpt-5-4-pro-2026-03-05,normalised match
+gpt-5-codex_high,gpt-5-codex,normalised match
+deepseek-v4-flash_max,deepseek-v4-flash,normalised match
+deepseek-v4-flash_high,deepseek-v4-flash,normalised match
+mistral-medium-2604,mistral-medium-2604,normalised match
+mercury-2,,unmapped
+grok-3-mini_high,grok-3-mini,normalised match
+gemini-2.5-flash-preview-09-2025_16k,gemini-2-5-flash-preview-09-2025,normalised match
+gemini-2.5-flash-preview-04-17 (16K thinking),gemini-2-5-flash,normalised match
+glm-4.5_thinking,,unmapped
+gpt-5-chat,gpt-5-chat,normalised match
+qwen3.5-27B,,unmapped
+kimi-k2-0711-preview,,unmapped
+qwen/qwen3-235b-a22b-thinking-2507,qwen3-235b-a22b-thinking-2507,normalised match
+DeepSeek-V3.1_thinking,,unmapped
+nemotron-3-super,,unmapped
+Kimi-K2-Instruct-0905,kimi-k2-instruct-0905,normalised match
+gemini-2.5-flash-lite-preview-06-17_16K,gemini-2-5-flash-lite-preview-06-17,normalised match
+gemma-4-26b-a4b,gemma-4-26b-a4b-it,normalised match
+qwen3-coder-next,qwen3-coder-next,normalised match
+mistral-medium-2508,mistral-medium-2508,normalised match
+Inkling_high,inkling,normalised match
+Meta-Llama-3-8B,,unmapped
+Meta-Llama-3-70B,,unmapped
+gemini-3.7-flash_unknown,gemini-3-7-flash,normalised match
+qwen4-max_unknown,qwen4-max,normalised match
+kimi-k3.1-pro_unknown,kimi-k3-1-pro,normalised match
+claude-fable-5,claude-fable-5,normalised match
+qwen3.8-max_unknown,qwen3-8-max,normalised match
+mimo-v2.6-pro,,unmapped
+glm-5.3-flash_unknown,glm-5-3-flash,normalised match
+inkling-2-mini_unknown,inkling-2-mini,normalised match
+beam-1.0_max,beam-1-0-501b-a23b,normalised match
+kimi-k3_unknown,kimi-k3,normalised match
+deepseek-v4-pro-0813_unknown,deepseek-v4-pro-0813,normalised match
+gemini-3.6-flash_unknown,gemini-3-6-flash,normalised match
+inkling-2-small_unknown,inkling-2-small,normalised match
+Muse-Spark-Open-816B-A42B_unknown,muse-spark-open-816b-a42b,normalised match
+gemini-3.5-flash-lite,gemini-3-5-flash-lite,normalised match
+muse-wonder-1.0_xhigh,,unmapped
+claude-mythos-preview-early,,unmapped
+moonshotai/Kimi-K2-Thinking,kimi-k2-thinking,normalised match
+mimo-v2-pro,,unmapped
+claude-opus-5_xhigh,claude-opus-5,normalised match
+claude-opus-5_medium,claude-opus-5,normalised match
+gemini-3.5-flash_medium,gemini-3-5-flash,normalised match
+claude-sonnet-5_medium,claude-sonnet-5,normalised match
+laguna-m.1,,unmapped
+trinity-large-thinking,,unmapped
+muse-spark-1.1_high,,unmapped
+mistral-large-4-0_unknown,mistral-large-4-0,normalised match
+gpt-3.5-turbo-instruct,,unmapped
+davinci-002,,unmapped
+muse-wonder-1.0_unknown,,unmapped
+hy4-preview_unknown,hy4,normalised match
+gpt-6-luna_unknown,gpt-6-luna,normalised match
+mimo-v2.6-flash,,unmapped
+step-5-preview_unknown,step-5,normalised match
+mimo-v2.5-pro,,unmapped
+beam-1.0_unknown,beam-1-0-501b-a23b,normalised match
+mimo-v2.5,,unmapped
+fireworks/deepseek-v3p2,,unmapped
+inkling-small,inkling-small,normalised match
+mercury-2.5_unknown,,unmapped
+laguna-xs.2,,unmapped
+swe-2_max,,unmapped
+swe-1.7,,unmapped
+gpt-5.4-mini-2026-03-17_unknown,gpt-5-4-mini-2026-03-17,normalised match
+Composer 2.5,,unmapped
+swe-1.6,,unmapped
+DeepSeek-V3.1-Terminus,deepseek-v3-1-terminus,normalised match
+qwen-plus-2025-04-28,,unmapped
+mistral-small-2603,mistral-small-2603,normalised match
+gemma-2-27b,gemma-2-27b-it,normalised match
+claude-sonnet-5_low,claude-sonnet-5,normalised match
+claude-haiku-5-5_none,claude-haiku-5-5,normalised match
+kimi-k3.1-pro_max,kimi-k3-1-pro,normalised match
+mistral-small-2506,,unmapped
+mistral-medium-2312,mistral-medium-2312,normalised match
+gemini-2.0-flash-lite,gemini-2-0-flash-lite,normalised match
+mistral-small-2409,,unmapped
+gpt-6.1-terra_xhigh,gpt-6-1-terra,normalised match
+kimi-k3.1-pro_xhigh,kimi-k3-1-pro,normalised match

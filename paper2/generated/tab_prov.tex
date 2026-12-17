@@ -1,0 +1,20 @@
+\begin{table}[htbp]\centering\small
+\caption{Provenance of Part B inputs}\label{tab:prov}
+\begin{tabular}{lp{3cm}p{9.6cm}}
+\toprule
+Laboratory & Input & Source and treatment \\
+\midrule
+Anthropic & quarterly revenue & Q2 = 11.6 from the operating-income note; Q1 = H1 -- Q2 = 4.686; Q3 = 9M -- H1 = 16.956 (derived from filing figures read via secondary sources) \\
+Anthropic & cost structure (m,, training share) & primary filing, 9M\_2026: gross margin m = 1 -- cost of revenue/revenue = 0.855; non-inference compute (compute \& infrastructure -- cost of revenue) = 0.421 of revenue; other operating expenses o = 0.472. Together they reproduce the reported 9M operating margin m -- s -- o = -0.038 (operating loss 1.26bn on 33.2bn). Includes stock-based compensation \\
+Anthropic & revenue today and training spend & Q3\_2026 = 9M (filing) -- H1 (S-1 via secondary): revenue 16.956 $\to$ $\times$4 = 67.8bn; non-inference compute 7.431 $\to$ $\times$4 = 29.7bn. Same quarter for both, fixing an earlier mismatch (Q3 revenue with H1 training). Revenue lies inside the press run-rate band (validation only) \\
+OpenAI & all inputs & press-reported (med): FY2026 revenue projection, FY2025 adjusted gross margin, FY2026 training plan, cash burn \\
+OpenAI & opex share & no OpenAI opex figure; results reported conditionally on the opex share $\in$ \{low-burn-implied, Anthropic proxy, high-burn-implied\}. With o $\geq$ m extra revenue loses money and no capability path reaches the valuation, by construction \\
+Anthropic & market value & the project data file market\_cap band (press/quote sites); EV = equity value (no net cash in data) \\
+OpenAI & market value & private valuation 852bn (press); default ±25\% band \\
+OpenAI & cash burn 25bn & the 25bn figure is the earlier forecast in the project data file, superseded by 45bn; the only reachable OpenAI case rests on it. OpenAI's margin is FY2025 while revenue, training and burn are FY2026 \\
+Anthropic & cost of capital & 11\% (8--15\% in sensitivity); project brief, public large-cap \\
+OpenAI & cost of capital & 16\%; project brief, late-stage private premium \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Filing figures are Anthropic S-1/S-1A numbers read through secondary reports; OpenAI figures are press reports of leaked or projected data.}
+\end{table}

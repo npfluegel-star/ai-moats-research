@@ -1,0 +1,491 @@
+{
+ "premium": {
+  "median_prem_3": 9.090909090909092,
+  "median_prem_6": 12.0,
+  "median_prem_9": 36.77777777777778,
+  "median_prem_15": 107.14285714285715,
+  "rent_per_pt_3": 0.7357583043965737,
+  "rent_per_pt_6": 0.41415110829800006,
+  "rent_per_pt_9": 0.3910796168309632,
+  "rent_per_pt_15": 0.31146239215335686,
+  "trend_prem9": {
+   "slope": 0.22138454370590913,
+   "se": 0.27758223095118123,
+   "p": 0.4251341119141854,
+   "n": 36
+  },
+  "verdict_prem9": "no trend",
+  "share_months_pro_frontier": 0.375,
+  "max_frontier_gap": 2.780000000000001,
+  "months_with_gap": 2
+ },
+ "premium_first_party": {
+  "median_prem_3": 9.090909090909092,
+  "median_prem_6": 12.0,
+  "median_prem_9": 36.77777777777778,
+  "median_prem_15": 100.00000000000003,
+  "rent_per_pt_3": 0.7357583043965737,
+  "rent_per_pt_6": 0.41415110829800006,
+  "rent_per_pt_9": 0.3910796168309632,
+  "rent_per_pt_15": 0.30701134573253946,
+  "trend_prem9": {
+   "slope": 0.22032466774199796,
+   "se": 0.27718274711694535,
+   "p": 0.4266882504548999,
+   "n": 36
+  },
+  "verdict_prem9": "no trend",
+  "share_months_pro_frontier": 0.375,
+  "max_frontier_gap": 2.780000000000001,
+  "months_with_gap": 2
+ },
+ "premium_no_pro": {
+  "median_prem_3": 2.111111111111111,
+  "median_prem_6": 5.0,
+  "median_prem_9": 11.666666666666668,
+  "median_prem_15": 36.29032258064516,
+  "rent_per_pt_3": 0.24860914612961948,
+  "rent_per_pt_6": 0.26823965207235007,
+  "rent_per_pt_9": 0.2718251254688818,
+  "rent_per_pt_15": 0.23943674067689164,
+  "trend_prem9": {
+   "slope": 0.011238934474885609,
+   "se": 0.23404387267400076,
+   "p": 0.9616998003192889,
+   "n": 36
+  },
+  "verdict_prem9": "no trend",
+  "share_months_pro_frontier": 0.0,
+  "max_frontier_gap": 2.780000000000001,
+  "months_with_gap": 2
+ },
+ "sanity_pairs": [
+  {
+   "month": "2025-01-01",
+   "pair": "o1 / o3-mini",
+   "picked": "o1 / o3-mini",
+   "hand": 13.636363636363635,
+   "computed": 13.636363636363635
+  },
+  {
+   "month": "2026-01-01",
+   "pair": "GPT-5.2 Pro / Gemini 3 Flash",
+   "picked": "GPT-5.2 Pro / Gemini 3 Flash",
+   "hand": 51.333333333333336,
+   "computed": 51.33333333333333
+  }
+ ],
+ "harness": {
+  "portability": {
+   "n_agents": 5,
+   "rho": 0.7999999999999999,
+   "p": 0.10408803866182788,
+   "cut": "2025-11-12",
+   "verdict": "STOP (<8 agents)",
+   "agents": [
+    "claudecode",
+    "codex",
+    "crux",
+    "geminicli",
+    "terminus2"
+   ],
+   "n_early_models": 21,
+   "n_late_models": 19
+  },
+  "native_gap": {
+   "n_models": 19,
+   "mean_gap": 0.0703337275773421,
+   "share_tp_beats_native": 0.8421052631578947,
+   "mean_gap_median_tp": 0.022462349694434215,
+   "share_median_tp_beats": 0.631578947368421,
+   "median_n_tp": 3.0,
+   "slope_ci": [
+    -0.0917332179370476,
+    0.3010716192251856
+   ],
+   "span_years": 0.8487337440109514,
+   "slope_per_yr": 0.104669200644069,
+   "se": 0.1002053156026105,
+   "p": 0.29623220673015893,
+   "verdict": "no trend",
+   "table": [
+    {
+     "model": "claude-haiku-4-5-20251001",
+     "release": "2025-10-15",
+     "gap": 0.079915730337,
+     "gap_median": 0.0154747191015,
+     "n_tp": 4,
+     "native_agent": "claudecode",
+     "best_tp": "goose"
+    },
+    {
+     "model": "claude-opus-4-1-20250805",
+     "release": "2025-08-05",
+     "gap": 0.03173033707849998,
+     "gap_median": 0.020612359550500003,
+     "n_tp": 3,
+     "native_agent": "claudecode",
+     "best_tp": "terminus2"
+    },
+    {
+     "model": "claude-opus-4-5-20251101",
+     "release": "2025-11-24",
+     "gap": 0.10988202247149992,
+     "gap_median": 0.05617977528099993,
+     "n_tp": 7,
+     "native_agent": "claudecode",
+     "best_tp": "droid"
+    },
+    {
+     "model": "claude-opus-4-6",
+     "release": "2026-02-05",
+     "gap": 0.21822471910100005,
+     "gap_median": 0.14016853932600015,
+     "n_tp": 10,
+     "native_agent": "claudecode",
+     "best_tp": "forgecode"
+    },
+    {
+     "model": "claude-sonnet-4-5-20250929",
+     "release": "2025-09-29",
+     "gap": 0.06438764044949996,
+     "gap_median": 0.026219101123499955,
+     "n_tp": 7,
+     "native_agent": "claudecode",
+     "best_tp": "camelai"
+    },
+    {
+     "model": "gemini-2.5-flash",
+     "release": "2025-06-17",
+     "gap": 0.01629213483200001,
+     "gap_median": 0.014044943820999994,
+     "n_tp": 3,
+     "native_agent": "geminicli",
+     "best_tp": "minisweagent"
+    },
+    {
+     "model": "gemini-2.5-flash-preview-09-2025",
+     "release": "2025-09-25",
+     "gap": 0.017000000000000015,
+     "gap_median": 0.015000000000000013,
+     "n_tp": 3,
+     "native_agent": "geminicli",
+     "best_tp": "minisweagent"
+    },
+    {
+     "model": "gemini-2.5-pro",
+     "release": "2025-06-17",
+     "gap": 0.130449438202,
+     "gap_median": 0.06508426966249997,
+     "n_tp": 3,
+     "native_agent": "geminicli",
+     "best_tp": "terminus2"
+    },
+    {
+     "model": "gemini-3-flash-preview",
+     "release": "2025-12-17",
+     "gap": 0.15061797752749995,
+     "gap_median": 0.08769662921299992,
+     "n_tp": 2,
+     "native_agent": "geminicli",
+     "best_tp": "juniecli"
+    },
+    {
+     "model": "gemini-3.1-pro-preview",
+     "release": "2026-02-19",
+     "gap": 0.1880149812730001,
+     "gap_median": 0.16976779026200006,
+     "n_tp": 3,
+     "native_agent": "geminicli",
+     "best_tp": "tongagents"
+    },
+    {
+     "model": "gpt-5-2025-08-07",
+     "release": "2025-08-07",
+     "gap": -0.05793258426949999,
+     "gap_median": -0.1441910112360001,
+     "n_tp": 3,
+     "native_agent": "codex",
+     "best_tp": "openhands"
+    },
+    {
+     "model": "gpt-5-codex",
+     "release": "2025-09-15",
+     "gap": -0.00899438202249997,
+     "gap_median": -0.019441011236000005,
+     "n_tp": 2,
+     "native_agent": "codex",
+     "best_tp": "terminus2"
+    },
+    {
+     "model": "gpt-5-mini-2025-08-07",
+     "release": "2025-08-07",
+     "gap": 0.02954494382049999,
+     "gap_median": -0.026702247191000006,
+     "n_tp": 5,
+     "native_agent": "codex",
+     "best_tp": "spooxom"
+    },
+    {
+     "model": "gpt-5-nano-2025-08-07",
+     "release": "2025-08-07",
+     "gap": 0.10317415730349995,
+     "gap_median": -0.025921348314749945,
+     "n_tp": 4,
+     "native_agent": "codex",
+     "best_tp": "spooxom"
+    },
+    {
+     "model": "gpt-5.1-codex",
+     "release": "2025-11-12",
+     "gap": -0.00047191011199998467,
+     "gap_median": -0.043168539325999955,
+     "n_tp": 3,
+     "native_agent": "codex",
+     "best_tp": "crux"
+    },
+    {
+     "model": "gpt-5.1-codex-mini",
+     "release": "2025-11-12",
+     "gap": 0.18473033707900005,
+     "gap_median": 0.09259550561800006,
+     "n_tp": 2,
+     "native_agent": "codex",
+     "best_tp": "hookele"
+    },
+    {
+     "model": "gpt-5.2-2025-12-11",
+     "release": "2025-12-11",
+     "gap": 0.020112359550499948,
+     "gap_median": -0.022365168539000058,
+     "n_tp": 3,
+     "native_agent": "codex",
+     "best_tp": "droid"
+    },
+    {
+     "model": "gpt-5.3-codex",
+     "release": "2026-02-05",
+     "gap": 0.03370786516800017,
+     "gap_median": -0.00449438202300001,
+     "n_tp": 9,
+     "native_agent": "simplecodex",
+     "best_tp": "sageagent"
+    },
+    {
+     "model": "gpt-5.5",
+     "release": "2026-04-23",
+     "gap": 0.025955056180000047,
+     "gap_median": 0.01022471910100009,
+     "n_tp": 3,
+     "native_agent": "codex",
+     "best_tp": "nexauahe"
+    }
+   ]
+  },
+  "months": {
+   "progress_pts_per_yr": 0.5769184258543378,
+   "progress_se": 0.07916399987638172,
+   "months_n3_ci": [
+    1.8021456498015915,
+    3.128139162152044
+   ],
+   "months_eb_ci": [
+    1.9939704672403464,
+    3.4611059918691085
+   ],
+   "rate_window": [
+    "2025-06-17",
+    "2026-04-23"
+   ],
+   "n_models": 40,
+   "spread_eb": 0.12164546930764178,
+   "spread_n3": 0.10994287876000687,
+   "months_eb": 2.530246160070232,
+   "months_n3": 2.286830314296786
+  }
+ },
+ "run_behind": [
+  {
+   "lag_months": 3,
+   "spec": "carry (lower bound)",
+   "delta": 0.552560307194294,
+   "eci_given_up": 3.8250000000000006,
+   "savings": 0.12902332042444642,
+   "gm_pts_10": 1.2902332042444642,
+   "gm_pts_20": 2.5804664084889284,
+   "gm_pts_30": 3.870699612733392,
+   "gm_pts_40": 5.160932816977857
+  },
+  {
+   "lag_months": 3,
+   "spec": "calendar (monthly panel)",
+   "delta": 1.6080383841226071,
+   "eci_given_up": 3.8250000000000006,
+   "savings": 0.33102567383859327,
+   "gm_pts_10": 3.3102567383859327,
+   "gm_pts_20": 6.620513476771865,
+   "gm_pts_30": 9.930770215157798,
+   "gm_pts_40": 13.24102695354373
+  },
+  {
+   "lag_months": 3,
+   "spec": "at new lows (pre-registered)",
+   "delta": 3.1791828291602,
+   "eci_given_up": 3.8250000000000006,
+   "savings": 0.5483265008990341,
+   "gm_pts_10": 5.483265008990341,
+   "gm_pts_20": 10.966530017980682,
+   "gm_pts_30": 16.449795026971024,
+   "gm_pts_40": 21.933060035961365
+  },
+  {
+   "lag_months": 7,
+   "spec": "carry (lower bound)",
+   "delta": 0.552560307194294,
+   "eci_given_up": 8.925,
+   "savings": 0.27553863557088387,
+   "gm_pts_10": 2.755386355708839,
+   "gm_pts_20": 5.510772711417678,
+   "gm_pts_30": 8.266159067126516,
+   "gm_pts_40": 11.021545422835356
+  },
+  {
+   "lag_months": 7,
+   "spec": "calendar (monthly panel)",
+   "delta": 1.6080383841226071,
+   "eci_given_up": 8.925,
+   "savings": 0.6085988910518645,
+   "gm_pts_10": 6.085988910518645,
+   "gm_pts_20": 12.17197782103729,
+   "gm_pts_30": 18.257966731555932,
+   "gm_pts_40": 24.34395564207458
+  },
+  {
+   "lag_months": 7,
+   "spec": "at new lows (pre-registered)",
+   "delta": 3.1791828291602,
+   "eci_given_up": 8.925,
+   "savings": 0.8434724610905894,
+   "gm_pts_10": 8.434724610905894,
+   "gm_pts_20": 16.869449221811788,
+   "gm_pts_30": 25.30417383271768,
+   "gm_pts_40": 33.738898443623576
+  },
+  {
+   "lag_months": 12,
+   "spec": "carry (lower bound)",
+   "delta": 0.552560307194294,
+   "eci_given_up": 15.300000000000002,
+   "savings": 0.4245254689797048,
+   "gm_pts_10": 4.245254689797048,
+   "gm_pts_20": 8.490509379594096,
+   "gm_pts_30": 12.735764069391141,
+   "gm_pts_40": 16.981018759188192
+  },
+  {
+   "lag_months": 12,
+   "spec": "calendar (monthly panel)",
+   "delta": 1.6080383841226071,
+   "eci_given_up": 15.300000000000002,
+   "savings": 0.7997198983783457,
+   "gm_pts_10": 7.997198983783457,
+   "gm_pts_20": 15.994397967566915,
+   "gm_pts_30": 23.99159695135037,
+   "gm_pts_40": 31.98879593513383
+  },
+  {
+   "lag_months": 12,
+   "spec": "at new lows (pre-registered)",
+   "delta": 3.1791828291602,
+   "eci_given_up": 15.300000000000002,
+   "savings": 0.9583803484055363,
+   "gm_pts_10": 9.583803484055364,
+   "gm_pts_20": 19.16760696811073,
+   "gm_pts_30": 28.751410452166088,
+   "gm_pts_40": 38.33521393622146
+  }
+ ],
+ "rates": {
+  "carry (lower bound)": 0.552560307194294,
+  "calendar (monthly panel)": 1.6080383841226071,
+  "at new lows (pre-registered)": 3.1791828291602
+ },
+ "decay": {
+  "primary|0.5": {
+   "m3": 0.6490147783251233,
+   "m6": 0.4682321124490666,
+   "m12": 0.23729410223663105,
+   "n": 48,
+   "closed": 36
+  },
+  "primary|0.75": {
+   "m3": 0.688129290617849,
+   "m6": 0.508868719112359,
+   "m12": 0.2056035228736804,
+   "n": 38,
+   "closed": 25
+  },
+  "primary|0.9": {
+   "m3": 0.5899665551839466,
+   "m6": 0.39331103678929774,
+   "m12": 0.26220735785953186,
+   "n": 23,
+   "closed": 11
+  },
+  "price only|0.5": {
+   "m3": 0.844675760969154,
+   "m6": 0.6851240008495193,
+   "m12": 0.41837232375108374,
+   "n": 47,
+   "closed": 23
+  },
+  "price only|0.75": {
+   "m3": 0.8282408282408282,
+   "m6": 0.5696894585783474,
+   "m12": 0.42069375402708736,
+   "n": 37,
+   "closed": 17
+  },
+  "price only|0.9": {
+   "m3": 0.765217391304348,
+   "m6": 0.6695652173913044,
+   "m12": 0.35710144927536247,
+   "n": 23,
+   "closed": 7
+  }
+ },
+ "sanity": [
+  {
+   "month": "2024-01-01",
+   "frontier": "GPT-4 Turbo (Nov 2023)",
+   "frontier_price": "15.000000000000002",
+   "cheap_9": "Claude 2",
+   "cheap_9_price": "12.0",
+   "prem_9": "1.2500000000000002"
+  },
+  {
+   "month": "2025-01-01",
+   "frontier": "o1",
+   "frontier_price": "26.25",
+   "cheap_9": "o3-mini",
+   "cheap_9_price": "1.9250000000000003",
+   "prem_9": "13.636363636363635"
+  },
+  {
+   "month": "2026-01-01",
+   "frontier": "GPT-5.2 Pro",
+   "frontier_price": "57.74999999999999",
+   "cheap_9": "Gemini 3 Flash",
+   "cheap_9_price": "1.125",
+   "prem_9": "51.33333333333333"
+  },
+  {
+   "month": "2026-12-01",
+   "frontier": "Claude Fable 5.2",
+   "frontier_price": "16.000000000000004",
+   "cheap_9": "GPT-6.1 Terra",
+   "cheap_9_price": "2.0000000000000004",
+   "prem_9": "8.0"
+  }
+ ]
+}

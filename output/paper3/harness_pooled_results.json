@@ -1,0 +1,97 @@
+{
+ "n_units": 6,
+ "n_third_party": 3,
+ "benchmarks": [
+  {
+   "benchmark": "terminalbench",
+   "cut": "2025-11-18",
+   "n_models": 46,
+   "n_harnesses": 42
+  },
+  {
+   "benchmark": "frontiercode",
+   "note": "cohort has <2 harnesses"
+  },
+  {
+   "benchmark": "posttrainbench",
+   "note": "cohort has <2 harnesses"
+  },
+  {
+   "benchmark": "weirdml_v3",
+   "note": "cohort has <2 harnesses"
+  }
+ ],
+ "units": [
+  {
+   "benchmark": "terminalbench",
+   "harness": "claudecode",
+   "early": -1.0534877657084436,
+   "late": -1.4485067142972083,
+   "third_party": false
+  },
+  {
+   "benchmark": "terminalbench",
+   "harness": "codex",
+   "early": 0.20395814099585832,
+   "late": 0.5948928403664517,
+   "third_party": false
+  },
+  {
+   "benchmark": "terminalbench",
+   "harness": "crux",
+   "early": 0.6320712768402604,
+   "late": -0.18602003429731676,
+   "third_party": true
+  },
+  {
+   "benchmark": "terminalbench",
+   "harness": "geminicli",
+   "early": -1.4184953720282134,
+   "late": -1.3097012235484986,
+   "third_party": false
+  },
+  {
+   "benchmark": "terminalbench",
+   "harness": "lettacode",
+   "early": -0.2402113686595528,
+   "late": -0.2478993002213435,
+   "third_party": true
+  },
+  {
+   "benchmark": "terminalbench",
+   "harness": "terminus2",
+   "early": -0.9901467044483473,
+   "late": -0.8623210471581546,
+   "third_party": true
+  }
+ ],
+ "rho": null,
+ "p_perm": null,
+ "verdict": "STOP (<8 units)",
+ "descriptive_rho": 0.8857142857142858,
+ "crossing": {
+  "terminalbench": {
+   "models": 46,
+   "models_multi_harness": 30
+  },
+  "frontiercode": {
+   "models": 46,
+   "models_multi_harness": 0
+  },
+  "posttrainbench": {
+   "models": 25,
+   "models_multi_harness": 0
+  },
+  "weirdml_v3": {
+   "models": 27,
+   "models_multi_harness": 0
+  }
+ },
+ "top_persists": [
+  {
+   "benchmark": "terminalbench",
+   "early_top": "crux",
+   "late_top": "codex"
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "c1": {
+  "months": 41,
+  "first": "2023-07-01",
+  "last": "2026-11-01",
+  "latest": {
+   "all": 57.7617538453,
+   "anthropic": 45.5514203472,
+   "openai": 40.643444887,
+   "xai": 8.2327799261,
+   "overlap_lb": 28.433111388899995,
+   "overlap_lb_share_of_all": 0.49224806201436977,
+   "overlap_lb_share_of_anthropic": 0.6241981297658428
+  },
+  "overlap_trend_pp_per_year": 9.2043716718012,
+  "overlap_trend_se": 0.7239284677512505,
+  "first_month_overlap_positive": "2023-07-01",
+  "events": [
+   {
+    "lab": "ANTHROPIC",
+    "month": "2024-02-01"
+   },
+   {
+    "lab": "OPENAI",
+    "month": "2024-04-01"
+   },
+   {
+    "lab": "ANTHROPIC",
+    "month": "2024-06-01"
+   },
+   {
+    "lab": "OPENAI",
+    "month": "2024-09-01"
+   },
+   {
+    "lab": "OPENAI",
+    "month": "2025-04-01"
+   },
+   {
+    "lab": "OPENAI",
+    "month": "2025-12-01"
+   },
+   {
+    "lab": "ANTHROPIC",
+    "month": "2026-06-01"
+   },
+   {
+    "lab": "OPENAI",
+    "month": "2026-09-01"
+   }
+  ],
+  "event_test_sensitivity_no_retakes": {
+   "n_events": 6,
+   "mean_abnormal_pp": -0.2851386476521925,
+   "p_perm_one_sided": 0.4682
+  },
+  "event_test": {
+   "n_events": 8,
+   "mean_abnormal_pp": -0.07635974061940798,
+   "p_perm_one_sided": 0.4326,
+   "verdict": "NOT SUPPORTED"
+  }
+ },
+ "c2": {
+  "days": 111,
+  "first": "2026-08-21",
+  "last": "2026-12-09",
+  "n_models": 142,
+  "release_coverage_mean": 0.9543262905708001,
+  "recency90_share_mean": 0.8370160324773871,
+  "recency90_floor_unknown_as_old": 0.8011211702343193,
+  "recency90_share_min": 0.6441351465108734,
+  "recency90_share_max": 0.9398100571713573,
+  "lab_hhi_mean": 0.179807968073301,
+  "top10_daily_turnover_mean": 0.08181818181818179,
+  "top_labs_mean_share": {
+   "deepseek": 0.3169177574494377,
+   "tencent": 0.11242532337898391,
+   "z-ai": 0.10707573200268374,
+   "openai": 0.09849748676191021,
+   "anthropic": 0.05590039918472928,
+   "xiaomi": 0.04755001511193241
+  },
+  "lab_share_first_vs_last": {
+   "deepseek": [
+    0.19857879974000908,
+    0.4177051013009359
+   ],
+   "tencent": [
+    0.06327709498538611,
+    0.044160585282897465
+   ],
+   "z-ai": [
+    0.0553163713188474,
+    0.09708670259775275
+   ],
+   "openai": [
+    0.08285662321725795,
+    0.07442349105973158
+   ],
+   "anthropic": [
+    0.04022417194314652,
+    0.08959207872059775
+   ],
+   "xiaomi": [
+    0.10727370420718561,
+    0.01327659743878023
+   ]
+  }
+ }
+}
